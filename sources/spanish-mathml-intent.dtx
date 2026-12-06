@@ -2815,6 +2815,11 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % |$\spdsym$| imprimirá `$\mathcolor{red}{:}$' en la salida \texttt{PDF}
 % y \mynvmath{NVDA/MathCAT} verbalizará \emph{«dividido»}.
 %
+% \mynvmath{MathCAT} trata el signo «∶» (U+2236) como una razón, con menos
+% precedencia que $+$ y $-$. Por eso, en |$27+3-45\spdsym 5+16$| la división se
+% agrupa como $(27+3-45):(5+16)$. Para evitarlo se encierra la división entre
+% llaves, |$27+3-{45\spdsym 5}+16$|, o se usa |\spdiv|, que ya la agrupa.
+%
 % \subsubsection*{Llaves para \cs[no-index]{spdsym}}\label{subsubsec:key-spdsym}
 %
 % \keyexampcmd{prefix}{prefijo}{no usado}[spdsym]
@@ -11717,6 +11722,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   structure of the division. If \mykey{wrap-parens} is true, it adds the
 %   structural parentheses around \myhlc|\@@_spdiv_render_op:nn|, read or
 %   silenced according to \mykey{read-parens}.
+%   Without parentheses the operation is enclosed in a group, so that
+%   luamml emits an |<mrow>| and \mynvmath{MathCAT} does not mix the
+%   division with the operators around it.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdiv_mathml:nn
   {
@@ -11732,7 +11740,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent { :silent } { \rparen }
           }
       }
-      { \@@_spdiv_render_op:nn {#1} {#2} }
+      { { \@@_spdiv_render_op:nn {#1} {#2} } }
   }
 %    \end{macrocode}
 % \end{macro}
