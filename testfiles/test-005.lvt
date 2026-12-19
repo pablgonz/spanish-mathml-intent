@@ -458,13 +458,13 @@
 % doc: «valor esperado de x»
 135. Valor esperado con paréntesis: $\spmedia[var=X,print-sty=paren]$.
 
-% doc: «valor esperado de a x más b»
+% doc: «valor esperado de, abrir corchetes, a x más b, cerrar corchetes»
 136. Valor esperado de una expresión: $\spmedia[var={aX+b}]$.
 
-% doc: «valor esperado de x sub 1»
+% doc: «valor esperado de, abrir corchetes, x sub 1, cerrar corchetes»
 137. Valor esperado con subíndice: $\spmedia[var=X_{1}]$.
 
-% doc: «valor esperado de x al cuadrado»
+% doc: «valor esperado de, abrir corchetes x al cuadrado cerrar corchetes»
 138. Valor esperado de una potencia: $\spmedia[var={X^{2}}]$.
 
 % doc: «varianza de x»
@@ -476,7 +476,7 @@
 % doc: «varianza de x»
 141. Varianza con paréntesis: $\spvarz[var=X,print-sym=long,print-sty=paren]$.
 
-% doc: «varianza de 2 x menos 3»
+% doc: «varianza de, abrir corchetes, 2 x menos 3, cerrar corchetes»
 142. Varianza de una expresión: $\spvarz[var={2X-3}]$.
 
 % doc: «desviación estándar de x»
@@ -487,6 +487,9 @@
 
 % doc: «(silencio)»
 145. Valor esperado silenciado: $\spmedia[var=X,silent=true]$.
+
+% doc: «valor esperado de x al cuadrado»
+146. Cuadrado del valor esperado: $\spmedia[var=X]^{2}$.
 
 \START
 

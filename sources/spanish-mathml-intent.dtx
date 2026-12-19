@@ -6115,9 +6115,18 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % |$\spvarz[var=X]$| imprimirá `$\spvarz[var=X]$' y verbalizará
 % \emph{«varianza de X»}. La variable aleatoria admite cualquier expresión:
 % |$\spvarz[var={2X-3}]$| imprimirá `$\spvarz[var={2X-3}]$' y verbalizará
-% \emph{«varianza de dos X menos tres»}. Si el valor de la llave lleva
-% operaciones debe pasarse entre llaves `|{ }|'. Esta llave solo existe para
-% |\spmedia|, |\spdesv| y |\spvarz|.
+% \emph{«varianza de, abrir corchetes, dos X menos tres, cerrar corchetes»}.
+% Si el valor de la llave lleva operaciones debe pasarse entre llaves
+% `|{ }|'. Esta llave solo existe para |\spmedia|, |\spdesv| y |\spvarz|.
+%
+% \mynvmath{NVDA/MathCAT} verbaliza los corchetes o paréntesis cuando la
+% variable aleatoria no es una sola letra, como lo hace con cualquier
+% función, y así se distingue el valor esperado de un cuadrado del cuadrado
+% del valor esperado: |$\spmedia[var={X^{2}}]$| imprimirá
+% `$\spmedia[var={X^{2}}]$' y verbalizará \emph{«valor esperado de, abrir
+% corchetes x al cuadrado cerrar corchetes»}, mientras que
+% |$\spmedia[var=X]^{2}$| imprimirá `$\spmedia[var=X]^{2}$' y verbalizará
+% \emph{«valor esperado de x al cuadrado»}.
 %
 % \begin{important}*
 %  La llave \mykey{var} no se puede usar junto con las llaves
@@ -7988,6 +7997,19 @@ spmmli-tool -o -p build/ ejemplo.tex
 % ``As stated, most constants can be defined as |\chardef| or |\mathchardef|
 % but that’s engine dependent.'' We follow this recommendation.
 % \end{important}
+% \end{variable}
+%
+% \begin{variable}[int]{\c_@@_function_apply_int}
+%   A raw copy of the character |U+2061|, the invisible function application,
+%   defined with the \hologo{LuaTeX} primitive |\Umathchardef| in the same
+%   way. It goes between the name of a function and its argument, so that
+%   \mynvmath{MathCAT} reads the name as a function.
+%    \begin{macrocode}
+\hook_gput_code:nnn { begindocument } { spintent }
+  {
+    \Umathchardef \c_@@_function_apply_int = "0 "0 "2061
+  }
+%    \end{macrocode}
 % \end{variable}
 %
 % \subsection{Normalize argument and affixes}
@@ -22297,7 +22319,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_stat_var_intent:nn}
 %   The function \myhlc|\@@_stat_var_intent:nn| builds the name of the intent
-%   with the key \mykey{var}. It receives the short name of the command in
+%   of |\spdesv| with the key \mykey{var}. It receives the short name of the command in
 %   `|#1|' and the name of the concept in `|#2|'. With
 %   \mykey{silent}|=true|, the intent is `\myhlc|_-|'; with
 %   \mykey{read-arg} given, it is \myhlc|_|\mymeta{read-arg}|:nofix|;
@@ -22337,38 +22359,76 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_stat_var_mathml:nn, \@@_stat_var_sub_mathml:nn}
-%   The function \myhlc|\@@_stat_var_mathml:nn| receives the short name of
-%   the command in `|#1|' and the symbol in `|#2|'. It typesets the symbol
-%   followed by the random variable between silent parentheses or brackets,
-%   according to \mykey{print-sty}, inside one native |\MathMLintent| with
-%   the intent stored in \myhlc|\l_@@_stat_intent_tl|.
-%
-%   The function \myhlc|\@@_stat_var_sub_mathml:nn| receives the same
-%   arguments and typesets the random variable as the subscript of the
-%   symbol. In both, \myhlc|\@@_inner_sep:| goes first, because luamml drops
-%   the intent from a sole node that carries a subscript.
+% \begin{macro}[int]{\@@_stat_var_typeset:nn}
+%   The function \myhlc|\@@_stat_var_typeset:nn| receives the short name of
+%   the command in `|#1|' and the name of the function in `|#2|'. It typesets,
+%   in one group, the name, the character \myhlc|\c_@@_function_apply_int| and
+%   the random variable between parentheses or brackets, according to
+%   \mykey{print-sty}. The group lets an exponent written after the command
+%   apply to the whole.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_stat_var_mathml:nn
+\cs_new_protected:Nn \@@_stat_var_typeset:nn
+  {
+    {
+      #2
+      \c_@@_function_apply_int
+      \str_if_eq:eeTF { \str_use:c { l_@@_ #1 _print_sty_str } } { paren }
+        { { \lparen \tl_use:c { l_@@_ #1 _var_tl } \rparen } }
+        { { \lbrack \tl_use:c { l_@@_ #1 _var_tl } \rbrack } }
+    }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_stat_var_mathml:nnn}
+%   The function \myhlc|\@@_stat_var_mathml:nnn| receives the short name of
+%   the command in `|#1|', the symbol in `|#2|' and the name of the concept
+%   in `|#3|'. The symbol carries the intent \myhlc|_|\mymeta{concept} and is
+%   read by \mynvmath{MathCAT} as a function, with the parentheses or
+%   brackets that it reads when the random variable is not simple, so that
+%   |\mathrm{E}[X^{2}]| and |\mathrm{E}[X]^{2}| are not heard the same. With
+%   \mykey{silent}|=true|, the whole has the intent `\myhlc|_-|'; with
+%   \mykey{read-arg} given, it has the intent
+%   \myhlc|_|\mymeta{read-arg}|:nofix|, preceded by the inner ghost
+%   \myhlc|\@@_inner_sep:|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_stat_var_mathml:nnn
   {
     \@@_invisible_sep:
-    \MathMLintent { \l_@@_stat_intent_tl }
+    \bool_if:cTF { l_@@_ #1 _silent_bool }
       {
-        \@@_inner_sep:
-        #2
-        \str_if_eq:eeTF { \str_use:c { l_@@_ #1 _print_sty_str } } { paren }
+        \MathMLintent { _- }
           {
-            \MathMLintent { :silent } { \lparen }
-            \@@_stat_var_arg:n {#1}
-            \MathMLintent { :silent } { \rparen }
+            \@@_inner_sep:
+            \@@_stat_var_typeset:nn {#1} {#2}
+          }
+      }
+      {
+        \tl_if_empty:cTF { l_@@_ #1 _read_arg_tl }
+          {
+            \@@_stat_var_typeset:nn {#1}
+              { \MathMLintent { _ #3 } {#2} }
           }
           {
-            \MathMLintent { :silent } { \lbrack }
-            \@@_stat_var_arg:n {#1}
-            \MathMLintent { :silent } { \rbrack }
+            \MathMLintent { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
+              {
+                \@@_inner_sep:
+                \@@_stat_var_typeset:nn {#1} {#2}
+              }
           }
       }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_stat_var_sub_mathml:nn}
+%   The function \myhlc|\@@_stat_var_sub_mathml:nn| receives the short name
+%   of the command in `|#1|' and the symbol in `|#2|'. It typesets the random
+%   variable as the subscript of the symbol, inside one native |\MathMLintent|
+%   with the intent stored in \myhlc|\l_@@_stat_intent_tl|. The function
+%   \myhlc|\@@_inner_sep:| goes first, because luamml drops the intent from a
+%   sole node that carries a subscript.
+%    \begin{macrocode}
 \cs_new_protected:Nn \@@_stat_var_sub_mathml:nn
   {
     \@@_invisible_sep:
@@ -22409,7 +22469,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   |MD| and |MO| through \myhlc|\@@_stat_simple:nnn| with the concepts
 %   |media-aritmética|, |mediana| and |moda|. With the key
 %   \mykey[spmedia]{var}, |\spmedia| prints instead |\mathrm{E}| through
-%   \myhlc|\@@_stat_var_mathml:nn| with the concept |valor-esperado|, or
+%   \myhlc|\@@_stat_var_mathml:nnn| with the concept |valor-esperado|, or
 %   |esperanza| when \mykey[spmedia]{read-sty} is |expectation|.
 %    \begin{macrocode}
 \NewDocumentCommand \spmedia { O{} }
@@ -22425,9 +22485,14 @@ spmmli-tool -o -p build/ ejemplo.tex
             \@@_stat_var_check:nnn { spmedia } { \c_false_bool }
               {
                 \str_if_eq:VnTF \l_@@_spmedia_read_sty_str { expectation }
-                  { \@@_stat_var_intent:nn { spmedia } { esperanza } }
-                  { \@@_stat_var_intent:nn { spmedia } { valor-esperado } }
-                \@@_stat_var_mathml:nn { spmedia } { \mathrm{E} }
+                  {
+                    \@@_stat_var_mathml:nnn { spmedia } { \mathrm{E} }
+                      { esperanza }
+                  }
+                  {
+                    \@@_stat_var_mathml:nnn { spmedia } { \mathrm{E} }
+                      { valor-esperado }
+                  }
               }
           }
       }
@@ -22456,7 +22521,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   variable as subscript through \myhlc|\@@_stat_var_sub_mathml:nn|, and
 %   |\spvarz| prints |\mathrm{V}|, or |\mathrm{Var}| when
 %   \mykey[spvarz]{print-sym} is |long|, through
-%   \myhlc|\@@_stat_var_mathml:nn|.
+%   \myhlc|\@@_stat_var_mathml:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spdesv { O{} }
   {
@@ -22506,10 +22571,15 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \@@_stat_var_check:nnn { spvarz } { \l_@@_spvarz_sigma_bool }
               {
-                \@@_stat_var_intent:nn { spvarz } { varianza }
                 \str_if_eq:VnTF \l_@@_spvarz_print_sym_str { long }
-                  { \@@_stat_var_mathml:nn { spvarz } { \mathrm{Var} } }
-                  { \@@_stat_var_mathml:nn { spvarz } { \mathrm{V} } }
+                  {
+                    \@@_stat_var_mathml:nnn { spvarz } { \mathrm{Var} }
+                      { varianza }
+                  }
+                  {
+                    \@@_stat_var_mathml:nnn { spvarz } { \mathrm{V} }
+                      { varianza }
+                  }
               }
           }
       }
