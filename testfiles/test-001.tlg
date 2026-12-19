@@ -1495,56 +1495,73 @@ TEST 1: Show PDF Tags
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
           id="ID.00245"
+          intent="_partido-por:infix($a,$b)"
          >
-        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00246"
-           intent=":silent"
-           mathvariant="normal"
+           arg="a"
           >
-         <?MarkedContent page="1" ?>⁣
-        </mo>
-        <mn xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00247"
-           intent="23:number"
-          >
-         <?MarkedContent page="1" ?>23
-        </mn>
-        <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00248"
-           width="0.167em"
-          >
-        </mspace>
-        <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00249"
-           intent=":unit"
-           mathvariant="normal"
-          >
-         <?MarkedContent page="1" ?>m
-        </mi>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00247"
+            intent=":silent"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="1" ?>⁣
+         </mo>
+         <mn xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00248"
+            intent="23:number"
+           >
+          <?MarkedContent page="1" ?>23
+         </mn>
+         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00249"
+            width="0.167em"
+           >
+         </mspace>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00250"
+            intent=":unit"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="1" ?>m
+         </mi>
+        </mrow>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00250"
-           intent="_partido-por"
+           id="ID.00251"
            lspace="0"
            rspace="0"
           >
          <?MarkedContent page="1" ?>/
         </mo>
-        <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00251"
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00252"
+           arg="b"
           >
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00252"
-            intent=":unit"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00253"
+            intent=":silent"
             mathvariant="normal"
            >
-          <?MarkedContent page="1" ?>s
-         </mi>
-         <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00253"
+          <?MarkedContent page="1" ?>⁣
+         </mo>
+         <msup xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00254"
            >
-          <?MarkedContent page="1" ?>2
-         </mn>
-        </msup>
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.00255"
+             intent=":unit"
+             mathvariant="normal"
+            >
+           <?MarkedContent page="1" ?>s
+          </mi>
+          <mn xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.00256"
+            >
+           <?MarkedContent page="1" ?>2
+          </mn>
+         </msup>
+        </mrow>
        </math>
        <?MarkedContent page="1" ?>
       </Formula>
@@ -1552,66 +1569,66 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00254"
+       id="ID.00257"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00255"
+        id="ID.00258"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>23. Llaves de \spnum: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00256"
+         id="ID.00259"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00257"
+          id="ID.00260"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00258"
+           id="ID.00261"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00259"
+           id="ID.00262"
            intent="3:number:prefix($next)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00260"
+            id="ID.00263"
            >
           <?MarkedContent page="1" ?>3
          </mn>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00261"
+            id="ID.00264"
             arg="next"
             intent="_coma:prefix($dp)"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00262"
+             id="ID.00265"
              mathvariant="normal"
             >
            <?MarkedContent page="1" ?>,
           </mi>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00263"
+             id="ID.00266"
              arg="dp"
             >
            <mi xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00264"
+              id="ID.00267"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
            </mi>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00265"
+              id="ID.00268"
               intent="14:number"
              >
             <?MarkedContent page="1" ?>14
@@ -1620,7 +1637,7 @@ TEST 1: Show PDF Tags
          </mrow>
         </mrow>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00266"
+           id="ID.00269"
            intent="_por"
            lspace="0.222em"
            rspace="0.222em"
@@ -1628,26 +1645,26 @@ TEST 1: Show PDF Tags
          <?MarkedContent page="1" ?>×
         </mo>
         <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00267"
+           id="ID.00270"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00268"
+            id="ID.00271"
            >
           <?MarkedContent page="1" ?>10
          </mn>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00269"
+            id="ID.00272"
            >
           <?MarkedContent page="1" ?>3
          </mn>
         </msup>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00270"
+           id="ID.00273"
            width="0.167em"
           >
         </mspace>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00271"
+           id="ID.00274"
            intent=":unit"
            mathvariant="normal"
           >
@@ -1661,57 +1678,57 @@ TEST 1: Show PDF Tags
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.00272"
+      id="ID.00275"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00273"
+       id="ID.00276"
        title="C. Los comandos \textbackslash spnewunit y \textbackslash spunitalias"
        rolemaps-to="H1"
       >
      <?MarkedContent page="1" ?>C. Los comandos \spnewunit y \spunitalias
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00274"
+       id="ID.00277"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00275"
+        id="ID.00278"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>24. Nueva unidad: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00276"
+         id="ID.00279"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00277"
+          id="ID.00280"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00278"
+           id="ID.00281"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00279"
+           id="ID.00282"
            intent="100:number"
           >
          <?MarkedContent page="1" ?>100
         </mn>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00280"
+           id="ID.00283"
            width="0.167em"
           >
         </mspace>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00281"
+           id="ID.00284"
            intent="_personas"
            mathvariant="normal"
           >
@@ -1724,69 +1741,69 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00282"
+       id="ID.00285"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00283"
+        id="ID.00286"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>25. Nuevo alias: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00284"
+         id="ID.00287"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00285"
+          id="ID.00288"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00286"
+           id="ID.00289"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00287"
+           id="ID.00290"
            intent="50:number"
           >
          <?MarkedContent page="1" ?>50
         </mn>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00288"
+           id="ID.00291"
            width="0.167em"
           >
         </mspace>
         <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00289"
+           id="ID.00292"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00290"
+            id="ID.00293"
             intent=":unit"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>m
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00291"
+            id="ID.00294"
            >
           <?MarkedContent page="1" ?>3
          </mn>
         </msup>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00292"
+           id="ID.00295"
            lspace="0"
            rspace="0"
           >
          <?MarkedContent page="1" ?>/
         </mo>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00293"
+           id="ID.00296"
            intent=":unit"
            mathvariant="normal"
           >
@@ -1800,56 +1817,56 @@ TEST 1: Show PDF Tags
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.00294"
+      id="ID.00297"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00295"
+       id="ID.00298"
        title="D. El comando \textbackslash spmoney"
        rolemaps-to="H1"
       >
      <?MarkedContent page="1" ?>D. El comando \spmoney
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00296"
+       id="ID.00299"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00297"
+        id="ID.00300"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>26. Moneda por defecto: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00298"
+         id="ID.00301"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00299"
+          id="ID.00302"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00300"
+           id="ID.00303"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00301"
+           id="ID.00304"
            intent="_pesos:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00302"
+            id="ID.00305"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>$
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00303"
+            id="ID.00306"
             arg="n"
             intent="500:number"
            >
@@ -1863,57 +1880,57 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00304"
+       id="ID.00307"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00305"
+        id="ID.00308"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>27. Cifra negativa: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00306"
+         id="ID.00309"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00307"
+          id="ID.00310"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00308"
+           id="ID.00311"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00309"
+           id="ID.00312"
            intent="_menos:prefix($n)"
           >
          <mo xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00310"
+            id="ID.00313"
             lspace="0"
             rspace="0.222em"
            >
           <?MarkedContent page="1" ?>−
          </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00311"
+            id="ID.00314"
             arg="n"
             intent="_pesos:postfix($n)"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00312"
+             id="ID.00315"
              mathvariant="normal"
             >
            <?MarkedContent page="1" ?>$
           </mi>
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00313"
+             id="ID.00316"
              arg="n"
              intent="500:number"
             >
@@ -1928,70 +1945,70 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00314"
+       id="ID.00317"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00315"
+        id="ID.00318"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>28. Con separación de cifras: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00316"
+         id="ID.00319"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00317"
+          id="ID.00320"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00318"
+           id="ID.00321"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00319"
+           id="ID.00322"
            intent="_de-pesos:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00320"
+            id="ID.00323"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>$
          </mi>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00321"
+            id="ID.00324"
             arg="n"
             intent="1000000:number"
            >
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00322"
+             id="ID.00325"
             >
            <?MarkedContent page="1" ?>1
           </mn>
           <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00323"
+             id="ID.00326"
              width="0.167em"
             >
           </mspace>
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00324"
+             id="ID.00327"
             >
            <?MarkedContent page="1" ?>000
           </mn>
           <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00325"
+             id="ID.00328"
              width="0.167em"
             >
           </mspace>
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00326"
+             id="ID.00329"
             >
            <?MarkedContent page="1" ?>000
           </mn>
@@ -2004,45 +2021,45 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00327"
+       id="ID.00330"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00328"
+        id="ID.00331"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>29. Alias de moneda: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00329"
+         id="ID.00332"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00330"
+          id="ID.00333"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00331"
+           id="ID.00334"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00332"
+           id="ID.00335"
            intent="_dólares:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00333"
+            id="ID.00336"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>$
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00334"
+            id="ID.00337"
             arg="n"
             intent="500:number"
            >
@@ -2056,45 +2073,45 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00335"
+       id="ID.00338"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00336"
+        id="ID.00339"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>30. Alias con tilde: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00337"
+         id="ID.00340"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00338"
+          id="ID.00341"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00339"
+           id="ID.00342"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00340"
+           id="ID.00343"
            intent="_dólares:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00341"
+            id="ID.00344"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>$
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00342"
+            id="ID.00345"
             arg="n"
             intent="500:number"
            >
@@ -2108,46 +2125,46 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00343"
+       id="ID.00346"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00344"
+        id="ID.00347"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>31. Euros: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00345"
+         id="ID.00348"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00346"
+          id="ID.00349"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00347"
+           id="ID.00350"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00348"
+           id="ID.00351"
            intent="_euros:postfix($n)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00349"
+            id="ID.00352"
             arg="n"
             intent="500:number"
            >
           <?MarkedContent page="1" ?>500
          </mn>
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00350"
+            id="ID.00353"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>€
@@ -2160,45 +2177,45 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00351"
+       id="ID.00354"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00352"
+        id="ID.00355"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>32. Libras: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00353"
+         id="ID.00356"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00354"
+          id="ID.00357"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00355"
+           id="ID.00358"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00356"
+           id="ID.00359"
            intent="_libras:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00357"
+            id="ID.00360"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>£
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00358"
+            id="ID.00361"
             arg="n"
             intent="500:number"
            >
@@ -2212,45 +2229,45 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00359"
+       id="ID.00362"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00360"
+        id="ID.00363"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="1" ?>33. Código ISO: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00361"
+         id="ID.00364"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="1" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00362"
+          id="ID.00365"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00363"
+           id="ID.00366"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00364"
+           id="ID.00367"
            intent="_pesos-chilenos:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00365"
+            id="ID.00368"
             mathvariant="normal"
            >
           <?MarkedContent page="1" ?>CLP
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00366"
+            id="ID.00369"
             arg="n"
             intent="500:number"
            >
@@ -2264,45 +2281,45 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00367"
+       id="ID.00370"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00368"
+        id="ID.00371"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>34. Código ISO en dólares: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00369"
+         id="ID.00372"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00370"
+          id="ID.00373"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00371"
+           id="ID.00374"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00372"
+           id="ID.00375"
            intent="_dólares-estadounidenses:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00373"
+            id="ID.00376"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>USD
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00374"
+            id="ID.00377"
             arg="n"
             intent="500:number"
            >
@@ -2316,46 +2333,46 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00375"
+       id="ID.00378"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00376"
+        id="ID.00379"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>35. Moneda por defecto distinta: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00377"
+         id="ID.00380"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00378"
+          id="ID.00381"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00379"
+           id="ID.00382"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00380"
+           id="ID.00383"
            intent="_euros:postfix($n)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00381"
+            id="ID.00384"
             arg="n"
             intent="500:number"
            >
           <?MarkedContent page="2" ?>500
          </mn>
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00382"
+            id="ID.00385"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>€
@@ -2368,38 +2385,38 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00383"
+       id="ID.00386"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00384"
+        id="ID.00387"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>36. Subunidades: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00385"
+         id="ID.00388"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00386"
+          id="ID.00389"
          >
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00387"
+           id="ID.00390"
            intent="_dólares:postfix($n)"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00388"
+            id="ID.00391"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>$
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00389"
+            id="ID.00392"
             arg="n"
             intent="100:number"
            >
@@ -2407,25 +2424,25 @@ TEST 1: Show PDF Tags
          </mn>
         </mrow>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00390"
+           id="ID.00393"
            intent="_con"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>,
         </mi>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00391"
+           id="ID.00394"
            intent="_centavos:postfix($sub)"
           >
          <mo xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00392"
+            id="ID.00395"
             intent=":silent"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>⁣
          </mo>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00393"
+            id="ID.00396"
             arg="sub"
             intent="50:number"
            >
@@ -2439,43 +2456,43 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00394"
+       id="ID.00397"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00395"
+        id="ID.00398"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>37. Símbolo del modo texto: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00396"
+         id="ID.00399"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00398"
+          id="ID.00401"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00399"
+           id="ID.00402"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00400"
+           id="ID.00403"
            intent="_pesos:postfix($n)"
           >
          <mtext xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00397"
+            id="ID.00400"
            >
           <?MarkedContent page="2" ?>$
          </mtext>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00401"
+            id="ID.00404"
             arg="n"
             intent="500:number"
            >
@@ -2490,36 +2507,16 @@ TEST 1: Show PDF Tags
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.00402"
+      id="ID.00405"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00403"
+       id="ID.00406"
        title="E. El comando \textbackslash spshort"
        rolemaps-to="H1"
       >
      <?MarkedContent page="2" ?>E. El comando \spshort
     </section-heading>
-    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00404"
-       rolemaps-to="Part"
-      >
-     <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00405"
-        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-        Layout:TextAlign="Justify"
-        rolemaps-to="P"
-       >
-      <?MarkedContent page="2" ?>38. Abreviatura con letra volada: 
-      <Span xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00406"
-         expansion="doctora"
-        >
-       <?MarkedContent page="2" ?>Dr.a
-      </Span>
-      <?MarkedContent page="2" ?>.
-     </text-block>
-    </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
        id="ID.00407"
        rolemaps-to="Part"
@@ -2530,12 +2527,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>39. Abreviatura plural: 
+      <?MarkedContent page="2" ?>38. Abreviatura con letra volada: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00409"
-         expansion="doctoras"
+         expansion="doctora"
         >
-       <?MarkedContent page="2" ?>Dr.as
+       <?MarkedContent page="2" ?>Dr.a
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2550,12 +2547,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>40. Abreviatura de título: 
+      <?MarkedContent page="2" ?>39. Abreviatura plural: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00412"
-         expansion="profesora"
+         expansion="doctoras"
         >
-       <?MarkedContent page="2" ?>Prof.a
+       <?MarkedContent page="2" ?>Dr.as
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2570,12 +2567,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>41. Abreviatura de número: 
+      <?MarkedContent page="2" ?>40. Abreviatura de título: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00415"
-         expansion="número"
+         expansion="profesora"
         >
-       <?MarkedContent page="2" ?>N.o
+       <?MarkedContent page="2" ?>Prof.a
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2590,12 +2587,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>42. Acrónimo: 
+      <?MarkedContent page="2" ?>41. Abreviatura de número: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00418"
-         expansion="organización de las naciones unidas"
+         expansion="número"
         >
-       <?MarkedContent page="2" ?>ONU
+       <?MarkedContent page="2" ?>N.o
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2610,12 +2607,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>43. Sigla: 
+      <?MarkedContent page="2" ?>42. Acrónimo: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00421"
-         expansion="ministerio de educación"
+         expansion="organización de las naciones unidas"
         >
-       <?MarkedContent page="2" ?>Mineduc
+       <?MarkedContent page="2" ?>ONU
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2630,12 +2627,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>44. Ordinal femenino: 
+      <?MarkedContent page="2" ?>43. Sigla: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00424"
-         expansion="primera"
+         expansion="ministerio de educación"
         >
-       <?MarkedContent page="2" ?>1.ª
+       <?MarkedContent page="2" ?>Mineduc
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2650,12 +2647,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>45. Ordinal masculino: 
+      <?MarkedContent page="2" ?>44. Ordinal femenino: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00427"
-         expansion="primero"
+         expansion="primera"
         >
-       <?MarkedContent page="2" ?>1.º
+       <?MarkedContent page="2" ?>1.ª
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2670,12 +2667,12 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>46. Con versalitas: 
+      <?MarkedContent page="2" ?>45. Ordinal masculino: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00430"
-         expansion="doctora"
+         expansion="primero"
         >
-       <?MarkedContent page="2" ?>Dr.a
+       <?MarkedContent page="2" ?>1.º
       </Span>
       <?MarkedContent page="2" ?>.
      </text-block>
@@ -2690,9 +2687,29 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="2" ?>47. Abreviatura nueva: 
+      <?MarkedContent page="2" ?>46. Con versalitas: 
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00433"
+         expansion="doctora"
+        >
+       <?MarkedContent page="2" ?>Dr.a
+      </Span>
+      <?MarkedContent page="2" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00434"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.00435"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>47. Abreviatura nueva: 
+      <Span xmlns="http://iso.org/pdf2/ssn"
+         id="ID.00436"
          expansion="octavo"
         >
        <?MarkedContent page="2" ?>8.avo
@@ -2702,77 +2719,77 @@ TEST 1: Show PDF Tags
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.00434"
+      id="ID.00437"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00435"
+       id="ID.00438"
        title="F. Casos adicionales de \textbackslash spunit y \textbackslash spnum"
        rolemaps-to="H1"
       >
      <?MarkedContent page="2" ?>F. Casos adicionales de \spunit y \spnum
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00436"
+       id="ID.00439"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00437"
+        id="ID.00440"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>48. Producto y cociente con exponente: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00438"
+         id="ID.00441"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00439"
+          id="ID.00442"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00440"
+           id="ID.00443"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00441"
+           id="ID.00444"
            intent="9:number:prefix($next)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00442"
+            id="ID.00445"
            >
           <?MarkedContent page="2" ?>9
          </mn>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00443"
+            id="ID.00446"
             arg="next"
             intent="_coma:prefix($dp)"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00444"
+             id="ID.00447"
              mathvariant="normal"
             >
            <?MarkedContent page="2" ?>,
           </mi>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00445"
+             id="ID.00448"
              arg="dp"
             >
            <mi xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00446"
+              id="ID.00449"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="2" ?>⁣
            </mi>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00447"
+              id="ID.00450"
               intent="8:number"
              >
             <?MarkedContent page="2" ?>8
@@ -2781,48 +2798,48 @@ TEST 1: Show PDF Tags
          </mrow>
         </mrow>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00448"
+           id="ID.00451"
            width="0.167em"
           >
         </mspace>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00449"
+           id="ID.00452"
            intent=":unit"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>kg
         </mi>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00450"
+           id="ID.00453"
            width="0.167em"
           >
         </mspace>
         <mi xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00451"
+           id="ID.00454"
            intent=":unit"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>m
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00452"
+           id="ID.00455"
            lspace="0"
            rspace="0"
           >
          <?MarkedContent page="2" ?>/
         </mo>
         <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00453"
+           id="ID.00456"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00454"
+            id="ID.00457"
             intent=":unit"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>s
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00455"
+            id="ID.00458"
            >
           <?MarkedContent page="2" ?>2
          </mn>
@@ -2834,56 +2851,56 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00456"
+       id="ID.00459"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00457"
+        id="ID.00460"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>49. Exponente en una sola unidad: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00458"
+         id="ID.00461"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00459"
+          id="ID.00462"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00460"
+           id="ID.00463"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00461"
+           id="ID.00464"
            intent="12:number"
           >
          <?MarkedContent page="2" ?>12
         </mn>
         <mspace xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00462"
+           id="ID.00465"
            width="0.167em"
           >
         </mspace>
         <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00463"
+           id="ID.00466"
           >
          <mi xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00464"
+            id="ID.00467"
             intent=":unit"
             mathvariant="normal"
            >
           <?MarkedContent page="2" ?>km
          </mi>
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00465"
+            id="ID.00468"
            >
           <?MarkedContent page="2" ?>2
          </mn>
@@ -2895,66 +2912,66 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.00466"
+       id="ID.00469"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.00467"
+        id="ID.00470"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
       <?MarkedContent page="2" ?>50. Exponente negativo en notación científica: 
       <Formula xmlns="http://iso.org/pdf2/ssn"
-         id="ID.00468"
+         id="ID.00471"
          title="math"
          xmlns:Layout="http://iso.org/pdf/ssn/Layout"
          Layout:Placement="Inline"
         >
        <?MarkedContent page="2" ?>
        <math xmlns="http://www.w3.org/1998/Math/MathML"
-          id="ID.00469"
+          id="ID.00472"
          >
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00470"
+           id="ID.00473"
            intent=":silent"
            mathvariant="normal"
           >
          <?MarkedContent page="2" ?>⁣
         </mo>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00471"
+           id="ID.00474"
            intent="1:number:prefix($next)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00472"
+            id="ID.00475"
            >
           <?MarkedContent page="2" ?>1
          </mn>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00473"
+            id="ID.00476"
             arg="next"
             intent="_coma:prefix($dp)"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00474"
+             id="ID.00477"
              mathvariant="normal"
             >
            <?MarkedContent page="2" ?>,
           </mi>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00475"
+             id="ID.00478"
              arg="dp"
             >
            <mi xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00476"
+              id="ID.00479"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="2" ?>⁣
            </mi>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
-              id="ID.00477"
+              id="ID.00480"
               intent="5:number"
              >
             <?MarkedContent page="2" ?>5
@@ -2963,7 +2980,7 @@ TEST 1: Show PDF Tags
          </mrow>
         </mrow>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00478"
+           id="ID.00481"
            intent="_por"
            lspace="0.222em"
            rspace="0.222em"
@@ -2971,25 +2988,25 @@ TEST 1: Show PDF Tags
          <?MarkedContent page="2" ?>⋅
         </mo>
         <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00479"
+           id="ID.00482"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00480"
+            id="ID.00483"
            >
           <?MarkedContent page="2" ?>10
          </mn>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00481"
+            id="ID.00484"
            >
           <mo xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00482"
+             id="ID.00485"
              lspace="0"
              rspace="0"
             >
            <?MarkedContent page="2" ?>−
           </mo>
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
-             id="ID.00483"
+             id="ID.00486"
             >
            <?MarkedContent page="2" ?>3
           </mn>

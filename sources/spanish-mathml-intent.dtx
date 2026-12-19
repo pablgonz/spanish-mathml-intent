@@ -1779,7 +1779,8 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % numerador y el denominador. Si se establece en |por|, \mynvmath{NVDA/MathCAT}
 % verbalizará \emph{«por»} y las \mymarg{unidades} del denominador en singular;
 % si se establece en |partido-por|, \mynvmath{NVDA/MathCAT} verbalizará
-% \emph{«partido por»}.
+% \emph{«partido por»}, también con las \mymarg{unidades} del denominador en
+% singular.
 %
 % \subsubsection{Argumentos para \cs[no-index]{spunit}}\label{subsubsec:arg-spunit}
 %
@@ -7345,8 +7346,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        and computing, the legal units and more Unicode input, and agrees the
 %        name of the unit with the number. Their symbols can no longer be
 %        defined with |\spnewunit|.
-%      \item |\spunit| reads |w|, the lone |µ| and |°K| correctly, and prints
-%        the slash without an intent when \mykey{read-slash} is |por|.
+%      \item |\spunit| reads |w|, the lone |µ| and |°K| correctly. With
+%        \mykey{read-slash} set to |por| the slash has no intent, and with
+%        |partido-por| the denominator is read in singular.
 %      \item Reading fixes in |\spang|, in the pauses of lists and coordinates,
 %        in |\spfun| (decimals with a comma and primes) and in the geometry
 %        commands, which no longer separate consecutive points.
@@ -9017,8 +9019,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \emph{\enquote{por}} and says the \emph{\enquote{units}} of the denominator in
 %   singular, \emph{\enquote{metros por segundo}}. A literal intent would hide the
 %   fraction from \mynvmath{MathCAT}, which would then read
-%   \emph{\enquote{metros por segundos}}. With |partido-por| the slash carries
-%   the intent \myhlc|_partido-por|.
+%   \emph{\enquote{metros por segundos}}. The reading |partido-por| is built
+%   by \myhlc|\@@_spunit_slash_mathml:|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_print_spunit_hierarchy:
   {
@@ -9027,9 +9029,42 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spunit_print_product:n { above }
         \tl_if_empty:NF \l_@@_luaset_arg_below_tl
           {
-            \str_if_empty:NTF \l_@@_spunit_read_slash_str
-              { / }
-              { \MathMLintent { \l_@@_spunit_read_slash_str } { / } }
+            /
+            \@@_spunit_print_product:n { below }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_spunit_slash_mathml:}
+%   The function \myhlc|\@@_spunit_slash_mathml:| prints a fraction of
+%   \emph{\enquote{units}} when \mykey{read-slash} is |partido-por|. The
+%   intent \myhlc|_partido-por:infix($a,$b)| goes on the whole quantity: the
+%   argument |a| holds the number and the \emph{\enquote{units}} before the
+%   slash, and the argument |b| the \emph{\enquote{units}} after it. In this
+%   way \mynvmath{MathCAT} still sees the number next to the
+%   \emph{\enquote{units}} and agrees them, \emph{\enquote{un metro}},
+%   \emph{\enquote{23 metros}}, and says the \emph{\enquote{units}} of the
+%   denominator in singular, \emph{\enquote{partido por segundo cuadrado}}.
+%   The ghost \myhlc|\@@_inner_sep:| keeps the argument |b| as an |<mrow>|,
+%   so that its name is not lost when the denominator is a single unit with
+%   an exponent.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_spunit_slash_mathml:
+  {
+    \MathMLintent { \l_@@_spunit_read_slash_str :infix($a,$b) }
+      {
+        \MathMLarg { a }
+          {
+            \tl_if_empty:NF \l_@@_luaset_part_int_tl
+              { \@@_spnum_mathml: \, }
+            \@@_spunit_print_product:n { above }
+          }
+        /
+        \MathMLarg { b }
+          {
+            \@@_inner_sep:
             \@@_spunit_print_product:n { below }
           }
       }
@@ -9116,11 +9151,17 @@ spmmli-tool -o -p build/ ejemplo.tex
           { \@@_spunit_sexa_mathml: }
       }
       {
-        \tl_if_empty:NF \l_@@_luaset_part_int_tl
+        \bool_lazy_or:nnTF
+          { \str_if_empty_p:N \l_@@_spunit_read_slash_str }
+          { \tl_if_empty_p:N \l_@@_luaset_arg_below_tl }
           {
-            \@@_spnum_mathml: \,
+            \tl_if_empty:NF \l_@@_luaset_part_int_tl
+              {
+                \@@_spnum_mathml: \,
+              }
+            \@@_print_spunit_hierarchy:
           }
-        \@@_print_spunit_hierarchy:
+          { \@@_spunit_slash_mathml: }
       }
   }
 %    \end{macrocode}

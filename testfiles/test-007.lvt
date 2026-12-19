@@ -147,7 +147,7 @@
 % en AF: «media aritmética de x» (misma fuente que el caso 33)
 34. Media sin configurar, después del grupo: $\spmedia$.
 
-% doc: «23 metros partido por segundos cuadrado»
+% doc: «23 metros partido por segundo cuadrado»
 35. Unidad con barra configurada: {\setspintent{\spunit}{read-slash=partido-por}$\spunit{23 m/s^{2}}$}.
 
 % doc: «23 metros por segundo al cuadrado»

@@ -99,7 +99,7 @@
 % doc: «23 metros por segundos al cuadrado»
 21. Lectura del producto: $\spunit[read-cdot=true]{23 m*s^{2}}$.
 
-% doc: «23 metros partido por segundos al cuadrado»
+% doc: «23 metros partido por segundo cuadrado»
 22. Lectura de la barra: $\spunit[read-slash=partido-por]{23 m/s^{2}}$.
 
 % doc: «3 coma 14 por 10 al cubo metros»
