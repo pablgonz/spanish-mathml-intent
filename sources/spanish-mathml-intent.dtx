@@ -633,7 +633,8 @@ end, "shekel_fallback_patch")
                     use-dfrac, use-spnZ, wrap-parens, read-parens, read-cdot, read-slash, read-sym, set-sym, print-cdot, %
                     money-math, autofit, suffix, result-num, alt, tag, AFghost, kind, repeat, circular, print-sty, close, card, bar, %
                     inline, square, permutation, combination, variation, arrangement, binom, letter, mathml-AF, %
-                    rate, mean, scale, discrete, var, dist, paren, sub, brack, set, std, variance, },%
+                    rate, mean, scale, discrete, var, dist, paren, sub, brack, set, std, variance, %
+                    expectation, expected, short, long, },%
 % Reserved words 9 (intent values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{number,intent,above,below, E, cal,bfcal, silent, %
@@ -664,6 +665,7 @@ end, "shekel_fallback_patch")
                     spcomb-extra-arg, spcomb-invalid-arg, spcomb-invalid-keys, spcomb-missing-arg,%
                     spcomp-empty-arg, spcoord-invalid-arg, spdate-invalid-arg, spdist-invalid-arg,%
                     spdist-invalid-family, spdist-missing-dist, spdist-invalid-print-sty, spdiv-empty-arg,%
+                    stat-var-conflict,%
                     spdom-invalid-arg, spfact-empty-arg, spfun-invalid-arg, spfuncomp-invalid-arg,%
                     spinterval-invalid-arg, spmQ-not-integer, spmQ-signed-part,%
                     spmQ-zero-denominator, spmangle-invalid-arg, spmarc-invalid-points,%
@@ -6076,7 +6078,8 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   reciben el \emph{argumento opcional} \myoarg{key \textnormal{\textcolor{gray}{=}} val}
 %   mediante el cual se establece la \emph{«forma»} en la que se
 %   verbalizarán en \mynvmath{NVDA/MathCAT} los símbolos de la estadística
-%   descriptiva.
+%   descriptiva y, con la llave \mykey{var}, el valor esperado, la
+%   desviación estándar y la varianza de una variable aleatoria.
 % \end{function}
 %
 % Si no se proporciona el \emph{argumento opcional}, |$\spmedia$|
@@ -6099,6 +6102,59 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % salida \texttt{PDF}, y \mynvmath{NVDA/MathCAT} verbalizará
 % \emph{«desviación estándar sigma»} y \emph{«varianza sigma al cuadrado»}.
 % Esta llave solo existe para |\spdesv| y |\spvarz|.
+%
+% \keyexampcmd{var}{variable aleatoria}{no usado}[spmedia,spdesv,spvarz]
+%
+% Establece la \emph{variable aleatoria} y cambia el símbolo de la
+% estadística descriptiva por el de la variable aleatoria: el valor esperado
+% en |\spmedia|, la desviación estándar en |\spdesv| y la varianza en
+% |\spvarz|. Por ejemplo:~|$\spmedia[var=X]$| imprimirá `$\spmedia[var=X]$'
+% en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará
+% \emph{«valor esperado de X»}; |$\spdesv[var=X]$| imprimirá
+% `$\spdesv[var=X]$' y verbalizará \emph{«desviación estándar de X»};
+% |$\spvarz[var=X]$| imprimirá `$\spvarz[var=X]$' y verbalizará
+% \emph{«varianza de X»}. La variable aleatoria admite cualquier expresión:
+% |$\spvarz[var={2X-3}]$| imprimirá `$\spvarz[var={2X-3}]$' y verbalizará
+% \emph{«varianza de dos X menos tres»}. Si el valor de la llave lleva
+% operaciones debe pasarse entre llaves `|{ }|'. Esta llave solo existe para
+% |\spmedia|, |\spdesv| y |\spvarz|.
+%
+% \begin{important}*
+%  La llave \mykey{var} no se puede usar junto con las llaves
+%  \mykey{sub-index} o \mykey{sigma}|=true|; si se usan juntas se devuelve
+%  un \enquote{error} y se detiene la compilación del documento.
+% \end{important}
+%
+% \keyexampcmd{print-sty}{paren \textnormal{\textcolor{lightgray}{\textbar}}
+%   brack}{brack}[spmedia,spvarz]
+%
+% Establece si se \emph{imprime} la variable aleatoria entre paréntesis o
+% entre corchetes, sin modificar la verbalización del comando. Si se
+% establece en |paren|, |$\spmedia[var=X,print-sty=paren]$| imprimirá
+% `$\spmedia[var=X,print-sty=paren]$' en la salida \texttt{PDF}; si se
+% establece en |brack|, imprimirá `$\spmedia[var=X]$'. Esta llave solo tiene
+% efecto con la llave \mykey{var} y solo existe para |\spmedia| y |\spvarz|.
+%
+% \keyexampcmd{read-sty}{expectation \textnormal{\textcolor{lightgray}{\textbar}}
+%   expected}{expected}[spmedia]
+%
+% Establece el \emph{concepto} que verbalizará \mynvmath{NVDA/MathCAT} para
+% el valor esperado, sin modificar la impresión del comando. Si se establece
+% en |expectation|, |$\spmedia[var=X,read-sty=expectation]$| se verbalizará
+% \emph{«esperanza de X»} en \mynvmath{NVDA/MathCAT}; si se establece en
+% |expected|, se verbalizará \emph{«valor esperado de X»}. Esta llave solo
+% tiene efecto con la llave \mykey{var} y solo existe para |\spmedia|.
+%
+% \keyexampcmd{print-sym}{short \textnormal{\textcolor{lightgray}{\textbar}}
+%   long}{short}[spvarz]
+%
+% Establece el \emph{símbolo} que se imprime para la varianza, sin modificar
+% la verbalización del comando. Si se establece en |long|,
+% |$\spvarz[var=X,print-sym=long]$| imprimirá
+% `$\spvarz[var=X,print-sym=long]$' en la salida \texttt{PDF}; si se
+% establece en |short|, imprimirá `$\spvarz[var=X]$'. En ambos casos
+% \mynvmath{NVDA/MathCAT} verbalizará \emph{«varianza de X»}. Esta llave
+% solo tiene efecto con la llave \mykey{var} y solo existe para |\spvarz|.
 %
 % \keyexampcmd{sub-index}{subíndice}{no usado}[spmedia,spmediana,spmoda,spdesv,spvarz]
 %
@@ -7393,6 +7449,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        \mykey{read-slash} set to |por| the slash has no intent, and with
 %        |partido-por| the denominator is read in singular.
 %      \item |\spdate| accepts the dot as separator, as in |02.01.1981|.
+%      \item |\spmedia|, |\spdesv| and |\spvarz| have the new key |var|, for
+%        the expected value, the standard deviation and the variance of a
+%        random variable, and |\spmedia| and |\spvarz| the keys |print-sty|,
+%        |read-sty| and |print-sym|.
 %      \item |\spmcd| and |\spmcm| read \emph{«de»} before the arguments, as
 %        \mynvmath{MathCAT} does, instead of \emph{«entre»}.
 %      \item Reading fixes in |\spang|, in the pauses of lists and coordinates,
@@ -21801,7 +21861,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 % median, |MO| for the mode, |s| for the standard deviation, |s^{2}| for the variance,
 % |R| for the range, |RIQ| for the interquartile range, |x_{\min}| for the minimum, and
 % |x_{\max}| for the maximum. Each one is read with the name of the concept;
-% |\spdesv| and |\spvarz| also read their letter.
+% |\spdesv| and |\spvarz| also read their letter. With the key
+% \mykey[spmedia,spdesv,spvarz]{var}, |\spmedia|, |\spdesv| and |\spvarz|
+% typeset instead the expectation |\mathrm{E}[X]|, the standard deviation
+% |\sigma_{X}| and the variance |\mathrm{V}[X]| of a random variable.
 %
 % \subsubsection{Definition of variables for the \texttt{stat} family}
 %
@@ -21858,6 +21921,47 @@ spmmli-tool -o -p build/ ejemplo.tex
 \tl_new:N \l_@@_stat_intent_tl
 %    \end{macrocode}
 % \end{variable}
+%
+% \begin{variable}[int]
+%   {
+%     \l_@@_spmedia_print_sty_str,
+%     \l_@@_spvarz_print_sty_str,
+%     \l_@@_spmedia_read_sty_str,
+%     \l_@@_spvarz_print_sym_str,
+%   }
+%   The variables \myhlc|\l_@@_spmedia_print_sty_str| and
+%   \myhlc|\l_@@_spvarz_print_sty_str| hold the values of the key
+%   \mykey[spmedia,spvarz]{print-sty}. The variable
+%   \myhlc|\l_@@_spmedia_read_sty_str| holds the value of the key
+%   \mykey[spmedia]{read-sty} and the variable
+%   \myhlc|\l_@@_spvarz_print_sym_str| the value of the key
+%   \mykey[spvarz]{print-sym}.
+%    \begin{macrocode}
+\str_new:N \l_@@_spmedia_print_sty_str
+\str_new:N \l_@@_spvarz_print_sty_str
+\str_new:N \l_@@_spmedia_read_sty_str
+\str_new:N \l_@@_spvarz_print_sym_str
+%    \end{macrocode}
+% \end{variable}
+%
+% \subsubsection{Definition of error messages for the \texttt{stat} family}
+%
+% \begin{macro}[int]{stat-var-conflict}
+%   The \enquote{error} |stat-var-conflict| is raised when the key
+%   \mykey[spmedia,spdesv,spvarz]{var} is used together with the key
+%   \mykey[spmedia,spdesv,spvarz]{sub-index} or with
+%   \mykey[spdesv,spvarz]{sigma}|=true|.
+%    \begin{macrocode}
+\msg_new:nnnn { spintent } { stat-var-conflict }
+  {
+    The~key~'var'~cannot~be~combined~with~'sub-index'~or~'sigma'~in~
+    '\tl_trim_spaces:n {#1}'~\msg_line_context:.
+  }
+  {
+    Remove~'sub-index'~and~'sigma',~or~remove~the~key~'var'.
+  }
+%    \end{macrocode}
+% \end{macro}
 %
 % \subsubsection{Definition of keys for the \texttt{stat} family}
 %
@@ -21923,6 +22027,94 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     |varianza s de x al cuadrado|; for the rest of the commands it
 %     starts in |false|.
 %   \end{important}
+% \end{macro}
+%
+% \begin{macro}[int]{var}
+%   The key \mykey[spmedia,spdesv,spvarz]{var} exists only for |\spmedia|,
+%   |\spdesv| and |\spvarz|, and it starts empty.
+%    \begin{macrocode}
+\clist_map_inline:nn { spmedia , spdesv , spvarz }
+  {
+    \keys_define:nn { spintent / #1 }
+      {
+        var .tl_set:c = { l_@@_ #1 _var_tl },
+        var .initial:n = ,
+        var .value_required:n = true,
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{print-sty}
+%   The key \mykey[spmedia,spvarz]{print-sty} exists only for |\spmedia| and
+%   |\spvarz|, and it starts in |brack|.
+%    \begin{macrocode}
+\clist_map_inline:nn { spmedia , spvarz }
+  {
+    \keys_define:nn { spintent / #1 }
+      {
+        print-sty .choices:nn = { paren , brack }
+          {
+            \int_case:nn { \l_keys_choice_int }
+              {
+                {1} { \str_set:cn { l_@@_ #1 _print_sty_str } { paren } }
+                {2} { \str_set:cn { l_@@_ #1 _print_sty_str } { brack } }
+              }
+          },
+        print-sty .initial:n = brack,
+        print-sty .value_required:n = true,
+        print-sty / unknown .code:n =
+          \msg_error:nneee { spintent } { unknown-choice }
+            { print-sty } { paren,~brack } { \exp_not:n {##1} },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{read-sty}
+%   The key \mykey[spmedia]{read-sty} exists only for |\spmedia|, and it
+%   starts in |expected|.
+%    \begin{macrocode}
+\keys_define:nn { spintent / spmedia }
+  {
+    read-sty .choices:nn = { expectation , expected }
+      {
+        \int_case:nn { \l_keys_choice_int }
+          {
+            {1} { \str_set:Nn \l_@@_spmedia_read_sty_str { expectation } }
+            {2} { \str_set:Nn \l_@@_spmedia_read_sty_str { expected } }
+          }
+      },
+    read-sty .initial:n = expected,
+    read-sty .value_required:n = true,
+    read-sty / unknown .code:n =
+      \msg_error:nneee { spintent } { unknown-choice }
+        { read-sty } { expectation,~expected } { \exp_not:n {#1} },
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{print-sym}
+%   The key \mykey[spvarz]{print-sym} exists only for |\spvarz|, and it
+%   starts in |short|.
+%    \begin{macrocode}
+\keys_define:nn { spintent / spvarz }
+  {
+    print-sym .choices:nn = { short , long }
+      {
+        \int_case:nn { \l_keys_choice_int }
+          {
+            {1} { \str_set:Nn \l_@@_spvarz_print_sym_str { short } }
+            {2} { \str_set:Nn \l_@@_spvarz_print_sym_str { long } }
+          }
+      },
+    print-sym .initial:n = short,
+    print-sym .value_required:n = true,
+    print-sym / unknown .code:n =
+      \msg_error:nneee { spintent } { unknown-choice }
+        { print-sym } { short,~long } { \exp_not:n {#1} },
+  }
+%    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}[int]{silent, read-arg, unknown}
@@ -22103,16 +22295,142 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_stat_var_intent:nn}
+%   The function \myhlc|\@@_stat_var_intent:nn| builds the name of the intent
+%   with the key \mykey{var}. It receives the short name of the command in
+%   `|#1|' and the name of the concept in `|#2|'. With
+%   \mykey{silent}|=true|, the intent is `\myhlc|_-|'; with
+%   \mykey{read-arg} given, it is \myhlc|_|\mymeta{read-arg}|:nofix|;
+%   otherwise it is the concept followed by |-de:prefix($v)|. It stores the
+%   name of the intent in \myhlc|\l_@@_stat_intent_tl|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_stat_var_intent:nn
+  {
+    \tl_set:Ne \l_@@_stat_intent_tl
+      {
+        \bool_if:cTF { l_@@_ #1 _silent_bool }
+          { _- }
+          {
+            \tl_if_empty:cTF { l_@@_ #1 _read_arg_tl }
+              { _ #2 -de:prefix($v) }
+              { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_stat_var_arg:n}
+%   The function \myhlc|\@@_stat_var_arg:n| typesets the value of the key
+%   \mykey{var} of the command `|#1|' as the |\MathMLarg| named |v|. The
+%   function \myhlc|\@@_inner_sep:| goes first in it, so that the |arg| is
+%   kept when the random variable is a sole node.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_stat_var_arg:n
+  {
+    \MathMLarg { v }
+      {
+        \@@_inner_sep:
+        \tl_use:c { l_@@_ #1 _var_tl }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_stat_var_mathml:nn, \@@_stat_var_sub_mathml:nn}
+%   The function \myhlc|\@@_stat_var_mathml:nn| receives the short name of
+%   the command in `|#1|' and the symbol in `|#2|'. It typesets the symbol
+%   followed by the random variable between silent parentheses or brackets,
+%   according to \mykey{print-sty}, inside one native |\MathMLintent| with
+%   the intent stored in \myhlc|\l_@@_stat_intent_tl|.
+%
+%   The function \myhlc|\@@_stat_var_sub_mathml:nn| receives the same
+%   arguments and typesets the random variable as the subscript of the
+%   symbol. In both, \myhlc|\@@_inner_sep:| goes first, because luamml drops
+%   the intent from a sole node that carries a subscript.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_stat_var_mathml:nn
+  {
+    \@@_invisible_sep:
+    \MathMLintent { \l_@@_stat_intent_tl }
+      {
+        \@@_inner_sep:
+        #2
+        \str_if_eq:eeTF { \str_use:c { l_@@_ #1 _print_sty_str } } { paren }
+          {
+            \MathMLintent { :silent } { \lparen }
+            \@@_stat_var_arg:n {#1}
+            \MathMLintent { :silent } { \rparen }
+          }
+          {
+            \MathMLintent { :silent } { \lbrack }
+            \@@_stat_var_arg:n {#1}
+            \MathMLintent { :silent } { \rbrack }
+          }
+      }
+  }
+\cs_new_protected:Nn \@@_stat_var_sub_mathml:nn
+  {
+    \@@_invisible_sep:
+    \MathMLintent { \l_@@_stat_intent_tl }
+      {
+        \@@_inner_sep:
+        #2
+        \c_math_subscript_token { \@@_stat_var_arg:n {#1} }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_stat_var_check:nnn}
+%   The function \myhlc|\@@_stat_var_check:nnn| receives the short name of
+%   the command in `|#1|', the boolean of the key \mykey{sigma} in `|#2|',
+%   or |\c_false_bool| when the command has no such key, and the code that
+%   typesets the random variable in `|#3|'. It raises the \enquote{error}
+%   |stat-var-conflict| when \mykey{sub-index} is given or `|#2|' is
+%   |true|; otherwise it runs `|#3|'.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_stat_var_check:nnn
+  {
+    \bool_lazy_or:nnTF
+      { ! \str_if_empty_p:c { l_@@_ #1 _sub_index_str } } {#2}
+      {
+        \msg_error:nne { spintent } { stat-var-conflict }
+          { \token_to_str:c {#1} }
+      }
+      {#3}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\spmedia, \spmediana, \spmoda}
 %   The public commands \ics*{spmedia}, \ics*{spmediana} and \ics*{spmoda} delegate
 %   execution to \myhlc|\@@_stat_exec:nnn|, which prints the symbols |MA|,
 %   |MD| and |MO| through \myhlc|\@@_stat_simple:nnn| with the concepts
-%   |media-aritmética|, |mediana| and |moda|.
+%   |media-aritmética|, |mediana| and |moda|. With the key
+%   \mykey[spmedia]{var}, |\spmedia| prints instead |\mathrm{E}| through
+%   \myhlc|\@@_stat_var_mathml:nn| with the concept |valor-esperado|, or
+%   |esperanza| when \mykey[spmedia]{read-sty} is |expectation|.
 %    \begin{macrocode}
 \NewDocumentCommand \spmedia { O{} }
   {
     \@@_stat_exec:nnn { spmedia } {#1}
-      { \@@_stat_simple:nnn { spmedia } { \mathrm{MA} } { media-aritmética } }
+      {
+        \tl_if_empty:NTF \l_@@_spmedia_var_tl
+          {
+            \@@_stat_simple:nnn { spmedia } { \mathrm{MA} }
+              { media-aritmética }
+          }
+          {
+            \@@_stat_var_check:nnn { spmedia } { \c_false_bool }
+              {
+                \str_if_eq:VnTF \l_@@_spmedia_read_sty_str { expectation }
+                  { \@@_stat_var_intent:nn { spmedia } { esperanza } }
+                  { \@@_stat_var_intent:nn { spmedia } { valor-esperado } }
+                \@@_stat_var_mathml:nn { spmedia } { \mathrm{E} }
+              }
+          }
+      }
   }
 \NewDocumentCommand \spmediana { O{} }
   {
@@ -22133,20 +22451,35 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\@@_stat_mathml:nnnn| directly. The symbol is |s|, or |\sigma|
 %   when \mykey{sigma} is |true|, and its name is part of the spoken
 %   content; |\spvarz| adds the exponent |2|, spoken |al-cuadrado|. The
-%   concepts are |desviación-estándar| and |varianza|.
+%   concepts are |desviación-estándar| and |varianza|. With the key
+%   \mykey[spdesv,spvarz]{var}, |\spdesv| prints |\sigma| with the random
+%   variable as subscript through \myhlc|\@@_stat_var_sub_mathml:nn|, and
+%   |\spvarz| prints |\mathrm{V}|, or |\mathrm{Var}| when
+%   \mykey[spvarz]{print-sym} is |long|, through
+%   \myhlc|\@@_stat_var_mathml:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spdesv { O{} }
   {
     \@@_stat_exec:nnn { spdesv } {#1}
       {
-        \bool_if:NTF \l_@@_spdesv_sigma_bool
+        \tl_if_empty:NTF \l_@@_spdesv_var_tl
           {
-            \@@_stat_letter:nnnn { spdesv } { \sigma }
-              { desviación-estándar } { sigma }
+            \bool_if:NTF \l_@@_spdesv_sigma_bool
+              {
+                \@@_stat_letter:nnnn { spdesv } { \sigma }
+                  { desviación-estándar } { sigma }
+              }
+              {
+                \@@_stat_letter:nnnn { spdesv } { s }
+                  { desviación-estándar } { s }
+              }
           }
           {
-            \@@_stat_letter:nnnn { spdesv } { s }
-              { desviación-estándar } { s }
+            \@@_stat_var_check:nnn { spdesv } { \l_@@_spdesv_sigma_bool }
+              {
+                \@@_stat_var_intent:nn { spdesv } { desviación-estándar }
+                \@@_stat_var_sub_mathml:nn { spdesv } { \sigma }
+              }
           }
       }
   }
@@ -22154,18 +22487,30 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \@@_stat_exec:nnn { spvarz } {#1}
       {
-        \bool_if:NTF \l_@@_spvarz_sigma_bool
+        \tl_if_empty:NTF \l_@@_spvarz_var_tl
           {
-            \@@_stat_intent:nnnn { spvarz } { varianza } { sigma }
-              { al-cuadrado }
-            \@@_stat_mathml:nnnn { spvarz } { \sigma } { 2 }
-              { \l_@@_stat_intent_tl }
+            \bool_if:NTF \l_@@_spvarz_sigma_bool
+              {
+                \@@_stat_intent:nnnn { spvarz } { varianza } { sigma }
+                  { al-cuadrado }
+                \@@_stat_mathml:nnnn { spvarz } { \sigma } { 2 }
+                  { \l_@@_stat_intent_tl }
+              }
+              {
+                \@@_stat_intent:nnnn { spvarz } { varianza } { s }
+                  { al-cuadrado }
+                \@@_stat_mathml:nnnn { spvarz } { s } { 2 }
+                  { \l_@@_stat_intent_tl }
+              }
           }
           {
-            \@@_stat_intent:nnnn { spvarz } { varianza } { s }
-              { al-cuadrado }
-            \@@_stat_mathml:nnnn { spvarz } { s } { 2 }
-              { \l_@@_stat_intent_tl }
+            \@@_stat_var_check:nnn { spvarz } { \l_@@_spvarz_sigma_bool }
+              {
+                \@@_stat_var_intent:nn { spvarz } { varianza }
+                \str_if_eq:VnTF \l_@@_spvarz_print_sym_str { long }
+                  { \@@_stat_var_mathml:nn { spvarz } { \mathrm{Var} } }
+                  { \@@_stat_var_mathml:nn { spvarz } { \mathrm{V} } }
+              }
           }
       }
   }

@@ -447,6 +447,47 @@
 % doc: «(silencio)»
 132. Factorial silenciado: $\spfact[silent=true]{5}$.
 
+\section*{K. Valor esperado, varianza y desviación estándar de una variable aleatoria}
+
+% doc: «valor esperado de x»
+133. Valor esperado: $\spmedia[var=X]$.
+
+% doc: «esperanza de x»
+134. Esperanza: $\spmedia[var=X,read-sty=expectation]$.
+
+% doc: «valor esperado de x»
+135. Valor esperado con paréntesis: $\spmedia[var=X,print-sty=paren]$.
+
+% doc: «valor esperado de a x más b»
+136. Valor esperado de una expresión: $\spmedia[var={aX+b}]$.
+
+% doc: «valor esperado de x sub 1»
+137. Valor esperado con subíndice: $\spmedia[var=X_{1}]$.
+
+% doc: «valor esperado de x al cuadrado»
+138. Valor esperado de una potencia: $\spmedia[var={X^{2}}]$.
+
+% doc: «varianza de x»
+139. Varianza: $\spvarz[var=X]$.
+
+% doc: «varianza de x»
+140. Varianza con el símbolo largo: $\spvarz[var=X,print-sym=long]$.
+
+% doc: «varianza de x»
+141. Varianza con paréntesis: $\spvarz[var=X,print-sym=long,print-sty=paren]$.
+
+% doc: «varianza de 2 x menos 3»
+142. Varianza de una expresión: $\spvarz[var={2X-3}]$.
+
+% doc: «desviación estándar de x»
+143. Desviación estándar: $\spdesv[var=X]$.
+
+% doc: «media»
+144. Valor esperado con verbalización propia: $\spmedia[var=X,read-arg=media]$.
+
+% doc: «(silencio)»
+145. Valor esperado silenciado: $\spmedia[var=X,silent=true]$.
+
 \START
 
 \SHOWPDFTAGS

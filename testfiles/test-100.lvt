@@ -889,6 +889,21 @@ $\spdist[var=X,dist=Exp,read-sty=foo]{\lambda}$
 \TYPE{[spdist-unknown-read-cmd]}
 $\spdist[var=X,dist=N,read-cmd=foo]{0,1}$
 
+\TYPE{[stat-var-conflict-sigma]}
+$\spvarz[var=X,sigma=true]$
+
+\TYPE{[stat-var-conflict-sub-index]}
+$\spmedia[var=X,sub-index=x]$
+
+\TYPE{[stat-unknown-print-sty]}
+$\spmedia[var=X,print-sty=foo]$
+
+\TYPE{[stat-unknown-print-sym]}
+$\spvarz[var=X,print-sym=foo]$
+
+\TYPE{[stat-unknown-read-sty]}
+$\spmedia[var=X,read-sty=foo]$
+
 \OMIT
 
 \end{document}
