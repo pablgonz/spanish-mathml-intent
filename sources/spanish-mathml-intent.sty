@@ -722,9 +722,25 @@
         \__spintent_spunit_print_product:n { above }
         \tl_if_empty:NF \l__spintent_luaset_arg_below_tl
           {
-            \str_if_empty:NTF \l__spintent_spunit_read_slash_str
-              { / }
-              { \MathMLintent { \l__spintent_spunit_read_slash_str } { / } }
+            /
+            \__spintent_spunit_print_product:n { below }
+          }
+      }
+  }
+\cs_new_protected:Nn \__spintent_spunit_slash_mathml:
+  {
+    \MathMLintent { \l__spintent_spunit_read_slash_str :infix($a,$b) }
+      {
+        \MathMLarg { a }
+          {
+            \tl_if_empty:NF \l__spintent_luaset_part_int_tl
+              { \__spintent_spnum_mathml: \, }
+            \__spintent_spunit_print_product:n { above }
+          }
+        /
+        \MathMLarg { b }
+          {
+            \__spintent_inner_sep:
             \__spintent_spunit_print_product:n { below }
           }
       }
@@ -781,11 +797,17 @@
           { \__spintent_spunit_sexa_mathml: }
       }
       {
-        \tl_if_empty:NF \l__spintent_luaset_part_int_tl
+        \bool_lazy_or:nnTF
+          { \str_if_empty_p:N \l__spintent_spunit_read_slash_str }
+          { \tl_if_empty_p:N \l__spintent_luaset_arg_below_tl }
           {
-            \__spintent_spnum_mathml: \,
+            \tl_if_empty:NF \l__spintent_luaset_part_int_tl
+              {
+                \__spintent_spnum_mathml: \,
+              }
+            \__spintent_print_spunit_hierarchy:
           }
-        \__spintent_print_spunit_hierarchy:
+          { \__spintent_spunit_slash_mathml: }
       }
   }
 \cs_new_protected:Nn \__spintent_spunit_sexa_mathml:
@@ -2230,7 +2252,7 @@
             \MathMLintent { :silent } { \rparen }
           }
       }
-      { \__spintent_spdiv_render_op:nn {#1} {#2} }
+      { { \__spintent_spdiv_render_op:nn {#1} {#2} } }
   }
 \cs_new_protected:Nn \__spintent_spdiv_exec:nnn
   {
@@ -8349,6 +8371,7 @@
 \str_new:N \l__spintent_spdist_print_sty_str
 \str_new:N \l__spintent_spdist_read_sty_str
 \str_new:N \l__spintent_spdist_read_cmd_str
+\str_new:N \l__spintent_spdist_fun_str
 \tl_new:N  \l__spintent_spdist_intent_tl
 \tl_new:N  \l__spintent_spdist_root_tl
 \msg_new:nnnn { spintent } { spdist-missing-dist }
@@ -8375,6 +8398,23 @@
   {
     The~'sub'~style~is~only~for~'t',~'chi'~and~'F',~and~'brack'~and~'set'~are~
     only~for~'U'.
+  }
+\msg_new:nnnn { spintent } { spdist-invalid-fun }
+  {
+    Invalid~keys~with~'fun=#1'~for~'\token_to_str:N \spdist'~\msg_line_context:.
+  }
+  {
+    With~'fun'~the~key~'print-sty'~is~not~used~and~'read-sty'~only~accepts~
+    'discrete'~and~'density'.
+  }
+\msg_new:nnnn { spintent } { spdist-invalid-fun-arg }
+  {
+    Invalid~argument~'#1'~or~key~'var'~with~'fun'~for~'\token_to_str:N \spdist'~
+    \msg_line_context:.
+  }
+  {
+    With~'fun'~the~argument~is~a~single~point~and~the~key~'var'~a~single~
+    random~variable.
   }
 \msg_new:nnnn { spintent } { spdist-invalid-arg }
   {
@@ -8413,7 +8453,7 @@
         { print-sty } { auto,~paren,~sub,~brack,~set }
         { \exp_not:n {#1} },
     read-sty  .choices:nn =
-      { auto , std , variance , rate , mean , scale , discrete }
+      { auto , std , variance , rate , mean , scale , discrete , density }
       {
         \int_case:nn { \l_keys_choice_int }
           {
@@ -8424,13 +8464,15 @@
             {5} { \str_set:Nn \l__spintent_spdist_read_sty_str { mean } }
             {6} { \str_set:Nn \l__spintent_spdist_read_sty_str { scale } }
             {7} { \str_set:Nn \l__spintent_spdist_read_sty_str { discrete } }
+            {8} { \str_set:Nn \l__spintent_spdist_read_sty_str { density } }
           }
       },
     read-sty  .initial:n = auto,
     read-sty  .value_required:n = true,
     read-sty / unknown .code:n =
       \msg_error:nneee { spintent } { unknown-choice }
-        { read-sty } { auto,~std,~variance,~rate,~mean,~scale,~discrete }
+        { read-sty }
+        { auto,~std,~variance,~rate,~mean,~scale,~discrete,~density }
         { \exp_not:n {#1} },
     read-cmd  .choices:nn = { school , mathcat }
       {
@@ -8449,6 +8491,12 @@
       { \__spintent_sanitize_affix:Nn \l__spintent_spdist_read_arg_tl {#1} },
     read-arg  .initial:n = ,
     read-arg  .value_required:n = true,
+    fun       .choices:nn = { F , f }
+      { \str_set:Ne \l__spintent_spdist_fun_str { \l_keys_choice_tl } },
+    fun       .value_required:n = true,
+    fun / unknown .code:n =
+      \msg_error:nneee { spintent } { unknown-choice }
+        { fun } { F,~f } { \exp_not:n {#1} },
     unknown   .code:n =
       {
         \str_set:Nn \l__spintent_command_name_str { spdist }
@@ -8654,7 +8702,39 @@
           }
       }
   }
+\cs_new_protected:Nn \__spintent_spdist_function:
+  {
+    \MathMLintent { _en:infix($f,$p) }
+      {
+        \MathMLarg { f }
+          {
+            \str_if_empty:NTF \l__spintent_spdist_luaset_lhs_str
+              {
+                \MathMLintent { _ \l__spintent_spdist_luaset_head_str }
+                  { \str_use:N \l__spintent_spdist_luaset_name_str }
+              }
+              {
+                \MathMLintent { _ \l__spintent_spdist_luaset_head_str -de:prefix($v) }
+                  {
+                    \__spintent_inner_sep:
+                    \str_use:N \l__spintent_spdist_luaset_name_str
+                    \c_math_subscript_token
+                      { \MathMLarg { v } { \__spintent_spdist_value:n { lhs } } }
+                  }
+              }
+          }
+        \MathMLintent { :silent } { \lparen }
+        \MathMLarg { p } { \__spintent_spdist_value:n { first } }
+        \MathMLintent { :silent } { \rparen }
+      }
+  }
 \cs_new_protected:Nn \__spintent_spdist_content:
+  {
+    \str_if_eq:VnTF \l__spintent_spdist_luaset_kind_str { fun }
+      { \__spintent_spdist_function: }
+      { \__spintent_spdist_relation: }
+  }
+\cs_new_protected:Nn \__spintent_spdist_relation:
   {
     \str_if_empty:NTF \l__spintent_spdist_luaset_lhs_str
       { \__spintent_spdist_distribution: }
@@ -8693,6 +8773,20 @@
   }
 \cs_new_protected:Nn \__spintent_spdist_plain:
   {
+    \str_if_eq:VnTF \l__spintent_spdist_luaset_kind_str { fun }
+      {
+        \str_use:N \l__spintent_spdist_luaset_name_str
+        \str_if_empty:NF \l__spintent_spdist_luaset_lhs_str
+          {
+            \c_math_subscript_token
+              { \str_use:N \l__spintent_spdist_luaset_lhs_str }
+          }
+        \lparen \str_use:N \l__spintent_spdist_luaset_first_str \rparen
+      }
+      { \__spintent_spdist_plain_relation: }
+  }
+\cs_new_protected:Nn \__spintent_spdist_plain_relation:
+  {
     \str_if_empty:NF \l__spintent_spdist_luaset_lhs_str
       {
         \str_use:N \l__spintent_spdist_luaset_lhs_str
@@ -8727,12 +8821,13 @@
 \cs_new_protected:Nn \__spintent_spdist_exec:nn
   {
     \keys_set:nn { spintent / spdist } {#1}
-    \__spintent_luafun_spdist_parse_and_set:nnnnnn
+    \__spintent_luafun_spdist_parse_and_set:nnnnnnn
       { \exp_not:V \l__spintent_spdist_var_tl }
       { \exp_not:V \l__spintent_spdist_dist_str }
       { \exp_not:V \l__spintent_spdist_print_sty_str }
       { \exp_not:V \l__spintent_spdist_read_sty_str }
       { \exp_not:V \l__spintent_spdist_read_cmd_str }
+      { \exp_not:V \l__spintent_spdist_fun_str }
       { \exp_not:n {#2} }
     \str_case:VnF \l__spintent_spdist_luaset_error_str
       {
@@ -8753,6 +8848,16 @@
             \msg_error:nnee { spintent } { spdist-invalid-print-sty }
               { \exp_not:V \l__spintent_spdist_dist_str }
               { \exp_not:V \l__spintent_spdist_print_sty_str }
+          }
+        { fun }
+          {
+            \msg_error:nne { spintent } { spdist-invalid-fun }
+              { \exp_not:V \l__spintent_spdist_fun_str }
+          }
+        { funargs }
+          {
+            \msg_error:nne { spintent } { spdist-invalid-fun-arg }
+              { \exp_not:n {#2} }
           }
       }
       { \msg_error:nne { spintent } { spdist-invalid-arg } { \exp_not:n {#2} } }

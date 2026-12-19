@@ -6725,7 +6725,9 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   parámetros. Las familias que reconoce son la normal, la binomial, la de
 %   Bernoulli, la de Poisson, la uniforme, la exponencial, la geométrica, la
 %   hipergeométrica, la gamma, la beta, la $t$ de Student, la chi cuadrado y la
-%   $F$ de Snedecor.
+%   $F$ de Snedecor. Con la llave \mykey{fun}, el comando imprime en cambio la
+%   función de distribución o la función de densidad de la variable aleatoria,
+%   y el \emph{argumento obligatorio} es el punto.
 % \end{function}
 %
 % Si se proporciona la llave \mykey{dist}, |$\spdist[var=X,dist=N]{\mu,\sigma^2}$|
@@ -6800,6 +6802,22 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % no son los de la familia o alguno está vacío y cuando las llaves o los
 % paréntesis no están balanceados.
 %
+% Con la llave \mykey{fun}, el \emph{argumento obligatorio} es el punto en el
+% que se evalúa la función y la llave \mykey{dist} deja de ser obligatoria. Por
+% ejemplo:~|$\spdist[var=X,fun=F]{x}$| imprimirá `$\spdist[var=X,fun=F]{x}$' y
+% \mynvmath{NVDA/MathCAT} verbalizará \emph{«función de distribución de X en
+% x»}; |$\spdist[var=X,fun=f]{x}$| imprimirá `$\spdist[var=X,fun=f]{x}$' y
+% verbalizará \emph{«función de densidad de X en x»}. Sin la llave \mykey{var},
+% |$\spdist[fun=F]{x}$| imprimirá `$\spdist[fun=F]{x}$' y verbalizará
+% \emph{«función de distribución en x»}. Si la llave \mykey{dist} indica una
+% familia discreta, la binomial, la de Bernoulli, la de Poisson, la geométrica
+% o la hipergeométrica, |$\spdist[var=X,dist=B,fun=f]{x}$| imprimirá
+% `$\spdist[var=X,dist=B,fun=f]{x}$' y verbalizará \emph{«función de
+% probabilidad de X en x»}; con las demás familias, o sin la llave
+% \mykey{dist}, se verbaliza \emph{«función de densidad»}. El punto admite
+% cualquier expresión, como en |$\spdist[var=X,fun=F]{3}$|, que se verbaliza
+% \emph{«función de distribución de X en 3»}.
+%
 % \subsubsection*{Llaves para \cs[no-index]{spdist}}
 %
 % \keyexampcmd{dist}{familia}{no usado}[spdist]
@@ -6810,7 +6828,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % exponencial, |Ge|, |G| o |Geo| para la geométrica, |H| para la
 % hipergeométrica, |Gamma| para la gamma, |Beta| para la beta, |t| para la $t$
 % de Student, |chi| para la chi cuadrado y |F| para la $F$ de Snedecor. El
-% valor de esta llave es obligatorio.
+% valor de esta llave es obligatorio, salvo con la llave \mykey{fun}.
 %
 % \keyexampcmd{var}{variable}{no usado}[spdist]
 %
@@ -6819,7 +6837,18 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \mynvmath{NVDA/MathCAT} verbaliza solo su lectura. Si el valor tiene comas
 % fuera de llaves y paréntesis, hay más de una variable y la lectura es
 % \emph{«se distribuyen»}. El valor de esta llave con comas debe pasarse
-% entre llaves `|{ }|'.
+% entre llaves `|{ }|'. Con la llave \mykey{fun}, la variable se imprime en
+% el subíndice de la función y solo admite una variable.
+%
+% \keyexampcmd{fun}{F \textnormal{\textcolor{lightgray}{\textbar}} f}{no usado}[spdist]
+%
+% Establece la \emph{función} que se imprime. Con |F| se imprime la función de
+% distribución, $F(x)$, y con |f| la función de densidad, $f(x)$, que para una
+% familia discreta es la función de probabilidad. Con esta llave no se usa la
+% llave \mykey{print-sty} y la llave \mykey{read-sty} solo admite |discrete| y
+% |density|, y el \emph{argumento obligatorio} y la llave \mykey{var} deben
+% tener un solo valor; en otro caso se devuelve un \enquote{error} y se
+% detiene la compilación del documento.
 %
 % \keyexampcmd{print-sty}{auto \textnormal{\textcolor{lightgray}{\textbar}}
 %   paren \textnormal{\textcolor{lightgray}{\textbar}} sub
@@ -6851,7 +6880,8 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \textnormal{\textcolor{lightgray}{\textbar}} rate
 %   \textnormal{\textcolor{lightgray}{\textbar}} mean
 %   \textnormal{\textcolor{lightgray}{\textbar}} scale
-%   \textnormal{\textcolor{lightgray}{\textbar}} discrete}{auto}[spdist]
+%   \textnormal{\textcolor{lightgray}{\textbar}} discrete
+%   \textnormal{\textcolor{lightgray}{\textbar}} density}{auto}[spdist]
 %
 % Establece qué \emph{significa} el parámetro para
 % \mynvmath{NVDA/MathCAT} en las familias que se leen de más de una forma. Con
@@ -6878,7 +6908,12 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % uniforme |U(a,b)| se verbaliza como discreta:
 % |$\spdist[var=X,dist=U,read-sty=discrete]{1,n}$| imprimirá
 % `$\spdist[var=X,dist=U,read-sty=discrete]{1,n}$' y verbalizará \emph{«X se
-% distribuye uniforme discreta entre 1 y n»}. Un valor que no corresponde a la
+% distribuye uniforme discreta entre 1 y n»}. Con la llave \mykey{fun}|=f|,
+% |discrete| verbaliza \emph{«función de probabilidad»} sin la llave
+% \mykey{dist}, y |density| verbaliza \emph{«función de densidad»} también
+% con una familia discreta:
+% |$\spdist[var=X,dist=B,fun=f,read-sty=density]{x}$| verbalizará
+% \emph{«función de densidad de X en x»}. Un valor que no corresponde a la
 % familia se ignora.
 %
 % \keyexampcmd{read-cmd}{school \textnormal{\textcolor{lightgray}{\textbar}}
@@ -7339,9 +7374,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item Documentation: the long names set with |\myhlc| may break
 %        after an underscore, which removes the overfull and underfull boxes of
 %        the manual.
-%      \item New commands |\spdist|, for the probability distributions, and
-%        |\spnord|, for the ordinal numbers from 1 to 99. |\spsiglo| has the new
-%        keys |ordinal| and |gender|.
+%      \item New commands |\spdist|, for the probability distributions and
+%        their distribution and density functions, and |\spnord|, for the
+%        ordinal numbers from 1 to 99. |\spsiglo| has the new keys |ordinal|
+%        and |gender|.
 %      \item |\spunit| accepts the prefix $\mathrm{µ}$, the units in everyday use
 %        and computing, the legal units and more Unicode input, and agrees the
 %        name of the unit with the number. Their symbols can no longer be
@@ -22599,7 +22635,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 % the key \mykey[spdist]{dist}, the random variable from the key
 % \mykey[spdist]{var} and the \mymarg{argument} holds the parameters, for
 % example, \emph{«X se distribuye normal con media mu y varianza sigma al
-% cuadrado»}.
+% cuadrado»}. With the key \mykey[spdist]{fun}, it typesets instead the
+% distribution function |F(x)| or the density function |f(x)| of the random
+% variable, and the \mymarg{argument} is the point, for example,
+% \emph{«función de distribución de X en x»}.
 %
 % \subsubsection{Definition of variables for \cs[no-index]{spdist}}
 %
@@ -22613,14 +22652,19 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spdist_luaset_plural_str,
 %   }
 %   These variables are set by the function
-%   \myhlc|\@@_luafun_spdist_parse_and_set:nnnnnn|. The variable
+%   \myhlc|\@@_luafun_spdist_parse_and_set:nnnnnnn|. The variable
 %   \myhlc|\l_@@_spdist_luaset_error_str| stores |false|, |nodist| when the
 %   key \mykey[spdist]{dist} is empty, |family| when its value is not in the
 %   table, |form| when the key \mykey[spdist]{print-sty} does not belong to the
-%   family, or |args| when the \mymarg{argument} or the key
-%   \mykey[spdist]{var} is not valid. The variable
+%   family, |fun| when the key \mykey[spdist]{fun} comes with
+%   \mykey[spdist]{print-sty} or with a value of \mykey[spdist]{read-sty} for
+%   the parameters, |funargs| when, with the key \mykey[spdist]{fun}, the
+%   \mymarg{argument} or the key \mykey[spdist]{var} is not one value, or
+%   |args| when the \mymarg{argument} or the key \mykey[spdist]{var} is not
+%   valid. The variable
 %   \myhlc|\l_@@_spdist_luaset_kind_str| stores |paren|, |sub|, |brack| or
-%   |set| according to how the parameters are printed, the variable
+%   |set| according to how the parameters are printed, or |fun| with the key
+%   \mykey[spdist]{fun}, the variable
 %   \myhlc|\l_@@_spdist_luaset_sep_str| stores the separator of the
 %   parameters, a comma or, when the \mymarg{argument} has semicolons, a
 %   semicolon, the variable \myhlc|\l_@@_spdist_luaset_nparam_str| stores the
@@ -22653,9 +22697,11 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   are degrees of freedom. The variable
 %   \myhlc|\l_@@_spdist_luaset_name_str| stores the name of the
 %   distribution as it is printed, between |\mathrm| when it has more than
-%   one letter. The variables
+%   one letter, or |F| or |f| with the key \mykey[spdist]{fun}. The variables
 %   \myhlc|\l_@@_spdist_luaset_head_str| and \myhlc|\l_@@_spdist_luaset_mid_str|
-%   store the words of the reading before the parameters and between them.
+%   store the words of the reading before the parameters and between them;
+%   with the key \mykey[spdist]{fun}, \myhlc|\l_@@_spdist_luaset_head_str|
+%   stores the name of the function, such as |función-de-densidad|.
 %    \begin{macrocode}
 \str_new:N \l_@@_spdist_luaset_family_str
 \str_new:N \l_@@_spdist_luaset_df_str
@@ -22684,7 +22730,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   variable and the variables \myhlc|\l_@@_spdist_luaset_first_str|,
 %   \myhlc|\l_@@_spdist_luaset_second_str| and
 %   \myhlc|\l_@@_spdist_luaset_third_str| store the first, the second and
-%   the third parameter. Their |_composite_str| variables store |true| when
+%   the third parameter; with the key \mykey[spdist]{fun}, the variable
+%   \myhlc|\l_@@_spdist_luaset_first_str| stores the point. Their
+%   |_composite_str| variables store |true| when
 %   the value is a sole subscripted, superscripted or radical node. Their
 %   |_school_str| variables store the body of the literal intent of a value
 %   that is a capital letter or a letter with a subscript, such as |X| or
@@ -22714,6 +22762,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spdist_print_sty_str,
 %     \l_@@_spdist_read_sty_str,
 %     \l_@@_spdist_read_cmd_str,
+%     \l_@@_spdist_fun_str,
 %     \l_@@_spdist_intent_tl,
 %     \l_@@_spdist_root_tl,
 %   }
@@ -22726,7 +22775,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\l_@@_spdist_print_sty_str|, \myhlc|\l_@@_spdist_read_sty_str|
 %   and \myhlc|\l_@@_spdist_read_cmd_str| the values of the keys
 %   \mykey[spdist]{print-sty}, \mykey[spdist]{read-sty} and
-%   \mykey[spdist]{read-cmd}. The token list variable
+%   \mykey[spdist]{read-cmd}. The string variable
+%   \myhlc|\l_@@_spdist_fun_str| stores the value of the key
+%   \mykey[spdist]{fun}, empty when it is not given. The token list variable
 %   \myhlc|\l_@@_spdist_intent_tl| stores the intent of the distribution and
 %   the token list variable \myhlc|\l_@@_spdist_root_tl| the name of the
 %   intent that joins the random variable and the distribution.
@@ -22737,6 +22788,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 \str_new:N \l_@@_spdist_print_sty_str
 \str_new:N \l_@@_spdist_read_sty_str
 \str_new:N \l_@@_spdist_read_cmd_str
+\str_new:N \l_@@_spdist_fun_str
 \tl_new:N  \l_@@_spdist_intent_tl
 \tl_new:N  \l_@@_spdist_root_tl
 %    \end{macrocode}
@@ -22749,6 +22801,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     spdist-missing-dist,
 %     spdist-invalid-family,
 %     spdist-invalid-print-sty,
+%     spdist-invalid-fun,
+%     spdist-invalid-fun-arg,
 %     spdist-invalid-arg,
 %   }
 %   The following \enquote{error}s are raised:
@@ -22757,6 +22811,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \item |spdist-invalid-family|, when its value is not in the table;
 %   \item |spdist-invalid-print-sty|, when the key \mykey[spdist]{print-sty} does not belong to the
 %   family;
+%   \item |spdist-invalid-fun|, when the key \mykey[spdist]{fun} comes with the key
+%   \mykey[spdist]{print-sty} or with a value of \mykey[spdist]{read-sty} other than
+%   |discrete| and |density|;
+%   \item |spdist-invalid-fun-arg|, when, with the key \mykey[spdist]{fun}, the \mymarg{argument}
+%   is empty, is not balanced or has more than one value, or the key \mykey[spdist]{var} has more
+%   than one random variable;
 %   \item |spdist-invalid-arg|, when the \mymarg{argument} does not have the number of parameters of
 %   the family or has an empty one, or when the key \mykey[spdist]{var} is not balanced.
 %   \end{itemize}
@@ -22786,6 +22846,23 @@ spmmli-tool -o -p build/ ejemplo.tex
     The~'sub'~style~is~only~for~'t',~'chi'~and~'F',~and~'brack'~and~'set'~are~
     only~for~'U'.
   }
+\msg_new:nnnn { spintent } { spdist-invalid-fun }
+  {
+    Invalid~keys~with~'fun=#1'~for~'\token_to_str:N \spdist'~\msg_line_context:.
+  }
+  {
+    With~'fun'~the~key~'print-sty'~is~not~used~and~'read-sty'~only~accepts~
+    'discrete'~and~'density'.
+  }
+\msg_new:nnnn { spintent } { spdist-invalid-fun-arg }
+  {
+    Invalid~argument~'#1'~or~key~'var'~with~'fun'~for~'\token_to_str:N \spdist'~
+    \msg_line_context:.
+  }
+  {
+    With~'fun'~the~argument~is~a~single~point~and~the~key~'var'~a~single~
+    random~variable.
+  }
 \msg_new:nnnn { spintent } { spdist-invalid-arg }
   {
     Invalid~argument~'#1'~for~'\token_to_str:N \spdist'~\msg_line_context:.
@@ -22800,10 +22877,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \subsubsection{Definition of keys for \cs[no-index]{spdist}}
 %
 % \begin{macro}[int]
-%   {silent, var, dist, print-sty, read-sty, read-cmd, read-arg, unknown}
+%   {silent, var, dist, print-sty, read-sty, read-cmd, read-arg, fun, unknown}
 %   We define the \mymeta{keys} \mykey[spdist]{silent}, \mykey[spdist]{var},
 %   \mykey[spdist]{dist}, \mykey[spdist]{print-sty}, \mykey[spdist]{read-sty},
-%   \mykey[spdist]{read-cmd} and \mykey[spdist]{read-arg}.
+%   \mykey[spdist]{read-cmd}, \mykey[spdist]{read-arg} and \mykey[spdist]{fun}.
 %    \begin{macrocode}
 \keys_define:nn { spintent / spdist }
   {
@@ -22834,7 +22911,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         { print-sty } { auto,~paren,~sub,~brack,~set }
         { \exp_not:n {#1} },
     read-sty  .choices:nn =
-      { auto , std , variance , rate , mean , scale , discrete }
+      { auto , std , variance , rate , mean , scale , discrete , density }
       {
         \int_case:nn { \l_keys_choice_int }
           {
@@ -22845,13 +22922,15 @@ spmmli-tool -o -p build/ ejemplo.tex
             {5} { \str_set:Nn \l_@@_spdist_read_sty_str { mean } }
             {6} { \str_set:Nn \l_@@_spdist_read_sty_str { scale } }
             {7} { \str_set:Nn \l_@@_spdist_read_sty_str { discrete } }
+            {8} { \str_set:Nn \l_@@_spdist_read_sty_str { density } }
           }
       },
     read-sty  .initial:n = auto,
     read-sty  .value_required:n = true,
     read-sty / unknown .code:n =
       \msg_error:nneee { spintent } { unknown-choice }
-        { read-sty } { auto,~std,~variance,~rate,~mean,~scale,~discrete }
+        { read-sty }
+        { auto,~std,~variance,~rate,~mean,~scale,~discrete,~density }
         { \exp_not:n {#1} },
     read-cmd  .choices:nn = { school , mathcat }
       {
@@ -22870,6 +22949,12 @@ spmmli-tool -o -p build/ ejemplo.tex
       { \@@_sanitize_affix:Nn \l_@@_spdist_read_arg_tl {#1} },
     read-arg  .initial:n = ,
     read-arg  .value_required:n = true,
+    fun       .choices:nn = { F , f }
+      { \str_set:Ne \l_@@_spdist_fun_str { \l_keys_choice_tl } },
+    fun       .value_required:n = true,
+    fun / unknown .code:n =
+      \msg_error:nneee { spintent } { unknown-choice }
+        { fun } { F,~f } { \exp_not:n {#1} },
     unknown   .code:n =
       {
         \str_set:Nn \l_@@_command_name_str { spdist }
@@ -23161,14 +23246,69 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_spdist_function:}
+%   The function \myhlc|\@@_spdist_function:| typesets |F(x)| or |f(x)|
+%   with the key \mykey[spdist]{fun}. The whole is wrapped with the |:infix|
+%   intent \myhlc|_en|: the argument |f| holds the name of the function and
+%   the argument |p| the point, between silent parentheses. With a random
+%   variable, it is the subscript of the name, |F_X(x)|, and the name has the
+%   |:prefix| intent made from \myhlc|\l_@@_spdist_luaset_head_str| and
+%   |-de|, so that it is read as \emph{«función de distribución de X en x»}.
+%   In that case \myhlc|\@@_inner_sep:| goes first, because luamml drops the
+%   intent from a sole node that carries a subscript.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_spdist_function:
+  {
+    \MathMLintent { _en:infix($f,$p) }
+      {
+        \MathMLarg { f }
+          {
+            \str_if_empty:NTF \l_@@_spdist_luaset_lhs_str
+              {
+                \MathMLintent { _ \l_@@_spdist_luaset_head_str }
+                  { \str_use:N \l_@@_spdist_luaset_name_str }
+              }
+              {
+                \MathMLintent { _ \l_@@_spdist_luaset_head_str -de:prefix($v) }
+                  {
+                    \@@_inner_sep:
+                    \str_use:N \l_@@_spdist_luaset_name_str
+                    \c_math_subscript_token
+                      { \MathMLarg { v } { \@@_spdist_value:n { lhs } } }
+                  }
+              }
+          }
+        \MathMLintent { :silent } { \lparen }
+        \MathMLarg { p } { \@@_spdist_value:n { first } }
+        \MathMLintent { :silent } { \rparen }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}[int]{\@@_spdist_content:}
 %   The function \myhlc|\@@_spdist_content:| typesets the random variable and
-%   the distribution. Without a random variable, only the distribution. With
-%   it, they are wrapped with the |:infix| intent \myhlc|_se-distribuye|, or
-%   \myhlc|_se-distribuyen| when there is more than one random variable, and
-%   the relation is silent.
+%   the distribution. With the key \mykey[spdist]{fun}, it calls
+%   \myhlc|\@@_spdist_function:|. Without a random variable, only the
+%   distribution. With it, they are wrapped with the |:infix| intent
+%   \myhlc|_se-distribuye|, or \myhlc|_se-distribuyen| when there is more
+%   than one random variable, and the relation is silent.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_content:
+  {
+    \str_if_eq:VnTF \l_@@_spdist_luaset_kind_str { fun }
+      { \@@_spdist_function: }
+      { \@@_spdist_relation: }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_spdist_relation:}
+%   The function \myhlc|\@@_spdist_relation:| typesets the random variable,
+%   the silent relation |\sim| and the distribution, as described for
+%   \myhlc|\@@_spdist_content:|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_spdist_relation:
   {
     \str_if_empty:NTF \l_@@_spdist_luaset_lhs_str
       { \@@_spdist_distribution: }
@@ -23218,9 +23358,31 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spdist_plain:}
 %   The function \myhlc|\@@_spdist_plain:| typesets the random variable and
 %   the distribution as they are printed, without any annotation, to be
-%   wrapped in a single intent.
+%   wrapped in a single intent. With the key \mykey[spdist]{fun}, it
+%   typesets the function and the point.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_plain:
+  {
+    \str_if_eq:VnTF \l_@@_spdist_luaset_kind_str { fun }
+      {
+        \str_use:N \l_@@_spdist_luaset_name_str
+        \str_if_empty:NF \l_@@_spdist_luaset_lhs_str
+          {
+            \c_math_subscript_token
+              { \str_use:N \l_@@_spdist_luaset_lhs_str }
+          }
+        \lparen \str_use:N \l_@@_spdist_luaset_first_str \rparen
+      }
+      { \@@_spdist_plain_relation: }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_spdist_plain_relation:}
+%   The function \myhlc|\@@_spdist_plain_relation:| typesets, without any
+%   annotation, the random variable, the relation and the distribution.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_spdist_plain_relation:
   {
     \str_if_empty:NF \l_@@_spdist_luaset_lhs_str
       {
@@ -23269,9 +23431,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spdist_exec:nn}
 %   The function \myhlc|\@@_spdist_exec:nn| sets the \mymeta{keys} in `|#1|'
-%   and calls \myhlc|\@@_luafun_spdist_parse_and_set:nnnnnn| with the keys
+%   and calls \myhlc|\@@_luafun_spdist_parse_and_set:nnnnnnn| with the keys
 %   \mykey[spdist]{var}, \mykey[spdist]{dist}, \mykey[spdist]{print-sty},
-%   \mykey[spdist]{read-sty} and \mykey[spdist]{read-cmd}, and with the
+%   \mykey[spdist]{read-sty}, \mykey[spdist]{read-cmd} and \mykey[spdist]{fun},
+%   and with the
 %   \mymarg{argument} in `|#2|'. It reports the \enquote{error} that the
 %   Lua function sets, whatever the value of \mykey{silent}. If there was
 %   no error, it calls \myhlc|\@@_spdist_mathml:| preceded by an invisible
@@ -23280,12 +23443,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 \cs_new_protected:Nn \@@_spdist_exec:nn
   {
     \keys_set:nn { spintent / spdist } {#1}
-    \@@_luafun_spdist_parse_and_set:nnnnnn
+    \@@_luafun_spdist_parse_and_set:nnnnnnn
       { \exp_not:V \l_@@_spdist_var_tl }
       { \exp_not:V \l_@@_spdist_dist_str }
       { \exp_not:V \l_@@_spdist_print_sty_str }
       { \exp_not:V \l_@@_spdist_read_sty_str }
       { \exp_not:V \l_@@_spdist_read_cmd_str }
+      { \exp_not:V \l_@@_spdist_fun_str }
       { \exp_not:n {#2} }
     \str_case:VnF \l_@@_spdist_luaset_error_str
       {
@@ -23306,6 +23470,16 @@ spmmli-tool -o -p build/ ejemplo.tex
             \msg_error:nnee { spintent } { spdist-invalid-print-sty }
               { \exp_not:V \l_@@_spdist_dist_str }
               { \exp_not:V \l_@@_spdist_print_sty_str }
+          }
+        { fun }
+          {
+            \msg_error:nne { spintent } { spdist-invalid-fun }
+              { \exp_not:V \l_@@_spdist_fun_str }
+          }
+        { funargs }
+          {
+            \msg_error:nne { spintent } { spdist-invalid-fun-arg }
+              { \exp_not:n {#2} }
           }
       }
       { \msg_error:nne { spintent } { spdist-invalid-arg } { \exp_not:n {#2} } }
@@ -27973,12 +28147,70 @@ local function spintent_dist_split(s, positions)
     return parts
 end
 
+-- familias discretas: con fun = "f" se lee "función de probabilidad"
+local spintent_dist_discrete = { B = true, Be = true, P = true, Ge = true, H = true }
+
+-- \spdist con la llave fun: el argumento es el punto, la familia solo
+-- decide entre densidad y probabilidad, y print-sty no se usa
+local function spintent_dist_fun(var, dist, print_sty, read_sty, mode, raw, fun)
+    local key = ""
+    if dist ~= "" then
+        local value = spintent_dist_values[dist]
+        if not value then
+            spintent_dist_error("family")
+            return
+        end
+        key = value[1]
+    end
+    if print_sty ~= "auto" or not (read_sty == "auto"
+        or read_sty == "discrete" or read_sty == "density") then
+        spintent_dist_error("fun")
+        return
+    end
+    local lhs_ok, _, lhs_commas = spintent_dist_scan(var)
+    local raw_ok, semis, commas = spintent_dist_scan(raw)
+    if not lhs_ok or #lhs_commas > 0 or raw == "" or not raw_ok
+        or #semis > 0 or #commas > 0 then
+        spintent_dist_error("funargs")
+        return
+    end
+    local word = "función-de-distribución"
+    if fun == "f" then
+        if (spintent_dist_discrete[key] or read_sty == "discrete")
+            and read_sty ~= "density" then
+            word = "función-de-probabilidad"
+        else
+            word = "función-de-densidad"
+        end
+    end
+    spintent_dist_error("false")
+    spintent_set_macro("spdist_luaset_kind_str", "fun")
+    spintent_set_macro("spdist_luaset_family_str", key)
+    spintent_set_macro("spdist_luaset_df_str", "false")
+    spintent_set_macro("spdist_luaset_name_str", fun)
+    spintent_set_macro("spdist_luaset_head_str", word)
+    spintent_set_macro("spdist_luaset_sep_str", ",")
+    spintent_set_macro("spdist_luaset_std_str", "false")
+    spintent_set_macro("spdist_luaset_nparam_str", "1")
+    spintent_set_macro("spdist_luaset_plural_str", "false")
+    spintent_set_macro("spdist_luaset_lhs_str", var)
+    spintent_set_macro("spdist_luaset_lhs_composite_str", spintent_dist_composite(var))
+    spintent_set_macro("spdist_luaset_lhs_school_str", spintent_dist_school(var, mode))
+    spintent_set_macro("spdist_luaset_first_str", raw)
+    spintent_set_macro("spdist_luaset_first_composite_str", spintent_dist_composite(raw))
+    spintent_set_macro("spdist_luaset_first_school_str", spintent_dist_school(raw, mode))
+end
+
 register_tex_cmd("luafun_spdist_parse_and_set",
-    function(var, dist, print_sty, read_sty, mode, raw_params)
+    function(var, dist, print_sty, read_sty, mode, fun, raw_params)
     var = spintent_trim(var)
     dist = spintent_trim(dist)
     local raw = spintent_trim(raw_params)
 
+    if fun ~= "" then
+        spintent_dist_fun(var, dist, print_sty, read_sty, mode, raw, fun)
+        return
+    end
     if dist == "" then
         spintent_dist_error("nodist")
         return
@@ -28081,7 +28313,7 @@ register_tex_cmd("luafun_spdist_parse_and_set",
         spintent_set_macro("spdist_luaset_" .. field .. "_school_str",
             p == "" and "" or spintent_dist_school(p, mode))
     end
-end, { "string", "string", "string", "string", "string", "string" })
+end, { "string", "string", "string", "string", "string", "string", "string" })
 
 -- Intervalos
 

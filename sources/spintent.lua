@@ -3001,12 +3001,70 @@ local function spintent_dist_split(s, positions)
     return parts
 end
 
+-- familias discretas: con fun = "f" se lee "función de probabilidad"
+local spintent_dist_discrete = { B = true, Be = true, P = true, Ge = true, H = true }
+
+-- \spdist con la llave fun: el argumento es el punto, la familia solo
+-- decide entre densidad y probabilidad, y print-sty no se usa
+local function spintent_dist_fun(var, dist, print_sty, read_sty, mode, raw, fun)
+    local key = ""
+    if dist ~= "" then
+        local value = spintent_dist_values[dist]
+        if not value then
+            spintent_dist_error("family")
+            return
+        end
+        key = value[1]
+    end
+    if print_sty ~= "auto" or not (read_sty == "auto"
+        or read_sty == "discrete" or read_sty == "density") then
+        spintent_dist_error("fun")
+        return
+    end
+    local lhs_ok, _, lhs_commas = spintent_dist_scan(var)
+    local raw_ok, semis, commas = spintent_dist_scan(raw)
+    if not lhs_ok or #lhs_commas > 0 or raw == "" or not raw_ok
+        or #semis > 0 or #commas > 0 then
+        spintent_dist_error("funargs")
+        return
+    end
+    local word = "función-de-distribución"
+    if fun == "f" then
+        if (spintent_dist_discrete[key] or read_sty == "discrete")
+            and read_sty ~= "density" then
+            word = "función-de-probabilidad"
+        else
+            word = "función-de-densidad"
+        end
+    end
+    spintent_dist_error("false")
+    spintent_set_macro("spdist_luaset_kind_str", "fun")
+    spintent_set_macro("spdist_luaset_family_str", key)
+    spintent_set_macro("spdist_luaset_df_str", "false")
+    spintent_set_macro("spdist_luaset_name_str", fun)
+    spintent_set_macro("spdist_luaset_head_str", word)
+    spintent_set_macro("spdist_luaset_sep_str", ",")
+    spintent_set_macro("spdist_luaset_std_str", "false")
+    spintent_set_macro("spdist_luaset_nparam_str", "1")
+    spintent_set_macro("spdist_luaset_plural_str", "false")
+    spintent_set_macro("spdist_luaset_lhs_str", var)
+    spintent_set_macro("spdist_luaset_lhs_composite_str", spintent_dist_composite(var))
+    spintent_set_macro("spdist_luaset_lhs_school_str", spintent_dist_school(var, mode))
+    spintent_set_macro("spdist_luaset_first_str", raw)
+    spintent_set_macro("spdist_luaset_first_composite_str", spintent_dist_composite(raw))
+    spintent_set_macro("spdist_luaset_first_school_str", spintent_dist_school(raw, mode))
+end
+
 register_tex_cmd("luafun_spdist_parse_and_set",
-    function(var, dist, print_sty, read_sty, mode, raw_params)
+    function(var, dist, print_sty, read_sty, mode, fun, raw_params)
     var = spintent_trim(var)
     dist = spintent_trim(dist)
     local raw = spintent_trim(raw_params)
 
+    if fun ~= "" then
+        spintent_dist_fun(var, dist, print_sty, read_sty, mode, raw, fun)
+        return
+    end
     if dist == "" then
         spintent_dist_error("nodist")
         return
@@ -3109,7 +3167,7 @@ register_tex_cmd("luafun_spdist_parse_and_set",
         spintent_set_macro("spdist_luaset_" .. field .. "_school_str",
             p == "" and "" or spintent_dist_school(p, mode))
     end
-end, { "string", "string", "string", "string", "string", "string" })
+end, { "string", "string", "string", "string", "string", "string", "string" })
 
 -- Intervalos
 

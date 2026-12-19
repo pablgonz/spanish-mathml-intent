@@ -859,6 +859,21 @@ $\spdist[var=X,dist=B,print-sty=sub]{n,p}$
 \TYPE{[spdist-invalid-print-sty-brack]}
 $\spdist[var=X,dist=N,print-sty=brack]{0,1}$
 
+\TYPE{[spdist-invalid-fun-print-sty]}
+$\spdist[var=X,fun=F,print-sty=paren]{x}$
+
+\TYPE{[spdist-invalid-fun-read-sty]}
+$\spdist[var=X,fun=f,read-sty=std]{x}$
+
+\TYPE{[spdist-invalid-fun-arg]}
+$\spdist[var=X,fun=F]{x,y}$
+
+\TYPE{[spdist-invalid-fun-var]}
+$\spdist[var={X,Y},fun=F]{x}$
+
+\TYPE{[spdist-invalid-fun-value]}
+$\spdist[var=X,fun=g,dist=N]{\mu,\sigma}$
+
 \TYPE{[spdist-invalid-print-sty-set]}
 $\spdist[var=X,dist=N,print-sty=set]{0,1}$
 

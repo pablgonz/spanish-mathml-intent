@@ -118,6 +118,30 @@
 
 43. Normal con desviación y exponente: $\spdist[var=X,dist=N,read-sty=std]{\mu,s^2}$.
 
+44. Función de distribución: $\spdist[fun=F]{x}$.
+
+45. Función de distribución con variable: $\spdist[var=X,fun=F]{x}$.
+
+46. Función de densidad: $\spdist[fun=f]{x}$.
+
+47. Función de densidad con variable: $\spdist[var=X,fun=f]{x}$.
+
+48. Función de densidad de una familia continua: $\spdist[var=X,dist=N,fun=f]{x}$.
+
+49. Función de probabilidad de una familia discreta: $\spdist[var=X,dist=B,fun=f]{x}$.
+
+50. Función de probabilidad sin familia: $\spdist[var=X,fun=f,read-sty=discrete]{x}$.
+
+51. Densidad con una familia discreta: $\spdist[var=X,dist=B,fun=f,read-sty=density]{x}$.
+
+52. Función de distribución en un número: $\spdist[var=X,fun=F]{3}$.
+
+53. Función de densidad con subíndice: $\spdist[var=X_{1},fun=f]{t}$.
+
+54. Función silenciada: $\spdist[var=X,fun=F,silent=true]{x}$.
+
+55. Función con read-arg: $\spdist[var=X,fun=F,read-arg={F de X en x}]{x}$.
+
 \START
 
 \SHOWPDFTAGS
