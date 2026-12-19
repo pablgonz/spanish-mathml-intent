@@ -1595,7 +1595,7 @@ end, { "string", "string" })
 -- FECHA Y HORA (\spdate, \sptime)
 
 do
-local spintent_date_sep = C(S"/-")
+local spintent_date_sep = C(S"/-.")
 
 -- Patrón neutro: 3 partes numéricas divididas por 2 separadores
 local spintent_date_pattern = Ct(

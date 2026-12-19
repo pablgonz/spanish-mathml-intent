@@ -552,6 +552,9 @@ $\sptime{xx}$
 \TYPE{[spdate-invalid]}
 $\spdate{2020-13-45}$
 
+\TYPE{[spdate-mixed-sep]}
+$\spdate{02.01/1981}$
+
 \TYPE{[spnord-invalid-range]}
 $\spnord{100.o}$
 

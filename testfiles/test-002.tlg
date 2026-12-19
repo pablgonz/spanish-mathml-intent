@@ -2101,6 +2101,70 @@ TEST 1: Show PDF Tags
       <?MarkedContent page="2" ?>.
      </text-block>
     </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00328"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.00329"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>45. Día.mes.año con puntos: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.00330"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.00332"
+         >
+        <mtext xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00331"
+           intent=":date"
+          >
+         <?MarkedContent page="2" ?>02.01.1981
+        </mtext>
+       </math>
+       <?MarkedContent page="2" ?>
+      </Formula>
+      <?MarkedContent page="2" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00333"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.00334"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>46. Año.mes.día con puntos: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.00335"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.00337"
+         >
+        <mtext xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00336"
+           intent=":date"
+          >
+         <?MarkedContent page="2" ?>1981.01.02
+        </mtext>
+       </math>
+       <?MarkedContent page="2" ?>
+      </Formula>
+      <?MarkedContent page="2" ?>.
+     </text-block>
+    </semantic-para>
    </section>
   </Document>
  </StructTreeRoot>

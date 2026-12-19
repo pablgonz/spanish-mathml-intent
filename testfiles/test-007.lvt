@@ -163,7 +163,7 @@
 % doc: «20 dividido por 5»
 39. Lectura del dividido configurada: {\setspintent{\spdsym}{read-sym=dividido-por}$20 \spdsym 5$}.
 
-% doc: «mcd entre 2 3 y 6»
+% doc: «mcd de 2 3 y 6»
 40. Lectura abreviada configurada: {\setspintent{spmcd}{read-sty=terse}$\spmcd(2, 3, 6)$}.
 
 \START

@@ -2347,7 +2347,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00342"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -2461,7 +2461,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00358"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -2552,7 +2552,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00371"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -2679,7 +2679,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00389"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -2793,7 +2793,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00405"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3021,7 +3021,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00437"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3312,7 +3312,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00479"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3426,7 +3426,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00495"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3517,7 +3517,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00508"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3644,7 +3644,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00526"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3758,7 +3758,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00542"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"
@@ -3986,7 +3986,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00574"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"

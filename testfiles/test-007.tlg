@@ -2973,7 +2973,7 @@ TEST 1: Show PDF Tags
         </mi>
         <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00464"
-           intent="_entre"
+           intent="_de"
            lspace="0"
            rspace="0"
            stretchy="false"

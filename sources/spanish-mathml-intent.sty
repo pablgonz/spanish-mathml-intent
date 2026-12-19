@@ -1774,8 +1774,8 @@
     Invalid~argument~'#2'~for~'\tl_trim_spaces:n {#1}'~\msg_line_context:.
   }
   {
-    Use~'DD/MM/YYYY',~'DD-MM-YYYY'~or~'YYYY-MM-DD',~with~a~valid~day~
-    and~month.
+    Use~'DD/MM/YYYY',~'DD-MM-YYYY',~'YYYY-MM-DD',~'DD.MM.YYYY'~or~
+    'YYYY.MM.DD',~with~a~valid~day~and~month.
   }
 \cs_new_protected:Nn \__spintent_spdate_exec:n
   {
@@ -2446,7 +2446,7 @@
         \MathMLintent { :silent } { \c__spintent_invisible_sep_int } % prevent doble "de"
         \bool_if:cTF { l__spintent_sp #1 _concept_bool }
           {
-            \MathMLintent { _entre } { \lparen }
+            \MathMLintent { _de } { \lparen }
           }
           {
             \MathMLintent { :silent } { \lparen }

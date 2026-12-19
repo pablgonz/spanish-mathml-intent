@@ -1018,7 +1018,13 @@ Allowed formats: 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.ss'. Hours must be '0-23' and 
 For immediate help type H <return>.
  ...                                              
 l. ...$\spdate{....-..-..}$
-Use 'DD/MM/YYYY', 'DD-MM-YYYY' or 'YYYY-MM-DD', with a valid day and month.
+Use 'DD/MM/YYYY', 'DD-MM-YYYY', 'YYYY-MM-DD', 'DD.MM.YYYY' or 'YYYY.MM.DD', with a valid day and month.
+[spdate-mixed-sep]
+! Package spintent Error: Invalid argument '02.01/1981' for '\spdate' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ...$\spdate{02.01/1981}$
+Use 'DD/MM/YYYY', 'DD-MM-YYYY', 'YYYY-MM-DD', 'DD.MM.YYYY' or 'YYYY.MM.DD', with a valid day and month.
 [spnord-invalid-range]
 ! Package spintent Error: The ordinal number '100.o' is invalid or not recognized on line ....
 For immediate help type H <return>.

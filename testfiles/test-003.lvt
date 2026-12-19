@@ -125,25 +125,25 @@
 % doc: «máximo común divisor»
 29. Máximo común divisor sin argumento: $\spmcd$.
 
-% doc: «máximo común divisor entre 2 3 y 6»
+% doc: «máximo común divisor de 2 3 y 6»
 30. Máximo común divisor de números: $\spmcd(2, 3, 6)$.
 
-% doc: «máximo común divisor entre m y n»
+% doc: «máximo común divisor de m y n»
 31. Máximo común divisor de letras: $\spmcd(m, n)$.
 
-% doc: «máximo común divisor entre 2 3 y 6 es igual a 1»
+% doc: «máximo común divisor de 2 3 y 6 es igual a 1»
 32. Máximo común divisor con resultado: $\spmcd[result=true](2, 3, 6)$.
 
-% doc: «mcd entre 2 3 y 6»
+% doc: «mcd de 2 3 y 6»
 33. Máximo común divisor abreviado: $\spmcd[read-sty=terse](2, 3, 6)$.
 
-% doc: «máximo común divisor entre 2 3 y 6»
+% doc: «máximo común divisor de 2 3 y 6»
 34. Máximo común divisor en mayúsculas: $\spmcd[upper-case=true](2, 3, 6)$.
 
 % doc: «2 3 y 6»
 35. Máximo común divisor sin el concepto: $\spmcd[concept=false](2, 3, 6)$.
 
-% doc: «calcule máximo común divisor entre 2 3 y 6»
+% doc: «calcule máximo común divisor de 2 3 y 6»
 36. Máximo común divisor con prefijo: $\spmcd[prefix={calcule}](2, 3, 6)$.
 
 % doc: «(silencio)»
@@ -152,25 +152,25 @@
 % doc: «mínimo común múltiplo»
 38. Mínimo común múltiplo sin argumento: $\spmcm$.
 
-% doc: «mínimo común múltiplo entre 2 3 y 6»
+% doc: «mínimo común múltiplo de 2 3 y 6»
 39. Mínimo común múltiplo de números: $\spmcm(2, 3, 6)$.
 
-% doc: «mínimo común múltiplo entre m y n»
+% doc: «mínimo común múltiplo de m y n»
 40. Mínimo común múltiplo de letras: $\spmcm(m, n)$.
 
-% doc: «mínimo común múltiplo entre 2 3 y 6 es igual a 6»
+% doc: «mínimo común múltiplo de 2 3 y 6 es igual a 6»
 41. Mínimo común múltiplo con resultado: $\spmcm[result=true](2, 3, 6)$.
 
-% doc: «mcm entre 2 3 y 6»
+% doc: «mcm de 2 3 y 6»
 42. Mínimo común múltiplo abreviado: $\spmcm[read-sty=terse](2, 3, 6)$.
 
-% doc: «mínimo común múltiplo entre 2 3 y 6»
+% doc: «mínimo común múltiplo de 2 3 y 6»
 43. Mínimo común múltiplo en mayúsculas: $\spmcm[upper-case=true](2, 3, 6)$.
 
 % doc: «2 3 y 6»
 44. Mínimo común múltiplo sin el concepto: $\spmcm[concept=false](2, 3, 6)$.
 
-% doc: «calcule mínimo común múltiplo entre 2 3 y 6»
+% doc: «calcule mínimo común múltiplo de 2 3 y 6»
 45. Mínimo común múltiplo con prefijo: $\spmcm[prefix={calcule}](2, 3, 6)$.
 
 % doc: «(silencio)»

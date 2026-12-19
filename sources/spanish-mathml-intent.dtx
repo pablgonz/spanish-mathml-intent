@@ -1719,14 +1719,14 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % `\textcolor{red}{\texttt{\^{}}}\mymarg{exponente}'. Por ejemplo, si
 % se ejecuta |$\spunit{23 m*s^{2}}$| se imprimirá `$\spunit{23 m*s^{2}}$'
 % en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará
-% \emph{«veintitrés metros segundo al cuadrado»}.
+% \emph{«veintitrés metros segundo cuadrado»}.
 %
 % Se pueden usar \emph{fracciones lineales} con las \mymarg{unidades}
 % utilizando una \emph{«única barra»} `$\mathcolor{red}{/}$' para la
 % separación entre las \mymarg{unidades} del numerador y el denominador,
 % teniendo presente que el denominador NO puede contener números de ningún
 % tipo. Por ejemplo:~|$\spunit{23 m/s^{2}}$| imprimirá `$\spunit{23 m/s^{2}}$'
-% en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«veintitrés metros por segundo al cuadrado»}.
+% en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«veintitrés metros por segundo cuadrado»}.
 %
 % \begin{important}*
 %  Solo imprimiremos \emph{fracciones lineales}, si se requiere otra forma
@@ -1763,13 +1763,14 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \mymarg{unidades}.
 %
 % \begin{important}*
-%  Con |read-cdot=true| \mynvmath{NVDA/MathCAT} deja de reconocer el producto
-%  como una sola unidad compuesta y pone en plural cada una de las
-%  \mymarg{unidades}, no solo la primera: |$\spunit[read-cdot=true]{23 m*s^{2}}$|
-%  se lee \emph{«veintitrés metros por segundos al cuadrado»}. Además, en español
-%  el producto de unidades se nombra por yuxtaposición (\emph{«newton metro»}) y
-%  el \emph{«por»} se reserva para el cociente (\emph{«metro por segundo»}), por
-%  lo que esta llave conviene solo con fines didácticos.
+%  Con |read-cdot=true| el producto se verbaliza con el mismo \emph{«por»} del
+%  cociente: con esta llave, |$\spunit{23 m*s^{2}}$| se lee
+%  \emph{«veintitrés metros, por segundo cuadrado»}, casi igual que el cociente
+%  |$\spunit{23 m/s^{2}}$| y solo distinguible por una pausa. En español el
+%  producto de unidades se nombra por yuxtaposición
+%  (\emph{«newton metro»}) y el \emph{«por»} se reserva para el cociente
+%  (\emph{«metro por segundo»}), por lo que esta llave conviene solo con fines
+%  didácticos.
 % \end{important}
 %
 % \keyexampcmd{read-slash}{por \textnormal{\textcolor{lightgray}{\textbar}} partido-por}{por}[spunit]
@@ -1808,83 +1809,83 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \bottomrule
 %   \endlastfoot
 %   %
-%   m   & metro, metros             & Metro               & $\spunit{m}$   & \emph{«metros»}                   \\
-%   g   & gramo, gramos             & Gramo               & $\spunit{g}$   & \emph{«gramos»}                   \\
-%   s   & segundo, segundos         & Segundo (Tiempo)    & $\spunit{s}$   & \emph{«segundos»}                 \\
-%   l   & litro, l-litro            & Litro (minúscula)   & $\spunit{l}$   & \emph{«litros»}                   \\
-%   h   & hora, horas               & Hora                & $\spunit{h}$   & \emph{«horas»}                    \\
-%   d   & dia, dias                 & Día                 & $\spunit{d}$   & \emph{«días»}                     \\
-%   A   & amperio, ampere           & Amperio             & $\spunit{A}$   & \emph{«amperios»}                 \\
-%   V   & voltio, volt              & Voltio              & $\spunit{V}$   & \emph{«voltios»}                  \\
-%   W   & vatio, watt               & Vatio               & $\spunit{W}$   & \emph{«vatios»}                   \\
-%   J   & julio, joule              & Julio               & $\spunit{J}$   & \emph{«julios»}                   \\
-%   N   & newton                    & Newton              & $\spunit{N}$   & \emph{«newtons»}                  \\
-%   Pa  & pascal                    & Pascal              & $\spunit{Pa}$  & \emph{«pascales»}                 \\
-%   Hz  & hercio, hertz             & Hercio              & $\spunit{Hz}$  & \emph{«hercios»}                  \\
-%   Ω   & ohmio, ohm, Omega         & Ohmio               & $\spunit{Ω}$   & \emph{«ohmios»}                   \\
-%   F   & faradio                   & Faradio             & $\spunit{F}$   & \emph{«faradios»}                 \\
-%   C   & culombio                  & Culombio            & $\spunit{C}$   & \emph{«culombios»}                \\
-%   K   & kelvin, Kelvin            & Kelvin              & $\spunit{K}$   & \emph{«kelvins»}                  \\
+%   m   & metro, metros             & Metro               & $\spunit{m}$   & \emph{«metro»}                    \\
+%   g   & gramo, gramos             & Gramo               & $\spunit{g}$   & \emph{«gramo»}                    \\
+%   s   & segundo, segundos         & Segundo (Tiempo)    & $\spunit{s}$   & \emph{«segundo»}                  \\
+%   l   & litro, l-litro            & Litro (minúscula)   & $\spunit{l}$   & \emph{«litro»}                    \\
+%   h   & hora, horas               & Hora                & $\spunit{h}$   & \emph{«hora»}                     \\
+%   d   & dia, dias                 & Día                 & $\spunit{d}$   & \emph{«día»}                      \\
+%   A   & amperio, ampere           & Amperio             & $\spunit{A}$   & \emph{«amperio»}                  \\
+%   V   & voltio, volt              & Voltio              & $\spunit{V}$   & \emph{«voltio»}                   \\
+%   W   & vatio, watt               & Vatio               & $\spunit{W}$   & \emph{«vatio»}                    \\
+%   J   & julio, joule              & Julio               & $\spunit{J}$   & \emph{«julio»}                    \\
+%   N   & newton                    & Newton              & $\spunit{N}$   & \emph{«newton»}                   \\
+%   Pa  & pascal                    & Pascal              & $\spunit{Pa}$  & \emph{«pascal»}                   \\
+%   Hz  & hercio, hertz             & Hercio              & $\spunit{Hz}$  & \emph{«hercio»}                   \\
+%   Ω   & ohmio, ohm, Omega         & Ohmio               & $\spunit{Ω}$   & \emph{«ohmio»}                    \\
+%   F   & faradio                   & Faradio             & $\spunit{F}$   & \emph{«faradio»}                  \\
+%   C   & culombio                  & Culombio            & $\spunit{C}$   & \emph{«culombio»}                 \\
+%   K   & kelvin, Kelvin            & Kelvin              & $\spunit{K}$   & \emph{«kelvin»}                   \\
 %   °C  & celsius, degC, ℃          & Grados Celsius      & $\spunit{°C}$  & \emph{«grados celsius»}           \\
 %   °F  & fahrenheit, degF, ℉       & Grados Fahrenheit   & $\spunit{°F}$  & \emph{«grados fahrenheit»}        \\
-%   cal & caloria, calorias         & Caloría             & $\spunit{cal}$ & \emph{«calorías»}                 \\
-%   b   & bit                       & Bit                 & $\spunit{b}$   & \emph{«bits»}                     \\
-%   B   & byte, bytes               & Byte                & $\spunit{B}$   & \emph{«bytes»}                    \\
-%   in  & pulgada, pulgadas         & Pulgada             & $\spunit{in}$  & \emph{«pulgadas»}                 \\
-%   ft  & pie, pies                 & Pie                 & $\spunit{ft}$  & \emph{«pies»}                     \\
-%   yd  & yarda, yardas             & Yarda               & $\spunit{yd}$  & \emph{«yardas»}                   \\
-%   mi  & milla, millas             & Milla               & $\spunit{mi}$  & \emph{«millas»}                   \\
-%   lb  & libra, libras             & Libra               & $\spunit{lb}$  & \emph{«libras»}                   \\
-%   oz  & onza, onzas               & Onza                & $\spunit{oz}$  & \emph{«onzas»}                    \\
-%   gal & galon, galones            & Galón               & $\spunit{gal}$ & \emph{«galones»}                  \\
-%   Å   & angstrom, ángstrom        & Ángstrom            & $\spunit{Å}$   & \emph{«ángstroms»}                \\
+%   cal & caloria, calorias         & Caloría             & $\spunit{cal}$ & \emph{«caloría»}                  \\
+%   b   & bit                       & Bit                 & $\spunit{b}$   & \emph{«bit»}                      \\
+%   B   & byte, bytes               & Byte                & $\spunit{B}$   & \emph{«byte»}                     \\
+%   in  & pulgada, pulgadas         & Pulgada             & $\spunit{in}$  & \emph{«pulgada»}                  \\
+%   ft  & pie, pies                 & Pie                 & $\spunit{ft}$  & \emph{«pie»}                      \\
+%   yd  & yarda, yardas             & Yarda               & $\spunit{yd}$  & \emph{«yarda»}                    \\
+%   mi  & milla, millas             & Milla               & $\spunit{mi}$  & \emph{«milla»}                    \\
+%   lb  & libra, libras             & Libra               & $\spunit{lb}$  & \emph{«libra»}                    \\
+%   oz  & onza, onzas               & Onza                & $\spunit{oz}$  & \emph{«onza»}                     \\
+%   gal & galon, galones            & Galón               & $\spunit{gal}$ & \emph{«galón»}                    \\
+%   Å   & angstrom, ángstrom        & Ángstrom            & $\spunit{Å}$   & \emph{«ángstrom»}                 \\
 %   µ   & micro                     & Micro (Prefijo)     & $\spunit{µ}$   & \emph{«micro»}                    \\
-%   ℧   & mho                       & Mho / Siemens       & $\spunit{℧}$   & \emph{«mhos»}                     \\
+%   ℧   & mho                       & Mho / Siemens       & $\spunit{℧}$   & \emph{«mho»}                      \\
 %   ′   & minmin                    & Minuto (Arco)       & $\spunit{′}$   & \emph{«minutos»}                  \\
 %   ″   & segseg                    & Segundo (Arco)      & $\spunit{″}$   & \emph{«segundos»}                 \\
-%   u   & u-masa                    & Unidad masa atómica & $\spunit{u}$   & \emph{«unidades de masa atómica»} \\
+%   u   & u-masa                    & Unidad masa atómica & $\spunit{u}$   & \emph{«unidad de masa atómica»}   \\
 %   \midrule
 %   \multicolumn{5}{c}{\textbf{Unidades directas (sin alias)}} \\
 %   \midrule
-%   L   & ---                         & Litro (Mayúscula)   & $\spunit{L}$   & \emph{«litros»}                  \\
-%   ℓ   & ---                         & Litro (Cursiva)     & $\spunit{ℓ}$   & \emph{«litros»}                  \\
-%   w   & ---                         & Vatio (alias de W)  & $\spunit{w}$   & \emph{«vatios»}                  \\
-%   °K  & ---                         & Grado Kelvin        & $\spunit{°K}$  & \emph{«grados kelvin»}           \\
-%   Bq  & ---                         & Becquerel           & $\spunit{Bq}$  & \emph{«becquereles»}             \\
-%   Da  & ---                         & Dalton              & $\spunit{Da}$  & \emph{«daltons»}                 \\
-%   Gy  & ---                         & Gray                & $\spunit{Gy}$  & \emph{«grays»}                   \\
-%   H   & ---                         & Henrio              & $\spunit{H}$   & \emph{«henrios»}                 \\
-%   Np  & ---                         & Néper               & $\spunit{Np}$  & \emph{«néperes»}                 \\
+%   L   & ---                         & Litro (Mayúscula)   & $\spunit{L}$   & \emph{«litro»}                   \\
+%   ℓ   & ---                         & Litro (Cursiva)     & $\spunit{ℓ}$   & \emph{«litro»}                   \\
+%   w   & ---                         & Vatio (alias de W)  & $\spunit{w}$   & \emph{«vatio»}                   \\
+%   °K  & ---                         & Grado Kelvin        & $\spunit{°K}$  & \emph{«grado kelvin»}            \\
+%   Bq  & ---                         & Becquerel           & $\spunit{Bq}$  & \emph{«becquerel»}               \\
+%   Da  & ---                         & Dalton              & $\spunit{Da}$  & \emph{«dalton»}                  \\
+%   Gy  & ---                         & Gray                & $\spunit{Gy}$  & \emph{«gray»}                    \\
+%   H   & ---                         & Henrio              & $\spunit{H}$   & \emph{«henrio»}                  \\
+%   Np  & ---                         & Néper               & $\spunit{Np}$  & \emph{«néper»}                   \\
 %   S   & ---                         & Siemens             & $\spunit{S}$   & \emph{«siemens»}                 \\
-%   Sv  & ---                         & Sievert             & $\spunit{Sv}$  & \emph{«sieverts»}                \\
-%   T   & ---                         & Tesla               & $\spunit{T}$   & \emph{«teslas»}                  \\
-%   Wb  & ---                         & Weber               & $\spunit{Wb}$  & \emph{«weberes»}                 \\
-%   atm & ---                         & Atmósfera           & $\spunit{atm}$ & \emph{«atmósferas»}              \\
-%   au  & ---                         & Unidad astronómica  & $\spunit{au}$  & \emph{«unidades astronómicas»}   \\
-%   bar & ---                         & Bar                 & $\spunit{bar}$ & \emph{«bares»}                   \\
-%   cd  & ---                         & Candela             & $\spunit{cd}$  & \emph{«candelas»}                \\
-%   dB  & ---                         & Decibelio           & $\spunit{dB}$  & \emph{«decibelios»}              \\
-%   dyn & ---                         & Dina                & $\spunit{dyn}$ & \emph{«dinas»}                   \\
-%   eV  & ---                         & Electronvoltio      & $\spunit{eV}$  & \emph{«electronvoltios»}         \\
-%   erg & ---                         & Ergio               & $\spunit{erg}$ & \emph{«ergios»}                  \\
-%   ha  & ---                         & Hectárea            & $\spunit{ha}$  & \emph{«hectáreas»}               \\
-%   kat & ---                         & Katal               & $\spunit{kat}$ & \emph{«katales»}                 \\
-%   kg  & ---                         & Kilogramo           & $\spunit{kg}$  & \emph{«kilogramos»}              \\
-%   km  & ---                         & Kilómetro           & $\spunit{km}$  & \emph{«kilómetros»}              \\
-%   lm  & ---                         & Lumen               & $\spunit{lm}$  & \emph{«lúmenes»}                 \\
+%   Sv  & ---                         & Sievert             & $\spunit{Sv}$  & \emph{«sievert»}                 \\
+%   T   & ---                         & Tesla               & $\spunit{T}$   & \emph{«tesla»}                   \\
+%   Wb  & ---                         & Weber               & $\spunit{Wb}$  & \emph{«weber»}                   \\
+%   atm & ---                         & Atmósfera           & $\spunit{atm}$ & \emph{«atmósfera»}               \\
+%   au  & ---                         & Unidad astronómica  & $\spunit{au}$  & \emph{«unidad astronómica»}      \\
+%   bar & ---                         & Bar                 & $\spunit{bar}$ & \emph{«bar»}                     \\
+%   cd  & ---                         & Candela             & $\spunit{cd}$  & \emph{«candela»}                 \\
+%   dB  & ---                         & Decibelio           & $\spunit{dB}$  & \emph{«decibelio»}               \\
+%   dyn & ---                         & Dina                & $\spunit{dyn}$ & \emph{«dina»}                    \\
+%   eV  & ---                         & Electronvoltio      & $\spunit{eV}$  & \emph{«electronvoltio»}          \\
+%   erg & ---                         & Ergio               & $\spunit{erg}$ & \emph{«ergio»}                   \\
+%   ha  & ---                         & Hectárea            & $\spunit{ha}$  & \emph{«hectárea»}                \\
+%   kat & ---                         & Katal               & $\spunit{kat}$ & \emph{«katal»}                   \\
+%   kg  & ---                         & Kilogramo           & $\spunit{kg}$  & \emph{«kilogramo»}               \\
+%   km  & ---                         & Kilómetro           & $\spunit{km}$  & \emph{«kilómetro»}               \\
+%   lm  & ---                         & Lumen               & $\spunit{lm}$  & \emph{«lumen»}                   \\
 %   lx  & ---                         & Lux                 & $\spunit{lx}$  & \emph{«lux»}                     \\
-%   cm  & ---                         & Centímetro          & $\spunit{cm}$  & \emph{«centímetros»}             \\
-%   min & ---                         & Minuto (Tiempo)     & $\spunit{min}$ & \emph{«minutos»}                 \\
-%   mm  & ---                         & Milímetro           & $\spunit{mm}$  & \emph{«milímetros»}              \\
-%   mol & ---                         & Mol                 & $\spunit{mol}$ & \emph{«moles»}                   \\
-%   pc  & ---                         & Pársec              & $\spunit{pc}$  & \emph{«parsecs»}                 \\
-%   rad & ---                         & Radián              & $\spunit{rad}$ & \emph{«radianes»}                \\
-%   rpm & ---                         & Rev. por minuto     & $\spunit{rpm}$ & \emph{«revoluciones por minuto»} \\
-%   sr  & ---                         & Estereorradián      & $\spunit{sr}$  & \emph{«estereorradianes»}        \\
-%   t   & ---                         & Tonelada            & $\spunit{t}$   & \emph{«toneladas»}               \\
-%   a   & ---                         & Año / Área (are)    & $\spunit{a}$   & \emph{«años»}                    \\
-%   y   & ---                         & Año (Year)          & $\spunit{y}$   & \emph{«años»}                    \\
-%   °   & ---                         & Grado (Arco)        & $\spunit{°}$   & \emph{«grados»}                  \\
+%   cm  & ---                         & Centímetro          & $\spunit{cm}$  & \emph{«centímetro»}              \\
+%   min & ---                         & Minuto (Tiempo)     & $\spunit{min}$ & \emph{«minuto»}                  \\
+%   mm  & ---                         & Milímetro           & $\spunit{mm}$  & \emph{«milímetro»}               \\
+%   mol & ---                         & Mol                 & $\spunit{mol}$ & \emph{«mol»}                     \\
+%   pc  & ---                         & Pársec              & $\spunit{pc}$  & \emph{«parsec»}                  \\
+%   rad & ---                         & Radián              & $\spunit{rad}$ & \emph{«radián»}                  \\
+%   rpm & ---                         & Rev. por minuto     & $\spunit{rpm}$ & \emph{«revolución por minuto»}   \\
+%   sr  & ---                         & Estereorradián      & $\spunit{sr}$  & \emph{«estereorradián»}          \\
+%   t   & ---                         & Tonelada            & $\spunit{t}$   & \emph{«tonelada»}                \\
+%   a   & ---                         & Año / Área (are)    & $\spunit{a}$   & \emph{«año»}                     \\
+%   y   & ---                         & Año (Year)          & $\spunit{y}$   & \emph{«año»}                     \\
+%   °   & ---                         & Grado (Arco)        & $\spunit{°}$   & \emph{«grado»}                   \\
 % \end{longtable}
 % \endgroup
 %
@@ -1923,48 +1924,48 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \bottomrule
 %   \endlastfoot
 %   %
-%   kcal   & Energía          & $\spunit{kcal}$ & \emph{«kilocalorías»}                          \\
-%   Wh     & Energía          & $\spunit{Wh}$ & \emph{«vatios hora»}                             \\
-%   kWh    & Energía          & $\spunit{kWh}$ & \emph{«kilovatios hora»}                        \\
-%   MWh    & Energía          & $\spunit{MWh}$ & \emph{«megavatios hora»}                        \\
-%   GWh    & Energía          & $\spunit{GWh}$ & \emph{«gigavatios hora»}                        \\
-%   Ah     & Carga eléctrica  & $\spunit{Ah}$ & \emph{«amperios hora»}                           \\
-%   mAh    & Carga eléctrica  & $\spunit{mAh}$ & \emph{«miliamperios hora»}                      \\
-%   mmHg   & Presión          & $\spunit{mmHg}$ & \emph{«milímetros de mercurio»}                \\
+%   kcal   & Energía          & $\spunit{kcal}$ & \emph{«kilocaloría»}                           \\
+%   Wh     & Energía          & $\spunit{Wh}$ & \emph{«vatio hora»}                              \\
+%   kWh    & Energía          & $\spunit{kWh}$ & \emph{«kilovatio hora»}                         \\
+%   MWh    & Energía          & $\spunit{MWh}$ & \emph{«megavatio hora»}                         \\
+%   GWh    & Energía          & $\spunit{GWh}$ & \emph{«gigavatio hora»}                         \\
+%   Ah     & Carga eléctrica  & $\spunit{Ah}$ & \emph{«amperio hora»}                            \\
+%   mAh    & Carga eléctrica  & $\spunit{mAh}$ & \emph{«miliamperio hora»}                       \\
+%   mmHg   & Presión          & $\spunit{mmHg}$ & \emph{«milímetro de mercurio»}                 \\
 %   Torr   & Presión          & $\spunit{Torr}$ & \emph{«torr»}                                  \\
-%   mbar   & Presión          & $\spunit{mbar}$ & \emph{«milibares»}                             \\
-%   psi    & Presión          & $\spunit{psi}$ & \emph{«libras por pulgada cuadrada»}            \\
-%   cc     & Volumen          & $\spunit{cc}$ & \emph{«centímetros cúbicos»}                     \\
-%   kn     & Velocidad        & $\spunit{kn}$ & \emph{«nudos»}                                   \\
-%   CV     & Potencia         & $\spunit{CV}$ & \emph{«caballos de vapor»}                       \\
-%   kgf    & Fuerza           & $\spunit{kgf}$ & \emph{«kilogramos fuerza»}                      \\
-%   ppm    & Concentración    & $\spunit{ppm}$ & \emph{«partes por millón»}                      \\
-%   uma    & Masa atómica     & $\spunit{uma}$ & \emph{«unidades de masa atómica»}               \\
-%   ua     & Distancia        & $\spunit{ua}$ & \emph{«unidades astronómicas»}                   \\
-%   KB     & Datos            & $\spunit{KB}$ & \emph{«kilobytes»}                               \\
-%   kbit   & Datos            & $\spunit{kbit}$ & \emph{«kilobits»}                              \\
-%   Mbit   & Datos            & $\spunit{Mbit}$ & \emph{«megabits»}                              \\
-%   Gbit   & Datos            & $\spunit{Gbit}$ & \emph{«gigabits»}                              \\
-%   Tbit   & Datos            & $\spunit{Tbit}$ & \emph{«terabits»}                              \\
-%   bps    & Tasa de datos    & $\spunit{bps}$ & \emph{«bits por segundo»}                       \\
-%   kbps   & Tasa de datos    & $\spunit{kbps}$ & \emph{«kilobits por segundo»}                  \\
-%   Mbps   & Tasa de datos    & $\spunit{Mbps}$ & \emph{«megabits por segundo»}                  \\
-%   Gbps   & Tasa de datos    & $\spunit{Gbps}$ & \emph{«gigabits por segundo»}                  \\
-%   Tbps   & Tasa de datos    & $\spunit{Tbps}$ & \emph{«terabits por segundo»}                  \\
-%   Bps    & Tasa de datos    & $\spunit{Bps}$ & \emph{«bytes por segundo»}                      \\
-%   kBps   & Tasa de datos    & $\spunit{kBps}$ & \emph{«kilobytes por segundo»}                 \\
-%   MBps   & Tasa de datos    & $\spunit{MBps}$ & \emph{«megabytes por segundo»}                 \\
-%   GBps   & Tasa de datos    & $\spunit{GBps}$ & \emph{«gigabytes por segundo»}                 \\
-%   dpi    & Resolución       & $\spunit{dpi}$ & \emph{«puntos por pulgada»}                     \\
-%   ppp    & Resolución       & $\spunit{ppp}$ & \emph{«puntos por pulgada»}                     \\
-%   px     & Resolución       & $\spunit{px}$ & \emph{«píxeles»}                                 \\
-%   fps    & Cuadros          & $\spunit{fps}$ & \emph{«fotogramas por segundo»}                 \\
+%   mbar   & Presión          & $\spunit{mbar}$ & \emph{«milibar»}                               \\
+%   psi    & Presión          & $\spunit{psi}$ & \emph{«libra por pulgada cuadrada»}             \\
+%   cc     & Volumen          & $\spunit{cc}$ & \emph{«centímetro cúbico»}                       \\
+%   kn     & Velocidad        & $\spunit{kn}$ & \emph{«nudo»}                                    \\
+%   CV     & Potencia         & $\spunit{CV}$ & \emph{«caballo de vapor»}                        \\
+%   kgf    & Fuerza           & $\spunit{kgf}$ & \emph{«kilogramo fuerza»}                       \\
+%   ppm    & Concentración    & $\spunit{ppm}$ & \emph{«parte por millón»}                       \\
+%   uma    & Masa atómica     & $\spunit{uma}$ & \emph{«unidad de masa atómica»}                 \\
+%   ua     & Distancia        & $\spunit{ua}$ & \emph{«unidad astronómica»}                      \\
+%   KB     & Datos            & $\spunit{KB}$ & \emph{«kilobyte»}                                \\
+%   kbit   & Datos            & $\spunit{kbit}$ & \emph{«kilobit»}                               \\
+%   Mbit   & Datos            & $\spunit{Mbit}$ & \emph{«megabit»}                               \\
+%   Gbit   & Datos            & $\spunit{Gbit}$ & \emph{«gigabit»}                               \\
+%   Tbit   & Datos            & $\spunit{Tbit}$ & \emph{«terabit»}                               \\
+%   bps    & Tasa de datos    & $\spunit{bps}$ & \emph{«bit por segundo»}                        \\
+%   kbps   & Tasa de datos    & $\spunit{kbps}$ & \emph{«kilobit por segundo»}                   \\
+%   Mbps   & Tasa de datos    & $\spunit{Mbps}$ & \emph{«megabit por segundo»}                   \\
+%   Gbps   & Tasa de datos    & $\spunit{Gbps}$ & \emph{«gigabit por segundo»}                   \\
+%   Tbps   & Tasa de datos    & $\spunit{Tbps}$ & \emph{«terabit por segundo»}                   \\
+%   Bps    & Tasa de datos    & $\spunit{Bps}$ & \emph{«byte por segundo»}                       \\
+%   kBps   & Tasa de datos    & $\spunit{kBps}$ & \emph{«kilobyte por segundo»}                  \\
+%   MBps   & Tasa de datos    & $\spunit{MBps}$ & \emph{«megabyte por segundo»}                  \\
+%   GBps   & Tasa de datos    & $\spunit{GBps}$ & \emph{«gigabyte por segundo»}                  \\
+%   dpi    & Resolución       & $\spunit{dpi}$ & \emph{«punto por pulgada»}                      \\
+%   ppp    & Resolución       & $\spunit{ppp}$ & \emph{«punto por pulgada»}                      \\
+%   px     & Resolución       & $\spunit{px}$ & \emph{«píxel»}                                   \\
+%   fps    & Cuadros          & $\spunit{fps}$ & \emph{«fotograma por segundo»}                  \\
 %   FLOPS  & Cómputo          & $\spunit{FLOPS}$ & \emph{«flops»}                                \\
 %   GFLOPS & Cómputo          & $\spunit{GFLOPS}$ & \emph{«gigaflops»}                           \\
 %   TFLOPS & Cómputo          & $\spunit{TFLOPS}$ & \emph{«teraflops»}                           \\
 %   PFLOPS & Cómputo          & $\spunit{PFLOPS}$ & \emph{«petaflops»}                           \\
-%   MIPS   & Cómputo          & $\spunit{MIPS}$ & \emph{«millones de instrucciones por segundo»} \\
-%   dBm    & Potencia de señal & $\spunit{dBm}$ & \emph{«decibelios milivatio»}                  \\
+%   MIPS   & Cómputo          & $\spunit{MIPS}$ & \emph{«millón de instrucciones por segundo»}   \\
+%   dBm    & Potencia de señal & $\spunit{dBm}$ & \emph{«decibelio milivatio»}                   \\
 % \end{longtable}
 % \endgroup
 %
@@ -2031,7 +2032,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \mymarg{argumento} a |\spunit|. Por ejemplo:~|\spunitalias{caudal}{m^{3}/s}|
 % creará el \mymarg{alias} `|caudal|' y cuando se utilice |$\spunit{50 caudal}$|
 % se imprimirá `$\spunit{50 caudal}$' en la salida \texttt{PDF}
-% y \mynvmath{NVDA/MathCAT} verbalizará \emph{«cincuenta metros al cubo por segundo»}.
+% y \mynvmath{NVDA/MathCAT} verbalizará \emph{«cincuenta metros cúbicos por segundo»}.
 % La \mymarg{expresión de unidades} puede usar las \mymarg{unidades} de las
 % tablas~\ref{tab:spunit-unidades} y~\ref{tab:spunit-uso} y las creadas con |\spnewunit|, por ejemplo
 % |\spunitalias{afluencia}{pers/min}|.
@@ -2600,19 +2601,25 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % \begin{function}{\spdate}
 %   \begin{syntax}
-%     \myhlc{\spdate}\mymarg{\textnormal{DD\textcolor{red}{/}MM\textcolor{red}{/}YYYY}} \hfill \myhlc{\spdate}\mymarg{\textnormal{YYYY\textcolor{red}{/}MM\textcolor{red}{/}DD}} \hfill \myhlc{\spdate}\mymarg{\textnormal{YYYY\textcolor{red}{-}MM\textcolor{red}{-}DD}} \hfill \myhlc{\spdate}\mymarg{\textnormal{DD\textcolor{red}{-}MM\textcolor{red}{-}YYYY}}
+%     \myhlc{\spdate}\mymarg{\textnormal{DD\textcolor{red}{/}MM\textcolor{red}{/}YYYY}} \hfill \myhlc{\spdate}\mymarg{\textnormal{YYYY\textcolor{red}{/}MM\textcolor{red}{/}DD}} \hfill \myhlc{\spdate}\mymarg{\textnormal{YYYY\textcolor{red}{-}MM\textcolor{red}{-}DD}} \hfill \myhlc{\spdate}\mymarg{\textnormal{DD\textcolor{red}{-}MM\textcolor{red}{-}YYYY}} \\
+%     \myhlc{\spdate}\mymarg{\textnormal{DD\textcolor{red}{.}MM\textcolor{red}{.}YYYY}} \qquad \myhlc{\spdate}\mymarg{\textnormal{YYYY\textcolor{red}{.}MM\textcolor{red}{.}DD}}
 %   \end{syntax}
 %   El comando \ics*{spdate} trabaja en \emph{modo matemático}
 %   y recibe el \emph{argumento} obligatorio
 %   \mymarg{\textnormal{DD\textcolor{red}{/}MM\textcolor{red}{/}YYYY}},
-%   \mymarg{\textnormal{DD\textcolor{red}{-}MM\textcolor{red}{-}YYYY}} o
-%   \mymarg{\textnormal{YYYY\textcolor{red}{-}MM\textcolor{red}{-}DD}}.
+%   \mymarg{\textnormal{DD\textcolor{red}{-}MM\textcolor{red}{-}YYYY}},
+%   \mymarg{\textnormal{YYYY\textcolor{red}{-}MM\textcolor{red}{-}DD}},
+%   \mymarg{\textnormal{DD\textcolor{red}{.}MM\textcolor{red}{.}YYYY}} o
+%   \mymarg{\textnormal{YYYY\textcolor{red}{.}MM\textcolor{red}{.}DD}}.
 % \end{function}
 %
 % Por ejemplo:~|$\spdate{1981-01-02}$| y |$\spdate{02/01/1981}$|
 % imprimirán en \emph{«modo texto»} la salida \texttt{PDF} `1981-01-02'
 % y `02/01/1981' respectivamente y en ambos casos, \mynvmath{NVDA/MathCAT}
-% verbalizará \emph{«dos de enero de mil novecientos ochenta y uno»}.
+% verbalizará \emph{«dos de enero de mil novecientos ochenta y uno»}. Con
+% puntos, |$\spdate{02.01.1981}$| imprimirá `02.01.1981' y verbalizará lo
+% mismo. La fecha se imprime tal como se escribe, salvo en el caso que se
+% indica a continuación.
 %
 % \begin{important}*
 %   Si se pasa el argumento
@@ -3173,12 +3180,12 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % Si se usa el argumento \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots},
 % |$\spmcd(2, 3, 6)$| imprimirá `$\spmcd(2, 3, 6)$' en la salida
 % \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«máximo común
-% divisor entre dos, tres y seis»}.
+% divisor de dos, tres y seis»}.
 %
 % Si se usa el argumento \myparg{letra\textnormal{\textcolor{gray}{,}} letra\textnormal{\textcolor{gray}{,}} \dots},
 % |$\spmcd(m, n)$| imprimirá `$\spmcd(m, n)$' en la salida
 % \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«máximo común
-% divisor entre eme y ene»}.
+% divisor de eme y ene»}.
 %
 % \begin{important}*
 %  Los argumentos \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots}
@@ -3228,7 +3235,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % común divisor»} del argumento \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots}.
 % Si se establece en |true|: |$\spmcd[result=true](2, 3, 6)$| imprimirá
 % `$\spmcd[result=true](2, 3, 6)$' en la salida \texttt{PDF} y
-% \mynvmath{NVDA/MathCAT} verbalizará \emph{«máximo común divisor entre
+% \mynvmath{NVDA/MathCAT} verbalizará \emph{«máximo común divisor de
 % dos, tres y seis es igual a uno»}; si se establece en |false| no se
 % imprimirá ni verbalizará el resultado de calcular el
 % \emph{«máximo común divisor»}.
@@ -3263,12 +3270,12 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % Si se usa el argumento \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots},
 % |$\spmcm(2, 3, 6)$| imprimirá `$\spmcm(2, 3, 6)$' en la salida
 % \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«mínimo común
-% múltiplo entre dos, tres y seis»}.
+% múltiplo de dos, tres y seis»}.
 %
 % Si se usa el argumento \myparg{letra\textnormal{\textcolor{gray}{,}} letra\textnormal{\textcolor{gray}{,}} \dots},
 % |$\spmcm(m, n)$| imprimirá `$\spmcm(m, n)$' en la salida
 % \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«mínimo común
-% múltiplo entre eme y ene»}.
+% múltiplo de eme y ene»}.
 %
 % \begin{important}*
 %  Los argumentos \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots}
@@ -3317,7 +3324,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % común múltiplo»} del argumento \myparg{número\textnormal{\textcolor{gray}{,}} número\textnormal{\textcolor{gray}{,}} \dots}.
 % Si se establece en |true|: |$\spmcm[result=true](2, 3, 6)$| imprimirá
 % `$\spmcm[result=true](2, 3, 6)$' en la salida \texttt{PDF} y
-% \mynvmath{NVDA/MathCAT} verbalizará \emph{«mínimo común múltiplo entre
+% \mynvmath{NVDA/MathCAT} verbalizará \emph{«mínimo común múltiplo de
 % dos, tres y seis es igual a seis»}; si se establece en |false| no se
 % imprimirá ni verbalizará el resultado de calcular el
 % \emph{«mínimo común múltiplo»}.
@@ -6786,11 +6793,11 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % Si los parámetros tienen coma decimal, se separan con punto y coma:
 % |$\spdist[var=X,dist=B]{10;0,5}$| imprimirá `$\spdist[var=X,dist=B]{10;0,5}$'
-% y verbalizará \emph{«X se distribuye binomial con parámetros 10 y 0,5»}.
+% y verbalizará \emph{«X se distribuye binomial con parámetros 10 y 0 coma 5»}.
 %
 % Si hay más de una variable, |$\spdist[var={X_1,\dots,X_n},dist=N]{\mu,\sigma^2}$|
 % imprimirá `\mysubout{$\spdist[var={X_1,\dots,X_n},dist=N]{\mu,\sigma^2}$}' y
-% verbalizará \emph{«X sub uno coma puntos coma X sub n se distribuyen normal
+% verbalizará \emph{«X sub uno coma puntos suspensivos coma X sub n se distribuyen normal
 % con media mu y varianza sigma al cuadrado»}. El valor de la llave \mykey{var}
 % con comas debe pasarse entre llaves `|{ }|'.
 %
@@ -7385,6 +7392,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item |\spunit| reads |w|, the lone |µ| and |°K| correctly. With
 %        \mykey{read-slash} set to |por| the slash has no intent, and with
 %        |partido-por| the denominator is read in singular.
+%      \item |\spdate| accepts the dot as separator, as in |02.01.1981|.
+%      \item |\spmcd| and |\spmcm| read \emph{«de»} before the arguments, as
+%        \mynvmath{MathCAT} does, instead of \emph{«entre»}.
 %      \item Reading fixes in |\spang|, in the pauses of lists and coordinates,
 %        in |\spfun| (decimals with a comma and primes) and in the geometry
 %        commands, which no longer separate consecutive points.
@@ -10946,8 +10956,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \subsection{The command \cs{spdate}}\label{cmd:spdate}
 %
 % The command |\spdate| is the main public command for typesetting and
-% tagging date expressions. It parses date string formats, such as |DD/MM/YYYY|
-% or |YYYY-MM-DD|, using the Lua function \myhlc|\@@_luafun_spdate_parse:n|.
+% tagging date expressions. It parses date string formats, such as |DD/MM/YYYY|,
+% |YYYY-MM-DD| or |DD.MM.YYYY|, using the Lua function
+% \myhlc|\@@_luafun_spdate_parse:n|.
 % This verifies the input and constructs a \mynvmath{MathML} |intent| tree for
 % \mynvmath{NVDA/MathCAT}.
 %
@@ -10980,8 +10991,8 @@ spmmli-tool -o -p build/ ejemplo.tex
     Invalid~argument~'#2'~for~'\tl_trim_spaces:n {#1}'~\msg_line_context:.
   }
   {
-    Use~'DD/MM/YYYY',~'DD-MM-YYYY'~or~'YYYY-MM-DD',~with~a~valid~day~
-    and~month.
+    Use~'DD/MM/YYYY',~'DD-MM-YYYY',~'YYYY-MM-DD',~'DD.MM.YYYY'~or~
+    'YYYY.MM.DD',~with~a~valid~day~and~month.
   }
 %    \end{macrocode}
 % \end{macro}
@@ -12207,7 +12218,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent doble "de"
         \bool_if:cTF { l_@@_sp #1 _concept_bool }
           {
-            \MathMLintent { _entre } { \lparen }
+            \MathMLintent { _de } { \lparen }
           }
           {
             \MathMLintent { :silent } { \lparen }
@@ -26741,7 +26752,7 @@ end, { "string", "string" })
 -- FECHA Y HORA (\spdate, \sptime)
 
 do
-local spintent_date_sep = C(S"/-")
+local spintent_date_sep = C(S"/-.")
 
 -- Patrón neutro: 3 partes numéricas divididas por 2 separadores
 local spintent_date_pattern = Ct(
