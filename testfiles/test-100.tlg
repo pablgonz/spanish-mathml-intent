@@ -1012,7 +1012,7 @@ Use 'ordinal=true' with 'gender', or remove 'gender'.
 For immediate help type H <return>.
  ...                                              
 l. ...$\sptime{xx}$
-Allowed formats: 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.ss'. Hours must be '0-23' and minutes/seconds '0-59'.
+Allowed formats: 'HH:MM' or 'HH:MM:SS'. Hours must be '0-23' and minutes/seconds '0-59'.
 [spdate-invalid]
 ! Package spintent Error: Invalid argument '....-..-..' for '\spdate' on line ....
 For immediate help type H <return>.

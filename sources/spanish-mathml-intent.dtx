@@ -10881,7 +10881,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % The command |\sptime| is the main public interface for typesetting and
 % tagging time expressions. It parses time string formats, such as |HH:MM|
 % or |HH:MM:SS|, using the Lua function \myhlc|\@@_luafun_sptime_parse:n|.
-% This separates the hours, minutes, seconds, and fractions to construct
+% This separates the hours, minutes and seconds to construct
 % a \mynvmath{MathML} |intent| tree for \mynvmath{NVDA/MathCAT}.
 %
 % \subsubsection{Definition of variables for \cs[no-index]{sptime}}
@@ -10902,7 +10902,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % if there are none. The variables
 % \myhlc|\l_@@_sptime_luaset_has_seconds_str| and
 % \myhlc|\l_@@_sptime_luaset_is_fraction_str| store |true| or |false| if the
-% time has seconds and if the seconds have a decimal fraction.
+% time has seconds and if the minutes are |15| or |30| with the hours under
+% |13|, which \mynvmath{NVDA/MathCAT} reads as a quarter or a half.
 %    \begin{macrocode}
 \str_new:N \l_@@_sptime_luaset_seconds_str
 \str_new:N \l_@@_sptime_luaset_has_seconds_str
@@ -10924,7 +10925,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     Invalid~argument~'#2'~for~'\tl_trim_spaces:n {#1}'~\msg_line_context:.
   }
   {
-    Allowed~formats:~'HH:MM',~'HH:MM:SS'~or~'HH:MM:SS.ss'.~
+    Allowed~formats:~'HH:MM'~or~'HH:MM:SS'.~
     Hours~must~be~'0-23'~and~minutes/seconds~'0-59'.
   }
 %    \end{macrocode}
@@ -10965,10 +10966,11 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \mynvmath{MathML} structure for the time expression. It checks the string variables
 %   \myhlc|\l_@@_sptime_luaset_has_seconds_str| and
 %   \myhlc|\l_@@_sptime_luaset_is_fraction_str| to determine if the time includes
-%   seconds or decimal fractions. Based on these values, it inserts the base
-%   time string and either calls \myhlc|\@@_sptime_build_seconds:nn| with the
-%   appropriate prefix, 'con' or 'minutos-con', or appends the 'minutos'
-%   intent if no seconds are present.
+%   seconds and if the minutes are read as a quarter or a half. Based on these
+%   values, it inserts the base time string and either calls
+%   \myhlc|\@@_sptime_build_seconds:nn| with the appropriate prefix, |con| or
+%   |_minutos-con|, or appends the |_minutos| intent when there are no seconds
+%   and the minutes are not a quarter or a half.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_sptime_mathml:
   {
