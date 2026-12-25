@@ -2825,11 +2825,6 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % |$\spdsym$| imprimirá `$\mathcolor{red}{:}$' en la salida \texttt{PDF}
 % y \mynvmath{NVDA/MathCAT} verbalizará \emph{«dividido»}.
 %
-% \mynvmath{MathCAT} trata el signo «∶» (U+2236) como una razón, con menos
-% precedencia que $+$ y $-$. Por eso, en |$27+3-45\spdsym 5+16$| la división se
-% agrupa como $(27+3-45):(5+16)$. Para evitarlo se encierra la división entre
-% llaves, |$27+3-{45\spdsym 5}+16$|, o se usa |\spdiv|, que ya la agrupa.
-%
 % \subsubsection*{Llaves para \cs[no-index]{spdsym}}\label{subsubsec:key-spdsym}
 %
 % \keyexampcmd{prefix}{prefijo}{no usado}[spdsym]
@@ -7458,6 +7453,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        \mykey{read-slash} set to |por| the slash has no intent, and with
 %        |partido-por| the denominator is read in singular.
 %      \item |\spdate| accepts the dot as separator, as in |02.01.1981|.
+%      \item |\spdsym| is grouped as a division when it is next to other
+%        operations, also with \mykey{set-sym}|=two-dots|.
 %      \item |\spmedia|, |\spdesv| and |\spvarz| have the new key |var|, for
 %        the expected value, the standard deviation and the variance of a
 %        random variable, and |\spmedia| and |\spvarz| the keys |print-sty|,
@@ -11598,7 +11595,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \int_case:nn { \l_keys_choice_int }
           {
             {1} { \tl_set:Nn \l_@@_spdsym_symbol_tl { \div } }
-            {2} { \tl_set:Nn \l_@@_spdsym_symbol_tl {   :  } }
+            {2} { \tl_set:Nn \l_@@_spdsym_symbol_tl { \@@_spdsym_two_dots: } }
             {3} { \tl_set:Nn \l_@@_spdsym_symbol_tl {   /  } }
           }
       },
@@ -11633,6 +11630,19 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \subsubsection{Internal functions for \cs[no-index]{spdsym}}
+%
+% \begin{macro}[int]{\@@_spdsym_two_dots:}
+%   Prints the symbol `|:|' of \mykey[spdsym]{set-sym}|=two-dots| and writes
+%   it to MathML as an |<mo>| with the character U+00F7, the one of |\div|.
+%   \mynvmath{MathCAT} groups `|:|' as a ratio, with less precedence than |+|
+%   and |-|, and U+00F7 as a division.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_spdsym_two_dots:
+  {
+    \@@_luafun_spdsym_two_dots:
+  }
+%    \end{macrocode}
+% \end{macro}
 %
 % \begin{macro}[int]{\@@_spdsym_mathml:}
 %   The internal function \myhlc|\@@_spdsym_mathml:| outputs the configured
@@ -26003,6 +26013,32 @@ register_tex_cmd("luafun_function_apply", function()
         [":nodes"] = { kernel },
     }
     p.mathml_filter = function(result, core) return result, core end
+    properties[kernel] = p
+
+    node.write(noad)
+end, {})
+
+-- \__spintent_spdsym_two_dots: imprime ":" y escribe <mo>U+00F7</mo>, porque
+-- MathCAT agrupa ":" como una razon, con menos precedencia que "+" y "-".
+-- La familia y el glifo salen del mathcode de ":" y el noad es rel, como el
+-- de ":", asi que la salida impresa no cambia. Con mathml_core, luamml agrega
+-- lspace y rspace. Contenido real de la formula: sin marca sptmp.
+register_tex_cmd("luafun_spdsym_two_dots", function()
+    local mathcode = tex.getmathcode(0x3A)
+    local kernel = node.new("math_char")
+    kernel.char  = mathcode[3]
+    kernel.fam   = mathcode[2]
+    local noad   = node.new("noad")
+    noad.subtype = 5   -- noad_rel
+    noad.nucleus = kernel
+
+    local properties = node.get_properties_table()
+    local p = properties[kernel] or {}
+    p.mathml_core = {
+        [0]        = "mo",
+        "\u{00F7}",
+        [":nodes"] = { kernel },
+    }
     properties[kernel] = p
 
     node.write(noad)

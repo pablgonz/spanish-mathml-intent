@@ -2404,7 +2404,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00376"
@@ -2923,7 +2923,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00457"

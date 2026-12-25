@@ -1271,7 +1271,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00200"
@@ -1406,7 +1406,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00221"
@@ -1451,7 +1451,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00228"
@@ -1496,7 +1496,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00235"
@@ -1541,7 +1541,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="2" ?>∶
+         <?MarkedContent page="2" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00242"
@@ -2159,6 +2159,156 @@ TEST 1: Show PDF Tags
           >
          <?MarkedContent page="2" ?>1981.01.02
         </mtext>
+       </math>
+       <?MarkedContent page="2" ?>
+      </Formula>
+      <?MarkedContent page="2" ?>.
+     </text-block>
+    </semantic-para>
+   </section>
+   <section xmlns="https://www.latex-project.org/ns/dflt"
+      id="ID.00338"
+      rolemaps-to="Sect"
+     >
+    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00339"
+       title="I. El comando \textbackslash spdsym con otras operaciones"
+       rolemaps-to="H1"
+      >
+     <?MarkedContent page="2" ?>I. El comando \spdsym con otras operaciones
+    </section-heading>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00340"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.00341"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>47. Con sumas y restas: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.00342"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="2" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.00343"
+         >
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00344"
+          >
+         <?MarkedContent page="2" ?>27
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00345"
+           lspace="0.222em"
+           rspace="0.222em"
+          >
+         <?MarkedContent page="2" ?>+
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00346"
+          >
+         <?MarkedContent page="2" ?>3
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00347"
+           lspace="0.222em"
+           rspace="0.222em"
+          >
+         <?MarkedContent page="2" ?>−
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00348"
+          >
+         <?MarkedContent page="2" ?>45
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00349"
+           intent="_dividido"
+           lspace="0.278em"
+           rspace="0.278em"
+          >
+         <?MarkedContent page="2" ?>÷
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00350"
+          >
+         <?MarkedContent page="2" ?>5
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00351"
+           lspace="0.222em"
+           rspace="0.222em"
+          >
+         <?MarkedContent page="2" ?>+
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00352"
+          >
+         <?MarkedContent page="2" ?>16
+        </mn>
+       </math>
+       <?MarkedContent page="2" ?>
+      </Formula>
+      <?MarkedContent page="2" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.00353"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.00354"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>48. Con una multiplicación: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.00355"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="2" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.00356"
+         >
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00357"
+          >
+         <?MarkedContent page="2" ?>12
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00358"
+           intent="_dividido"
+           lspace="0.278em"
+           rspace="0.278em"
+          >
+         <?MarkedContent page="2" ?>÷
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00359"
+          >
+         <?MarkedContent page="2" ?>3
+        </mn>
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00360"
+           lspace="0.222em"
+           rspace="0.222em"
+          >
+         <?MarkedContent page="2" ?>⋅
+        </mo>
+        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.00361"
+          >
+         <?MarkedContent page="2" ?>2
+        </mn>
        </math>
        <?MarkedContent page="2" ?>
       </Formula>

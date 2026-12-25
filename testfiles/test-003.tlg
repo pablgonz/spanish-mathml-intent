@@ -60,7 +60,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="1" ?>∶
+         <?MarkedContent page="1" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00015"
@@ -122,7 +122,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="1" ?>∶
+         <?MarkedContent page="1" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00024"
@@ -193,7 +193,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="1" ?>∶
+         <?MarkedContent page="1" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00034"
@@ -310,7 +310,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="1" ?>∶
+         <?MarkedContent page="1" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00051"
@@ -377,7 +377,7 @@ TEST 1: Show PDF Tags
            lspace="0.278em"
            rspace="0.278em"
           >
-         <?MarkedContent page="1" ?>∶
+         <?MarkedContent page="1" ?>÷
         </mo>
         <mn xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00061"

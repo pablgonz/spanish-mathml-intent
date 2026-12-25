@@ -192,6 +192,14 @@
 % doc: «dos de enero de mil novecientos ochenta y uno»
 46. Año.mes.día con puntos: $\spdate{1981.01.02}$.
 
+\section*{I. El comando \texttt{\textbackslash spdsym} con otras operaciones}
+
+% doc: «27 más 3 menos 45 dividido 5, más 16» (MathCAT 0.7.9-rc.1, por escuchar)
+47. Con sumas y restas: $27 + 3 - 45 \spdsym 5 + 16$.
+
+% doc: «12 dividido 3, por 2» (MathCAT 0.7.9-rc.1, por escuchar)
+48. Con una multiplicación: $12 \spdsym 3 \cdot 2$.
+
 \START
 
 \SHOWPDFTAGS
