@@ -189,6 +189,32 @@
 % doc: «permutación de n elementos es igual a factorial de n»
 46. Permutaciones y factorial: $\spcomb[kind=permutation]{n} = \spfact{n}$.
 
+\section*{H. Comandos dentro de fracciones, exponentes, raíces y ecuaciones}
+
+% doc: «la fracción con numerador medida del lado a b y denominador medida del lado c d es igual a la fracción con numerador medida del lado e f y denominador medida del lado g h»
+47. Razón de medidas: $\frac{\spmside{AB}}{\spmside{CD}} = \frac{\spmside{EF}}{\spmside{GH}}$.
+
+% doc: «la fracción con numerador f compuesta con g y denominador h de x»
+48. Fracción de funciones: $\dfrac{\spfuncomp{f \circ g}}{\spfun{h(x)}}$.
+
+% doc: «la fracción con numerador área del triángulo a b c y denominador perímetro del triángulo a b c»
+49. Área sobre perímetro: $\dfrac{\spAfig(ABC)}{\spPfig(ABC)}$.
+
+% doc: «x sub lado c d fin de sub elevado a lado a b fin de exponente más lado e f»
+50. Subíndice, exponente y otro comando: $x_{\spside{CD}}^{\spside{AB}} + \spside{EF}$.
+
+% doc: «valor absoluto de medida del lado a b fin del valor absoluto más medida del lado c d»
+51. Valor absoluto de una medida: $\spabs{\spmside{AB}} + \spmside{CD}$.
+
+% doc: «la raíz de índice medida del lado a b de medida del lado c d»
+52. Raíz con índice: $\sqrt[\spmside{AB}]{\spmside{CD}}$.
+
+% doc: «1 línea con etiqueta 1 medida del ángulo a b c es igual a la fracción con numerador medida del arco a c y denominador 2»
+53. Ecuación numerada:
+\begin{equation}
+  \spmangle{ABC} = \frac{\spmarc{AC}}{2}
+\end{equation}
+
 \START
 
 \SHOWPDFTAGS

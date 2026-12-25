@@ -7467,6 +7467,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item Reading fixes in |\spang|, in the pauses of lists and coordinates,
 %        in |\spfun| (decimals with a comma and primes) and in the geometry
 %        commands, which no longer separate consecutive points.
+%      \item The geometry commands, |\spfun| and |\spfuncomp| are read correctly
+%        inside fractions, superscripts, radicals and numbered equations, and
+%        next to other commands of the package.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
 %        invisible characters.
@@ -7757,8 +7760,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   A \hologo{LuaTeX} attribute number allocated from Lua with
 %   |luatexbase.new_attribute| and exposed as an integer. Every command that
 %   uses the function \myhlc|\@@_luafun_mrow_intent_arg:nn| sets |\attribute|
-%   \myhlc|\l_@@_scope_attr_int| |= 1| inside its own group, which marks the
-%   nodes typeset within it as eligible for the queue.
+%   \myhlc|\l_@@_scope_attr_int| |= 1| inside its own group. The first call of
+%   the function changes this value to the number of the queue of the command,
+%   which marks the nodes typeset after it as eligible for that queue.
 %    \begin{macrocode}
 \int_new:N  \l_@@_scope_attr_int
 \int_set:NV \l_@@_scope_attr_int \l_@@_luaset_scope_attr_str
@@ -7873,17 +7877,21 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_luafun_mrow_intent_arg:nn}
 % The internal function \myhlc|\@@_luafun_mrow_intent_arg:nn| is called
-% directly, not through an \mypkg[no-index]{expl3} function. It pushes onto a queue
-% one entry formed by a concept |intent| in `|#1|', which may be empty, and a Lua
-% table literal |arg=| or |intent=| in `|#2|'. A |pre_mlist_to_hlist_filter|
-% callback, installed before the one of \mypkg{luamml}\cite{luamml}, walks the
-% top-level noads of the formula in order. Each noad whose nucleus or subscript
-% was typeset inside the group of a \mypkg*[no-index]{spintent} command, marked
-% with the \hologo{LuaTeX} |\attribute| activated by every command that uses
-% this queue, takes the next pending entry: |arg| or the literal |intent| is
-% assigned to that leaf and, if the concept |intent| is not empty, the leaf is
-% wrapped in a native |<mrow>| carrying it. The entries are consumed in order
-% and those left when the formula ends are discarded. The queue does not see the
+% directly, not through an \mypkg[no-index]{expl3} function. It pushes onto the
+% queue of the command one entry formed by a concept |intent| in `|#1|', which
+% may be empty, and a Lua table literal |arg=| or |intent=| in `|#2|'. Every use
+% of a command has its own queue, whose number is stored in the \hologo{LuaTeX}
+% |\attribute| activated by every command that uses this function, so the nodes
+% typeset inside the group of the command carry the number of its queue. A
+% |pre_mlist_to_hlist_filter| callback, installed before the one of
+% \mypkg{luamml}\cite{luamml}, walks the whole formula: nuclei, subscripts,
+% superscripts, fractions, radicals and accents. Each nucleus or subscript takes
+% the next entry of the queue whose number it carries: |arg| or the literal
+% |intent| is assigned to that leaf and, if the concept |intent| is not empty,
+% the leaf is wrapped in a native |<mrow>| carrying it. The entries of a queue
+% are consumed in order and those left are never used by other command. In the
+% superscripts, fractions and degrees of radicals of a command only the content
+% typeset by other commands is annotated. The queue does not see the
 % claims of a native |\MathMLarg| or |\MathMLintent|.
 % \end{macro}
 %
@@ -13851,8 +13859,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \myhlc{\l_@@_geo_luaset_sub_str} and the last is
 % \myhlc{\l_@@_geo_luaset_tipo_str}. A single point is always annotated with
 % \myhlc|\@@_mathmlarg_point:nnn|. Every command activates
-% \myhlc|\l_@@_scope_attr_int| inside its own group, so that the shared queue
-% only claims content typeset by a \texttt{geo} command.
+% \myhlc|\l_@@_scope_attr_int| inside its own group, so that its queue only
+% claims content typeset by the command.
 %
 % \subsubsection{Definition of variables for the \texttt{geo} family}
 %
@@ -15215,7 +15223,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spfun_name_school:}
 %   For \mykey{read-cmd}|=school| the name is tagged |arg="f"| with a literal
-%   |intent| such as \myhlc|_f-sub-uno-| or \myhlc|_F-segunda-| through the shared
+%   |intent| such as \myhlc|_f-sub-uno-| or \myhlc|_F-segunda-| through the
 %   queue, so \mynvmath{MathCAT} neither announces a capital letter nor reads
 %   the Unicode double prime as seconds. A subscript is typeset silenced; a
 %   prime is not, since it is not spoken on the base. The inverse exponent
@@ -15254,7 +15262,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spfun_name_mathcat:}
 %   For \mykey{read-cmd}|=mathcat| the name is tagged |arg="f"| with a native
-%   |\MathMLarg|, without using the shared queue. With a subscript or primes,
+%   |\MathMLarg|, without using the queue. With a subscript or primes,
 %   the inner separator keeps the |arg| on a wrapping |<mrow>|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spfun_name_mathcat:
@@ -15597,7 +15605,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spfuncomp_fun:n}
 %   Function number |#1| of the chain. Its first letter is tagged |arg="k<i>"|
 %   with the literal |intent| of the name through
-%   the shared queue. A subscript is typeset silenced; a prime is not; the
+%   the queue. A subscript is typeset silenced; a prime is not; the
 %   inverse exponent |^{-1}| is silenced as well.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spfuncomp_fun:n
@@ -16442,7 +16450,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 %
 %   Otherwise, the same distinction applies to the
-%   combined \myhlc|\l_@@_geo_luaset_print_tl|: the shared queue for
+%   combined \myhlc|\l_@@_geo_luaset_print_tl|: the queue for
 %   \mykey{read-cmd}|=school| or when \mykey{silent} is |true|, and a native
 %   |\MathMLarg| for \mykey{read-cmd}|=mathcat|.
 %   The two mechanisms are never mixed in the same formula.
@@ -17255,7 +17263,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                   }
 %    \end{macrocode}
 %   For \mykey{read-cmd}|=mathcat|, the same |sub| case tags the base and the
-%   subscript together with a native |\MathMLarg|, without using the shared
+%   subscript together with a native |\MathMLarg|, without using the
 %   queue.
 %    \begin{macrocode}
                   {
@@ -17327,7 +17335,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
 %    \end{macrocode}
 %   Otherwise, the same |kv| logic wraps the combined
-%   \myhlc|\l_@@_geo_luaset_print_tl| as a whole: with the shared queue for
+%   \myhlc|\l_@@_geo_luaset_print_tl| as a whole: with the queue for
 %   \mykey{read-cmd}|=school| and with its own |arg| alone for
 %   \mykey{read-cmd}|=mathcat|.
 %    \begin{macrocode}
@@ -20082,7 +20090,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       }
 %    \end{macrocode}
 %   With \mykey{silent}|=true|, the intent is `\myhlc|_-|': the letter alone with the
-%   shared queue when there is no \mykey{sub-index}, or the letter and the
+%   queue when there is no \mykey{sub-index}, or the letter and the
 %   subscript together in one native |\MathMLintent|, with the subscript
 %   silenced, when there is.
 %    \begin{macrocode}
@@ -20113,10 +20121,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \mykey{read-arg} instead of that word when given, followed by the \mykey{sub-index} if
 %   present, as |sub-|\mymeta{value} or \mymeta{value} alone according to
 %   \mykey{read-sub}; the letter is not read. With no \mykey{sub-index}, the
-%   shared queue tags the letter alone. With one, for \mykey{read-cmd}|=school|
+%   queue tags the letter alone. With one, for \mykey{read-cmd}|=school|
 %   the letter and the subscript are wrapped together in one native
 %   |\MathMLintent| with the subscript silenced, and for
-%   \mykey{read-cmd}|=mathcat| the shared queue tags the letter alone and the
+%   \mykey{read-cmd}|=mathcat| the queue tags the letter alone and the
 %   subscript is left bare.
 %    \begin{macrocode}
       {
@@ -20224,7 +20232,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \emph{\enquote{radio}}/\emph{\enquote{diámetro}} followed by \mykey{read-arg}'s text; with
 %   |false|, \mykey{read-arg}'s text alone. Combined natively,
 %   regardless of \mykey{read-cmd}: with no \mykey{sub-index}, the
-%   shared queue tags the letter alone; with one, letter and
+%   queue tags the letter alone; with one, letter and
 %   subscript are wrapped together in one native |\MathMLintent|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_sp_rad_diam_read_arg_print:n
@@ -20770,7 +20778,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   math class and produces |<mo>| instead of |<mi>|.
 %
 %   The final |)|, which follows \myhlc|\@@_spcirc_radio_print:|, is typeset as
-%   |\rparen| inside its own native |\MathMLintent{:silent}|, outside the shared
+%   |\rparen| inside its own native |\MathMLintent{:silent}|, outside the
 %   queue.
 %
 %   The center itself is read through \myhlc|\@@_mathmlarg_point:nnn|,
@@ -21527,7 +21535,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spVol_silent:}
 %   The function \myhlc|\@@_spVol_silent:| typesets |\mathcal{V}| with the
-%   intent `\myhlc|_-|': the symbol alone with the shared queue when there is no
+%   intent `\myhlc|_-|': the symbol alone with the queue when there is no
 %   \mykey{sub-index}, or the symbol and the subscript together in one native
 %   |\MathMLintent|, with the subscript silenced, when there is.
 %    \begin{macrocode}
@@ -21592,7 +21600,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spVol_symbol_print:}
 %   With \mykey{concept}|=false|, the symbol itself is read, but only when
-%   \mykey{read-cmd} is |school|: with no \mykey{sub-index}, the shared queue
+%   \mykey{read-cmd} is |school|: with no \mykey{sub-index}, the queue
 %   tags the symbol with the intent \myhlc|_V-|; with one, the symbol and the
 %   subscript are wrapped together in one native |\MathMLintent|, with the
 %   subscript silenced. With \mykey{read-cmd}|=mathcat|, the intent is left
@@ -21643,12 +21651,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spVol_attach_subscript:}
 %   The function \myhlc|\@@_spVol_attach_subscript:| typesets
 %   |\mathcal{V}|. An empty \mykey{sub-index} tags the symbol alone
-%   through the shared queue, and \myhlc|\l_@@_spVol_suffix_tl| is
+%   through the queue, and \myhlc|\l_@@_spVol_suffix_tl| is
 %   discarded since there is no subscript to attach it to. A given
 %   one combines symbol, subscript, and
 %   \myhlc|\l_@@_spVol_suffix_tl| in one native |\MathMLintent|,
 %   subscript silenced, when \myhlc|\l_@@_spVol_native_bool| is
-%   |true|, or tags the symbol alone through the shared queue with the
+%   |true|, or tags the symbol alone through the queue with the
 %   subscript left bare when |false|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spVol_attach_subscript:
@@ -21693,7 +21701,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\l_@@_spVol_read_arg_full_tl| becomes \emph{«volumen»} followed by
 %   \mykey{read-arg}'s text; with |false|, \mykey{read-arg}'s text
 %   alone. Combined natively regardless of \mykey{read-cmd}: with no
-%   \mykey{sub-index}, the shared queue tags the symbol alone; with
+%   \mykey{sub-index}, the queue tags the symbol alone; with
 %   one, symbol and subscript are wrapped together in one native
 %   |\MathMLintent|.
 %    \begin{macrocode}
@@ -25733,52 +25741,67 @@ end
 
 do
 -- spintent: anotación de MathML con 'intent'/'arg' sin token
--- fantasma. Aplica cuando el contenido es un noad simple o
--- compuesto (mi, msub, msup, radical, fraction) cuyo 'nucleus'
--- es alcanzable directamente en la lista de nivel superior, o
--- anidado dentro de un accent/contenedor con múltiples items
--- (el callback recursa para encontrarlo).
+-- fantasma. Cada comando tiene su propia cola de anotaciones, con un
+-- numero que tambien llevan, como valor de un atributo, los nodos que
+-- compone. El callback recorre la formula completa (nucleos, indices,
+-- fracciones, raices, acentos) y cada nodo toma su anotacion solo de la
+-- cola de su comando, sin importar el orden ni la profundidad.
 
+local spintent_accent_t    = node.id("accent")
+local spintent_choice_t    = node.id("choice")
+local spintent_fraction_t  = node.id("fraction")
+local spintent_noad_t      = node.id("noad")
+local spintent_radical_t   = node.id("radical")
 local spintent_sub_mlist_t = node.id("sub_mlist")
 
-local spintent_pending_mrow_intent_queue = {}
+-- Numero de atributo asignado por el propio kernel de LuaTeX (sin
+-- riesgo de colision con otro paquete). Los comandos lo activan con el
+-- valor 1; la primera anotacion lo cambia por el numero de su cola.
+local spintent_scope_attr = luatexbase.new_attribute("spintent_scope")
+spintent_set_macro("luaset_scope_attr_str", tostring(spintent_scope_attr))
+
+local spintent_mrow_intent_queues = {}
+local spintent_last_queue         = 1
 
 -- El segundo argumento es una lista estilo Lua (key = val), evaluada
 -- con load(); mismo mecanismo que \luamml_annotate:en usa para su propio
--- core=/mathml=.
+-- core=/mathml=. El cambio del atributo es local al grupo del comando.
 register_tex_cmd("luafun_mrow_intent_arg", function(concept_intent, kv_string)
     local opts = load('return {' .. kv_string .. '}')()
 
-    spintent_pending_mrow_intent_queue[#spintent_pending_mrow_intent_queue + 1] = {
+    local id = tex.getattribute(spintent_scope_attr)
+    if id == 1 then
+        spintent_last_queue = spintent_last_queue + 1
+        id = spintent_last_queue
+        tex.setattribute(spintent_scope_attr, id)
+        spintent_mrow_intent_queues[id] = {}
+    end
+    local queue = spintent_mrow_intent_queues[id]
+    if not queue then return end
+
+    queue[#queue + 1] = {
         concept_intent = (concept_intent ~= "") and concept_intent or nil,
         arg_name       = opts.arg,
         child_intent   = opts.intent,
     }
 end, { "string", "string" })
 
--- Numero de atributo asignado por el propio kernel de LuaTeX (sin
--- riesgo de colision con otro paquete).
-local spintent_scope_attr = luatexbase.new_attribute("spintent_scope")
-spintent_set_macro("luaset_scope_attr_str", tostring(spintent_scope_attr))
-
--- Reclama 'target' con la siguiente entrada de la cola. Solo si
--- tiene spintent_scope_attr=1 (tipografiado dentro de un comando
--- de spintent) y todavia no tiene mathml_filter propio.
-local function spintent_claim_target(target, properties)
-    if node.has_attribute(target, spintent_scope_attr) ~= 1 then return end
+-- Reclama 'target' con la siguiente entrada de la cola de su comando.
+-- No hace nada si 'target' ya tiene mathml_filter propio o si su cola
+-- es 'own', la del comando cuyo exponente o fraccion se recorre.
+local function spintent_claim_target(target, properties, own)
+    local id    = node.has_attribute(target, spintent_scope_attr)
+    local queue = id and id ~= own and spintent_mrow_intent_queues[id]
+    if not queue then return end
     local existing = properties[target]
     if existing and existing.mathml_filter then return end
 
-    local entry = table.remove(spintent_pending_mrow_intent_queue, 1)
+    local entry = table.remove(queue, 1)
+    if #queue == 0 then spintent_mrow_intent_queues[id] = nil end
 
-    local concept_intent, arg_name, child_intent
-    if type(entry) == "table" then
-        concept_intent = entry.concept_intent
-        arg_name       = entry.arg_name
-        child_intent   = entry.child_intent
-    else
-        concept_intent = entry
-    end
+    local concept_intent = entry.concept_intent
+    local arg_name       = entry.arg_name
+    local child_intent   = entry.child_intent
 
     local p = properties[target] or {}
     p.mathml_filter = function(result, core)
@@ -25796,53 +25819,52 @@ local function spintent_claim_target(target, properties)
     properties[target] = p
 end
 
--- Recursa dentro de cualquier sub_mlist encontrado en .nucleus O EN
--- .sub (subíndice) -- \c_math_subscript_token pone el contenido ahí,
--- no en .nucleus, así que sin esto la cola nunca alcanza nada
--- dentro de un subíndice.
-local function spintent_try_annotate(n, properties)
-    if #spintent_pending_mrow_intent_queue == 0 then return end
+local spintent_annotate_list
 
-    if n.nucleus then
-        local nucleus = n.nucleus
-        if nucleus.id == spintent_sub_mlist_t and nucleus.head then
-            for inner in node.traverse(nucleus.head) do
-                spintent_try_annotate(inner, properties)
-                if #spintent_pending_mrow_intent_queue == 0 then return end
-            end
-        else
-            spintent_claim_target(nucleus, properties)
-        end
+-- Un campo de un noad es una sublista, que se recorre, o una hoja.
+local function spintent_annotate_field(field, properties, own)
+    if not field then return end
+    if field.id == spintent_sub_mlist_t then
+        spintent_annotate_list(field.head, properties, own)
+    else
+        spintent_claim_target(field, properties, own)
     end
+end
 
-    if #spintent_pending_mrow_intent_queue == 0 then return end
-
-    if n.sub then
-        local sub = n.sub
-        if sub.id == spintent_sub_mlist_t and sub.head then
-            for inner in node.traverse(sub.head) do
-                spintent_try_annotate(inner, properties)
-                if #spintent_pending_mrow_intent_queue == 0 then return end
+-- Un comando anota sus nucleos y subindices (\c_math_subscript_token
+-- pone el contenido en .sub, no en .nucleus), pero no sus exponentes,
+-- fracciones ni indices de raiz: ahi solo se anota lo que compone otro
+-- comando.
+function spintent_annotate_list(head, properties, own)
+    for n in node.traverse(head) do
+        local id    = n.id
+        local inner = node.has_attribute(n, spintent_scope_attr) or own
+        if id == spintent_fraction_t then
+            spintent_annotate_field(n.num, properties, inner)
+            spintent_annotate_field(n.denom, properties, inner)
+        elseif id == spintent_choice_t then
+            spintent_annotate_list(n.display, properties, own)
+            spintent_annotate_list(n.text, properties, own)
+            spintent_annotate_list(n.script, properties, own)
+            spintent_annotate_list(n.scriptscript, properties, own)
+        elseif id == spintent_noad_t or id == spintent_radical_t
+            or id == spintent_accent_t then
+            spintent_annotate_field(n.nucleus, properties, own)
+            spintent_annotate_field(n.sub, properties, own)
+            spintent_annotate_field(n.sup, properties, inner)
+            if id == spintent_radical_t then
+                spintent_annotate_field(n.degree, properties, inner)
             end
-        else
-            spintent_claim_target(sub, properties)
         end
     end
 end
 
+-- Una entrada sobrante (un comando pidio mas anotaciones de las que
+-- encontro hojas libres) no puede aplicarse a otra formula: ningun otro
+-- comando repite el numero de su cola.
 luatexbase.add_to_callback("pre_mlist_to_hlist_filter", function(mlist)
-    if #spintent_pending_mrow_intent_queue == 0 then return true end
-    local properties = node.get_properties_table()
-    for n in node.traverse(mlist) do
-        if #spintent_pending_mrow_intent_queue == 0 then break end
-        spintent_try_annotate(n, properties)
-    end
-    -- Cualquier entrada sobrante (un comando pidio mas anotaciones de
-    -- las que encontro hojas libres) se descarta aca -- si no, se
-    -- queda esperando y puede terminar aplicandose, sin aviso, a una
-    -- formula completamente distinta mas adelante en el documento.
-    if #spintent_pending_mrow_intent_queue > 0 then
-        spintent_pending_mrow_intent_queue = {}
+    if next(spintent_mrow_intent_queues) then
+        spintent_annotate_list(mlist, node.get_properties_table())
     end
     return true
 end, "spintent.wrap_mrow_intent")
