@@ -56,10 +56,10 @@
 
 \section*{B. El comando \texttt{\textbackslash sptime}}
 
-% doc: «23:45 minutos»
+% doc: «las 23 y 45 minutos» (MathCAT 0.7.9-rc.1, por escuchar)
 7. Horas y minutos: $\sptime{23:45}$.
 
-% doc: «23:45 minutos con 10 segundos»
+% doc: «las 23 y 45 minutos con 10 segundos» (MathCAT 0.7.9-rc.1, por escuchar)
 8. Con segundos: $\sptime{23:45:10}$.
 
 \section*{C. El comando \texttt{\textbackslash spdate}}

@@ -78,10 +78,10 @@
 % doc: «metro»
 14. Unidad sola: $\spunit{m}$.
 
-% doc: «23 metros segundos al cuadrado»
+% doc: «23 metros segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
 15. Producto de unidades: $\spunit{23 m*s^{2}}$.
 
-% doc: «23 metros por segundo al cuadrado»
+% doc: «23 metros por segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
 16. Unidades en fracción lineal: $\spunit{23 m/s^{2}}$.
 
 % doc: «90 kilómetros por hora»
@@ -93,10 +93,10 @@
 % doc: «100 kilogramos»
 19. Masa: $\spunit{100 kg}$.
 
-% doc: «23 metros segundos al cuadrado»
+% doc: «23 metros segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
 20. Producto con punto: $\spunit[print-cdot=true]{23 m*s^{2}}$.
 
-% doc: «23 metros por segundos al cuadrado»
+% doc: «23 metros, por segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
 21. Lectura del producto: $\spunit[read-cdot=true]{23 m*s^{2}}$.
 
 % doc: «23 metros partido por segundo cuadrado»
@@ -113,7 +113,7 @@
 % doc: «100 personas»
 24. Nueva unidad: $\spunit{100 pers}$.
 
-% doc: «50 metros al cubo por segundo»
+% doc: «50 metros cúbicos por segundo» (MathCAT 0.7.9-rc.1, por escuchar)
 25. Nuevo alias: $\spunit{50 caudal}$.
 
 \section*{D. El comando \texttt{\textbackslash spmoney}}
@@ -188,10 +188,10 @@
 
 \section*{F. Casos adicionales de \texttt{\textbackslash spunit} y \texttt{\textbackslash spnum}}
 
-% doc: «9 coma 8 kilogramos metros por segundo al cuadrado»
+% doc: «9 coma 8 kilogramos metro por segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
 48. Producto y cociente con exponente: $\spunit{9,8 kg*m/s^{2}}$.
 
-% doc: «12 kilómetros al cuadrado»
+% doc: «12 kilómetros cuadrados» (MathCAT 0.7.9-rc.1, por escuchar)
 49. Exponente en una sola unidad: $\spunit{12 km^{2}}$.
 
 % doc: «1 coma 5 por 10 elevado a menos 3»

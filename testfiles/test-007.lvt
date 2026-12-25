@@ -129,7 +129,7 @@
 % doc: «1000000 de pesos»
 29. Dinero sin separación de cifras: $\spmoney[cifras-sep=false]{1000000}$.
 
-% doc: «1000000 metros»
+% doc: «1000000 de metros» (MathCAT 0.7.9-rc.1, por escuchar)
 30. Unidad sin separación de cifras: $\spunit[cifras-sep=false]{1000000 m}$.
 
 % doc: «1000000 dividido 2»
@@ -150,8 +150,8 @@
 % doc: «23 metros partido por segundo cuadrado»
 35. Unidad con barra configurada: {\setspintent{\spunit}{read-slash=partido-por}$\spunit{23 m/s^{2}}$}.
 
-% doc: «23 metros por segundo al cuadrado»
-% en AF: «23 metros partido por segundos al cuadrado» (misma fuente que el 35)
+% doc: «23 metros por segundo cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+% en AF: «23 metros partido por segundo cuadrado» (misma fuente que el 35)
 36. Unidad sin configurar, después del grupo: $\spunit{23 m/s^{2}}$.
 
 % doc: «23 negativo»

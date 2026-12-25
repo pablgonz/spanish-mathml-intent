@@ -78,7 +78,7 @@
 % doc: «f compuesta con g de x es mayor que 0»
 13. Composición y desigualdad: $\spfuncomp{(f\circ g)(x)} > 0$.
 
-% doc: «dominio de f es igual a números reales»
+% doc: «dominio de f es igual a los números reales» (MathCAT 0.7.9-rc.1, por escuchar)
 14. Dominio igual a un conjunto: $\spdom{f} = \mathbb{R}$.
 
 % doc: «recorrido de f es igual a intervalo cerrado en 0 y abierto en más infinito»
@@ -158,7 +158,7 @@
 % doc: «probabilidad de a o b es igual a probabilidad de a más probabilidad de b menos probabilidad de a y b»
 37. Unión de dos eventos: $\spProb{A \cup B} = \spProb{A} + \spProb{B} - \spProb{A \cap B}$.
 
-% doc: «probabilidad de a y b es igual a probabilidad de a punto probabilidad de b dado a»
+% doc: «probabilidad de a y b es igual a probabilidad de a por probabilidad de b dado a» (MathCAT 0.7.9-rc.1, por escuchar)
 38. Producto: $\spProb{A \cap B} = \spProb{A} \cdot \spProb{B \mid A}$.
 
 % doc: «probabilidad de complemento de a es igual a 1 menos probabilidad de a»
