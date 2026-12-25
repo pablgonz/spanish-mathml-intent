@@ -7999,18 +7999,18 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{important}
 % \end{variable}
 %
-% \begin{variable}[int]{\c_@@_function_apply_int}
-%   A raw copy of the character |U+2061|, the invisible function application,
-%   defined with the \hologo{LuaTeX} primitive |\Umathchardef| in the same
-%   way. It goes between the name of a function and its argument, so that
-%   \mynvmath{MathCAT} reads the name as a function.
+% \begin{macro}[int]{\@@_function_apply:}
+%   Places the invisible function application (U+2061) between the name of a
+%   function and its argument, so that \mynvmath{MathCAT} reads the name as a
+%   function. It is written to MathML as |<mo>|, but the character typeset is
+%   U+2063, because some math fonts draw a visible symbol for U+2061.
 %    \begin{macrocode}
-\hook_gput_code:nnn { begindocument } { spintent }
+\cs_new_protected:Nn \@@_function_apply:
   {
-    \Umathchardef \c_@@_function_apply_int = "0 "0 "2061
+    \@@_luafun_function_apply:
   }
 %    \end{macrocode}
-% \end{variable}
+% \end{macro}
 %
 % \subsection{Normalize argument and affixes}
 %
@@ -13150,13 +13150,9 @@ spmmli-tool -o -p build/ ejemplo.tex
       }
     \str_if_empty:NF \l_@@_spang_luaset_segundo_str
       {
-        \MathMLintent { _segundos:postfix($s) }
-          {
-            \MathMLarg { s }
-              {
-                \exp_args:Ne \spunit { \l_@@_spang_luaset_segundo_str ″ }
-              }
-          }
+        \bool_set_true:N \l_@@_spunit_sexa_arg_bool
+        \exp_args:Ne \spunit { \l_@@_spang_luaset_segundo_str ″ }
+        \bool_set_false:N \l_@@_spunit_sexa_arg_bool
       }
   }
 %    \end{macrocode}
@@ -22364,7 +22360,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_stat_var_typeset:nn}
 %   The function \myhlc|\@@_stat_var_typeset:nn| receives the short name of
 %   the command in `|#1|' and the name of the function in `|#2|'. It typesets,
-%   in one group, the name, the character \myhlc|\c_@@_function_apply_int| and
+%   in one group, the name, the function \myhlc|\@@_function_apply:| and
 %   the random variable between parentheses or brackets, according to
 %   \mykey{print-sty}. The group lets an exponent written after the command
 %   apply to the whole.
@@ -22373,7 +22369,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     {
       #2
-      \c_@@_function_apply_int
+      \@@_function_apply:
       \str_if_eq:eeTF { \str_use:c { l_@@_ #1 _print_sty_str } } { paren }
         { { \lparen \tl_use:c { l_@@_ #1 _var_tl } \rparen } }
         { { \lbrack \tl_use:c { l_@@_ #1 _var_tl } \rbrack } }
@@ -25957,6 +25953,32 @@ register_tex_cmd("luafun_invisible_sep", function()
         mathvariant  = "normal",
         sptmp        = spintent_debug_ghost and "outer" or nil,
         [":nodes"]   = { kernel },
+    }
+    p.mathml_filter = function(result, core) return result, core end
+    properties[kernel] = p
+
+    node.write(noad)
+end, {})
+
+-- \__spintent_function_apply: escribe <mo>U+2061</mo>, la aplicacion de
+-- funcion que MathCAT necesita para leer E[X] como funcion. El glifo es
+-- U+2063, vacio en las fuentes matematicas: Latin Modern Math y New Computer
+-- Modern Math dibujan un recuadro para U+2061. El noad es ord, sin espacio
+-- antes del delimitador. Contenido real de la formula: sin marca sptmp.
+register_tex_cmd("luafun_function_apply", function()
+    local kernel = node.new("math_char")
+    kernel.char  = 0x2063
+    kernel.fam   = 0
+    local noad   = node.new("noad")
+    noad.subtype = 0   -- noad_ord
+    noad.nucleus = kernel
+
+    local properties = node.get_properties_table()
+    local p = properties[kernel] or {}
+    p.mathml_table = {
+        [0]        = "mo",
+        "\u{2061}",
+        [":nodes"] = { kernel },
     }
     p.mathml_filter = function(result, core) return result, core end
     properties[kernel] = p

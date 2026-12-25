@@ -5576,18 +5576,17 @@ TEST 1: Show PDF Tags
         </mrow>
         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00874"
-           arg="s"
-           intent="_segundos:postfix($s)"
+           intent="segundos:postfix($n)"
           >
          <mn xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.00875"
+            arg="n"
             intent="15:number"
            >
           <?MarkedContent page="2" ?>15
          </mn>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.00876"
-            intent="segundos"
            >
           <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00877"

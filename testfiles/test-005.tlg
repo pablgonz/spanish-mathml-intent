@@ -11139,12 +11139,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01753"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01754"
            >
@@ -11215,12 +11214,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01765"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01766"
            >
@@ -11291,12 +11289,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01777"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01778"
            >
@@ -11367,12 +11364,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01789"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01790"
            >
@@ -11460,12 +11456,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01804"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01805"
            >
@@ -11545,12 +11540,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>E
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01818"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01819"
            >
@@ -11630,12 +11624,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="4" ?>V
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01832"
-            mathvariant="normal"
            >
           <?MarkedContent page="4" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01833"
            >
@@ -11706,12 +11699,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="5" ?>Var
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01844"
-            mathvariant="normal"
            >
           <?MarkedContent page="5" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01845"
            >
@@ -11782,12 +11774,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="5" ?>Var
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01856"
-            mathvariant="normal"
            >
           <?MarkedContent page="5" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01857"
            >
@@ -11858,12 +11849,11 @@ TEST 1: Show PDF Tags
            >
           <?MarkedContent page="5" ?>V
          </mi>
-         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01868"
-            mathvariant="normal"
            >
           <?MarkedContent page="5" ?>⁡
-         </mi>
+         </mo>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01869"
            >
@@ -12033,12 +12023,11 @@ TEST 1: Show PDF Tags
             >
            <?MarkedContent page="5" ?>E
           </mi>
-          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01897"
-             mathvariant="normal"
             >
            <?MarkedContent page="5" ?>⁡
-          </mi>
+          </mo>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01898"
             >
@@ -12120,12 +12109,11 @@ TEST 1: Show PDF Tags
             >
            <?MarkedContent page="5" ?>E
           </mi>
-          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01911"
-             mathvariant="normal"
             >
            <?MarkedContent page="5" ?>⁡
-          </mi>
+          </mo>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01912"
             >
@@ -12200,12 +12188,11 @@ TEST 1: Show PDF Tags
             >
            <?MarkedContent page="5" ?>E
           </mi>
-          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01924"
-             mathvariant="normal"
             >
            <?MarkedContent page="5" ?>⁡
-          </mi>
+          </mo>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01925"
             >
