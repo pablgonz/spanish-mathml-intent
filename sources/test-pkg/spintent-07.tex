@@ -6,7 +6,7 @@
 % Las lecturas en los comentarios `% doc:` son las de NVDA 2026.3 con
 % MathCAT 0.7.8-alpha.1, idénticas en mathml-SE y en mathml-AF: una por cada fórmula,
 % en el orden en que aparece. «a» y «b» (en el vector) y «centímetros
-% al cuadrado» son lectura propia de MathCAT, no del paquete.
+% cuadrados» son lectura propia de MathCAT, no del paquete.
 %
 % Compilar con: lualatex-dev spintent-07.tex
 \DocumentMetadata
@@ -66,6 +66,8 @@ Use regla y compás cuando se le indique.
   % doc: «medida del lado A B es igual a 3 centímetros»
   % doc: «medida del lado B C es igual a 4 centímetros»
   \item Calcule la medida del segmento $\spside[concept=false]{AC}$ sabiendo que $\spmside{AB} = \spunit{3 cm}$ y $\spmside{BC} = \spunit{4 cm}$.
+  % doc: «la fracción con numerador medida del lado a b y denominador medida del lado b c es igual a 3 cuartos» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Escriba la razón entre esos dos lados como fracción: $\frac{\spmside{AB}}{\spmside{BC}} = \frac{3}{4}$.
   % doc: «a»
   % doc: «b»
   % doc: «vector A B es igual a 3 coma 0»
@@ -78,7 +80,7 @@ Use regla y compás cuando se le indique.
   % doc: «A B C»
   % doc: «6 centímetros»
   % doc: «4 centímetros»
-  % doc: «área del triángulo A B C es igual a 12 centímetros al cuadrado»
+  % doc: «área del triángulo a b c es igual a 12 centímetros cuadrados» (MathCAT 0.7.9-rc.1, por escuchar)
   \item El triángulo $\spPoly[concept=false]{ABC}$ tiene base $\spunit{6 cm}$ y altura $\spunit{4 cm}$. Calcule su área: $\spAfig(ABC) = \spunit{12 cm^{2}}$.
   % doc: «A B C D»
   % doc: «5 centímetros»
@@ -112,7 +114,7 @@ Use regla y compás cuando se le indique.
 
 \begin{enumerate}
   % doc: «5 centímetros»
-  % doc: «volumen es igual a 125 centímetros al cubo»
+  % doc: «volumen es igual a 125 centímetros cúbicos» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Un cubo tiene arista $\spunit{5 cm}$. Calcule su volumen: $\spVol = \spunit{125 cm^{3}}$.
 \end{enumerate}
 

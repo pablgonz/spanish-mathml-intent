@@ -46,24 +46,24 @@
   \item Con \emph{d.~C.}: \spsiglo[print-era=dc]{XXI}.
   % doc: «21»
   \item Sin época: \spsiglo[print-era=none]{XXI}.
-  % doc: (por escuchar)
+  % doc: «décimo» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Ordinal en modo matemático: $\spsiglo[ordinal=true]{X}$.
-  % doc: (por escuchar)
+  % doc: «vigésimo primero» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Ordinal compuesto: $\spsiglo[ordinal=true]{XXI}$.
-  % doc: (por escuchar)
+  % doc: «segunda» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Ordinal femenino: $\spsiglo[ordinal=true,gender=female]{II}$.
-  % doc: (por escuchar)
+  % doc: «vigésimo tercero» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Ordinal en modo texto: \spsiglo[ordinal=true]{XXIII}.
-  % doc: (por escuchar)
+  % doc: «quinto antes de cristo» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Ordinal con \emph{a.~C.}: $\spsiglo[ordinal=true,print-era=ac]{V}$.
 \end{itemize}
 
 \subsection*{El comando \texttt{\textbackslash sptime}}
 
 \begin{itemize}
-  % doc: «23:45 minutos»
+  % doc: «las 23 y 45 minutos» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Horas y minutos: $\sptime{23:45}$.
-  % doc: «23:45 minutos con 10 segundos»
+  % doc: «las 23 y 45 minutos con 10 segundos» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Con segundos: $\sptime{23:45:10}$.
 \end{itemize}
 
@@ -78,6 +78,10 @@
   \item Día-mes-año con guiones: $\spdate{02-01-1981}$.
   % doc: «dos de enero de mil novecientos ochenta y uno»
   \item Año/mes/día con barras: $\spdate{1981/01/02}$.
+  % doc: «dos de enero de mil novecientos ochenta y uno» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Día.mes.año con puntos: $\spdate{02.01.1981}$.
+  % doc: «dos de enero de mil novecientos ochenta y uno» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Año.mes.día con puntos: $\spdate{1981.01.02}$.
 \end{itemize}
 
 \section*{Utilidades para símbolos}
@@ -136,6 +140,10 @@
   \item Con prefijo: $20 \spdsym[prefix={exactamente}] 5$.
   % doc: «20 dividido veces 5»
   \item Con sufijo: $20 \spdsym[suffix={veces}] 5$.
+  % doc: «27 más 3 menos 45 dividido 5, más 16» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Con sumas y restas: $27 + 3 - 45 \spdsym 5 + 16$.
+  % doc: «12 dividido 3, por 2» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Con una multiplicación: $12 \spdsym 3 \cdot 2$.
 \end{itemize}
 
 \subsection*{El comando \texttt{\textbackslash spmsym}}

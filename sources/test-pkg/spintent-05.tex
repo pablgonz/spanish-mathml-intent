@@ -208,6 +208,27 @@
   \item Máximo: $\spmax$.
 \end{itemize}
 
+\subsection*{La llave \texttt{var} de \texttt{\textbackslash spmedia}, \texttt{\textbackslash spvarz} y \texttt{\textbackslash spdesv}}
+
+\begin{itemize}
+  % doc: «valor esperado de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Valor esperado: $\spmedia[var=X]$.
+  % doc: «esperanza de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Esperanza: $\spmedia[var=X,read-sty=expectation]$.
+  % doc: «valor esperado de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Valor esperado con paréntesis: $\spmedia[var=X,print-sty=paren]$.
+  % doc: «valor esperado de abrir corchetes x al cuadrado cerrar corchetes» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Valor esperado de un cuadrado: $\spmedia[var={X^{2}}]$.
+  % doc: «valor esperado de x al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Cuadrado del valor esperado: $\spmedia[var=X]^{2}$.
+  % doc: «varianza de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Varianza: $\spvarz[var=X]$.
+  % doc: «varianza de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Varianza con el símbolo largo: $\spvarz[var=X,print-sym=long]$.
+  % doc: «desviación estándar de x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Desviación estándar: $\spdesv[var=X]$.
+\end{itemize}
+
 \subsection*{Los comandos \texttt{\textbackslash spcuartil}, \texttt{\textbackslash spdecil} y \texttt{\textbackslash spPerc}}
 
 \begin{itemize}
@@ -351,70 +372,78 @@
 \subsection*{El comando \texttt{\textbackslash spdist}}
 
 \begin{itemize}
-  % doc: (por escuchar)
+  % doc: «x se distribuye normal con media mu y varianza sigma al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal con varianza: $\spdist[var=X,dist=N]{\mu,\sigma^2}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye normal con media mu y desviación estándar sigma» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal con desviación estándar: $\spdist[var=X,dist=N]{\mu,\sigma}$.
-  % doc: (por escuchar)
+  % doc: «z se distribuye normal estándar» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal estándar: $\spdist[var=Z,dist=N]{0,1}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye normal con media x barra y desviación estándar s» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal con la letra s: $\spdist[var=X,dist=N]{\bar{x},s}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye normal con media mu y desviación estándar s al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal con desviación y exponente: $\spdist[var=X,dist=N,read-sty=std]{\mu,s^2}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye normal con media 5 y varianza 4» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal con varianza numérica: $\spdist[var=X,dist=N,read-sty=variance]{5,4}$.
-  % doc: (por escuchar)
+  % doc: «normal estándar» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Normal sin variable: $\spdist[dist=N]{0,1}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye binomial con parámetros n y p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Binomial: $\spdist[var=X,dist=B]{n,p}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye binomial con parámetros 10 y 0 coma 5» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Binomial con decimales: $\spdist[var=X,dist=B]{10;0,5}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye poisson con parámetro lambda» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Poisson: $\spdist[var=X,dist=P]{\lambda}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye bernoulli con parámetro p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Bernoulli: $\spdist[var=X,dist=Be]{p}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye geométrica con parámetro p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Geométrica: $\spdist[var=X,dist=Ge]{p}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye hipergeométrica con parámetros n n y p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Hipergeométrica: $\spdist[var=X,dist=H]{N,n,p}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye uniforme entre a y b» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Uniforme: $\spdist[var=X,dist=U]{a,b}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye uniforme entre a y b» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Uniforme con corchetes: $\spdist[var=X,dist=U,print-sty=brack]{a,b}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye uniforme discreta entre 1 y n» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Uniforme discreta: $\spdist[var=X,dist=U,read-sty=discrete]{1,n}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye uniforme discreta en el conjunto 1 coma 2 coma puntos suspensivos coma n» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Uniforme en un conjunto: $\spdist[var=X,dist=U,print-sty=set]{1,2,\dots,n}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye exponencial con parámetro lambda» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Exponencial: $\spdist[var=X,dist=Exp]{\lambda}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye exponencial con tasa lambda» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Exponencial con tasa: $\spdist[var=X,dist=Exp,read-sty=rate]{\lambda}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye exponencial con media lambda» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Exponencial con media: $\spdist[var=X,dist=Exp,read-sty=mean]{\lambda}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye gamma con parámetros alfa y beta» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Gamma: $\spdist[var=X,dist=Gamma]{\alpha,\beta}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye gamma con forma k y escala theta» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Gamma con escala: $\spdist[var=X,dist=Gamma,read-sty=scale]{k,\theta}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye beta con parámetros alfa y beta» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Beta: $\spdist[var=X,dist=Beta]{\alpha,\beta}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye t de student con n grados de libertad» (MathCAT 0.7.9-rc.1, por escuchar)
   \item $t$ de Student: $\spdist[var=X,dist=t]{n}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye t de student con n grados de libertad» (MathCAT 0.7.9-rc.1, por escuchar)
   \item $t$ de Student entre paréntesis: $\spdist[var=X,dist=t,print-sty=paren]{n}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye chi cuadrado con n grados de libertad» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Chi cuadrado: $\spdist[var=X,dist=chi]{n}$.
-  % doc: (por escuchar)
+  % doc: «x se distribuye f de snedecor con m y n grados de libertad» (MathCAT 0.7.9-rc.1, por escuchar)
   \item $F$ de Snedecor: $\spdist[var=X,dist=F]{m,n}$.
-  % doc: (por escuchar)
+  % doc: «x sub 1 coma puntos suspensivos coma x sub n se distribuyen normal con media mu y varianza sigma al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Varias variables: $\spdist[var={X_1,\dots,X_n},dist=N]{\mu,\sigma^2}$.
-  % doc: (por escuchar)
+  % doc: «X sub uno se distribuye binomial con parámetros n y p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Variable con subíndice: $\spdist[var=X_{1},dist=B]{n,p}$.
-  % doc: (por escuchar)
+  % doc: «x sub 1 se distribuye binomial con parámetros n y p» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Variable con subíndice leída por MathCAT: $\spdist[var=X_{1},dist=B,read-cmd=mathcat]{n,p}$.
-  % doc: (por escuchar)
+  % doc: «X sigue una distribución normal» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Con verbalización propia: $\spdist[var=X,dist=N,read-arg={X sigue una distribución normal}]{\mu,\sigma^2}$.
-  % doc: (por escuchar)
+  % doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
   \item Silenciada: $\spdist[var=X,dist=N,silent=true]{\mu,\sigma^2}$.
+  % doc: «función de distribución en x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Función de distribución: $\spdist[fun=F]{x}$.
+  % doc: «función de distribución de x en x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Función de distribución de una variable: $\spdist[var=X,fun=F]{x}$.
+  % doc: «función de densidad de x en x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Función de densidad: $\spdist[var=X,fun=f]{x}$.
+  % doc: «función de probabilidad de x en x» (MathCAT 0.7.9-rc.1, por escuchar)
+  \item Función de probabilidad: $\spdist[var=X,dist=B,fun=f]{x}$.
 \end{itemize}
 
 \end{document}
