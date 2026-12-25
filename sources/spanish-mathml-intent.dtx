@@ -602,7 +602,8 @@ end, "shekel_fallback_patch")
                     attribute, vec, vphantom, widearc, cong, bigl, bigr, Bigl, Bigr, biggl, biggr,Biggl, Biggr, %
                     cup, cap, mid, setminus, infty, lvert, rvert, xcuad, Omega, %
                     chardef, mathchardef, ell, lparen, rparen, lbrace, rbrace, textsc, mathexclam, %
-                    sim, mu, sigma, lambda, beta, theta, Gamma, chi, dots, },%
+                    sim, mu, sigma, lambda, beta, theta, Gamma, chi, dots, %
+                    equiv, pmod, bmod, },%
 % Other words 5
     keywordstyle  = [5]{\bfseries\color{pkgname}},%
     keywords      = [5]{babel,spanish-mathml-intent,libertinus-otf,sourcecodepro,fourier-otf,Erewhon-Math,hyperref,},%
@@ -2928,6 +2929,15 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % obligatorios}. Los argumentos numéricos de varios de ellos se procesan
 % internamente bajo |\spnum|, de modo que siguen sus reglas de escritura
 % (\S\ref{subsec:spnum}).
+%
+% \begin{important}*
+%  La \emph{«aritmética modular»} no necesita un comando. Desde la versión
+%  0.7.9, \mynvmath{MathCAT} reconoce |\pmod| y |\bmod|: |$17\equiv 5\pmod{12}$|
+%  se verbalizará \emph{«diecisiete es congruente con cinco, módulo doce»} y
+%  |$17\bmod 5$| se verbalizará \emph{«diecisiete módulo cinco»}. Si el módulo
+%  o el lado derecho tienen más de un término, deben pasarse entre llaves
+%  `|{ }|': |$a\equiv {b+1}\pmod{{p-1}}$|.
+% \end{important}
 %
 % \subsection*{El comando \cs[no-index]{spdiv}}\label{subsec:spdiv}
 %
@@ -7455,6 +7465,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item |\spdate| accepts the dot as separator, as in |02.01.1981|.
 %      \item |\spdsym| is grouped as a division when it is next to other
 %        operations, also with \mykey{set-sym}|=two-dots|.
+%      \item Documentation: a note on the congruences written with |\pmod| and
+%        |\bmod|, which \mynvmath{MathCAT} 0.7.9 reads.
 %      \item |\spmedia|, |\spdesv| and |\spvarz| have the new key |var|, for
 %        the expected value, the standard deviation and the variance of a
 %        random variable, and |\spmedia| and |\spvarz| the keys |print-sty|,
