@@ -635,7 +635,7 @@ end, "shekel_fallback_patch")
                     money-math, autofit, suffix, result-num, alt, tag, AFghost, kind, repeat, circular, print-sty, close, card, bar, %
                     inline, square, permutation, combination, variation, arrangement, binom, letter, mathml-AF, %
                     rate, mean, scale, discrete, var, dist, paren, sub, brack, set, std, variance, %
-                    expectation, expected, short, long, },%
+                    expectation, expected, short, long, fun, },%
 % Reserved words 9 (intent values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{number,intent,above,below, E, cal,bfcal, silent, %
@@ -666,6 +666,7 @@ end, "shekel_fallback_patch")
                     spcomb-extra-arg, spcomb-invalid-arg, spcomb-invalid-keys, spcomb-missing-arg,%
                     spcomp-empty-arg, spcoord-invalid-arg, spdate-invalid-arg, spdist-invalid-arg,%
                     spdist-invalid-family, spdist-missing-dist, spdist-invalid-print-sty, spdiv-empty-arg,%
+                    spdist-invalid-fun, spdist-invalid-fun-arg,%
                     stat-var-conflict,%
                     spdom-invalid-arg, spfact-empty-arg, spfun-invalid-arg, spfuncomp-invalid-arg,%
                     spinterval-invalid-arg, spmQ-not-integer, spmQ-signed-part,%
@@ -2598,7 +2599,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % Por ejemplo:~|$\sptime{23:45}$| imprimirá en \emph{«modo texto»} la
 % salida \texttt{PDF} `23:45' y \mynvmath{NVDA/MathCAT} verbalizará
-% \emph{«veintitrés cuarenta y cinco minutos»}.
+% \emph{«las veintitrés y cuarenta y cinco minutos»}.
 %
 % \subsection*{El comando \cs[no-index]{spdate}}\label{subsec:spdate}
 %
@@ -7479,6 +7480,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item The geometry commands, |\spfun| and |\spfuncomp| are read correctly
 %        inside fractions, superscripts, radicals and numbered equations, and
 %        next to other commands of the package.
+%      \item |\spPoint| with an invalid argument and
+%        \mykey{read-cmd}|=mathcat| no longer hangs the compilation.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
 %        invisible characters.
@@ -8511,7 +8514,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   them to use the |\spunit| command instead. The \enquote{error}
 %   |spnum-no-digits| is raised when the provided \mymarg{argument} contains no
 %   numerical digits. Since other commands, such as |\spdiv| and |\spmul|,
-%   delegate to |\spnum|, these messages do not mention the command name.
+%   call |\spnum|, these messages do not mention the command name.
 %    \begin{macrocode}
 \msg_new:nnnn { spintent } { spnum-has-units }
   {
@@ -9415,7 +9418,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   to apply the options and passes the \mymarg{argument} to Lua module for parsing via
 %   \myhlc|\@@_luafun_clean_split_and_set:n| function.
 %
-%   Finally, it delegates the execution to the function \myhlc|\@@_spunit_exec:n|
+%   Finally, it calls the function \myhlc|\@@_spunit_exec:n|
 %   to perform the safety checks and render the parsed data, before closing the group.
 %    \begin{macrocode}
 \NewDocumentCommand \spunit { O{} m }
@@ -9437,8 +9440,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % The user commands |\spnewunit| and |\spunitalias| allow users to add
 % new custom \emph{\enquote{units}} or \emph{\enquote{aliases}} to the
-% package's dictionary. Similar to |\spunit|, these commands delegate
-% the processing and validation to the \myluamod{} via
+% package's dictionary. Similar to |\spunit|, these commands pass
+% their arguments to \myluamod{} with
 % \myhlc|\@@_luafun_define_custom_unit:nn| and \myhlc|\@@_luafun_define_spunit_alias:nn|.
 %
 % During the definition, the Lua module checks if the new \emph{\enquote{unit}}
@@ -10653,10 +10656,10 @@ spmmli-tool -o -p build/ ejemplo.tex
     print-era / unknown .code:n =
       \msg_error:nneee { spintent } { unknown-choice }
         { print-era } { none, ~ac, ~dc } { \exp_not:n {#1} },
-    ordinal .bool_set:N = \l_@@_spsiglo_ordinal_bool,
-    ordinal .initial:n = false,
-    ordinal .value_required:n = true,
-    gender .choices:nn =
+    ordinal   .bool_set:N = \l_@@_spsiglo_ordinal_bool,
+    ordinal   .initial:n = false,
+    ordinal   .value_required:n = true,
+    gender    .choices:nn =
       { male , female }
       {
         \bool_set_true:N \l_@@_spsiglo_gender_set_bool
@@ -10666,8 +10669,8 @@ spmmli-tool -o -p build/ ejemplo.tex
             {2} { \str_set:Nn \l_@@_spsiglo_gender_str { f } }
           }
       },
-    gender .initial:n = male,
-    gender .value_required:n = true,
+    gender    .initial:n = male,
+    gender    .value_required:n = true,
     gender / unknown .code:n =
       \msg_error:nneee { spintent } { unknown-choice }
         { gender } { male, ~female } { \exp_not:n {#1} },
@@ -11507,7 +11510,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spread}
 %   The public command \ics*{spread} enforces \emph{math mode}, opens a
-%   local group, and delegates execution to \myhlc|\@@_spread_exec:nn|.
+%   local group, and calls \myhlc|\@@_spread_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spread { O{} m }
   {
@@ -11678,7 +11681,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spdsym}
 %   Defines the \ics*{spdsym} operator. It takes a single optional argument
-%   for local setup and delegates the output to \myhlc|\@@_spdsym_mathml:|.
+%   for local setup and calls \myhlc|\@@_spdsym_mathml:|.
 %    \begin{macrocode}
 \NewDocumentCommand \spdsym { O{} }
   {
@@ -11815,7 +11818,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spmsym}
 %   Defines the \ics*{spmsym} operator. Similar to |\spdsym|, it takes a single
-%   optional argument for local setup and delegates the output to
+%   optional argument for local setup and calls
 %   \myhlc|\@@_spmsym_mathml:|.
 %    \begin{macrocode}
 \NewDocumentCommand \spmsym { O{} }
@@ -13034,7 +13037,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\sprazon}
 %   The public command \ics*{sprazon} enforces \emph{math mode} and
-%   delegates execution to \myhlc|\@@_sprazon_exec:nnn|.
+%   calls \myhlc|\@@_sprazon_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \sprazon { O{} m m }
   {
@@ -13647,7 +13650,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\l_@@_luaset_has_integer_str|.
 %
 %   If the status is |true|, it inspects \myhlc|\l_@@_luaset_sign_tl|. When
-%   the sign is \emph{empty}, it delegates to
+%   the sign is \emph{empty}, it calls
 %   \myhlc|\@@_spmQ_print_scale_int:| to render the scaled integer. When
 %   a sign is present, it sets \myhlc|\l_@@_spmQ_intent_read_sign_str| to
 %   either \myhlc|_más:prefix($e)| or \myhlc|_menos:prefix($e)| and wraps the sign
@@ -13872,8 +13875,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \subsection{The commands of the \texttt{geo} family}\label{cmd:geo}
 %
 % The commands described in this section provide a semantic interface for
-% geometric objects in Spanish mathematical contexts. They delegate the parsing
-% to \myluamod{} and share six variables, with which the intent is built. The
+% geometric objects in Spanish mathematical contexts. They parse their
+% arguments in \myluamod{} and share six variables, with which the intent is built. The
 % first is \myhlc{\l_@@_geo_luaset_error_str}, the second is
 % \myhlc{\l_@@_geo_luaset_intent_str} and the third is
 % \myhlc{\l_@@_geo_luaset_print_tl}. The fourth is
@@ -14320,7 +14323,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}{\spcoord}
 %   The public command \ics*{spcoord}
 %   enforces \emph{math mode}, opens a local group,
-%   and delegates to \myhlc|\@@_spcoord_exec:nn|.
+%   and calls \myhlc|\@@_spcoord_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spcoord { O{} m }
   {
@@ -14988,7 +14991,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \mykey[spinterval]{silent}: an invalid \mymarg{argument} is always
 %   rejected. When there is no error, it calls \myhlc|\@@_spinterval_set_delims:| and
 %   \myhlc|\@@_spinterval_set_intents:|, places \myhlc|\@@_invisible_sep:| and
-%   delegates the rendering to \myhlc|\@@_spinterval_mathml:|.
+%   calls \myhlc|\@@_spinterval_mathml:|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spinterval_exec:nn
   {
@@ -15013,7 +15016,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}{\spinterval}
 %   The public command \ics*{spinterval}
 %   enforces \emph{math mode}, opens a local group,
-%   and delegates to \myhlc|\@@_spinterval_exec:nn|.
+%   and calls \myhlc|\@@_spinterval_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spinterval { O{} m }
   {
@@ -15503,7 +15506,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}{\spfun}
 %   The public command \ics*{spfun}
 %   enforces \emph{math mode}, opens a local group,
-%   and delegates to \myhlc|\@@_spfun_exec:nn|.
+%   and calls \myhlc|\@@_spfun_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spfun { O{} m }
   {
@@ -15816,7 +15819,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}{\spfuncomp}
 %   The public command \ics*{spfuncomp} enforces \emph{math mode}, opens a
 %   local group with the scope attribute, for the calls that an argument may contain,
-%   and delegates to \myhlc|\@@_spfuncomp_exec:nn|.
+%   and calls \myhlc|\@@_spfuncomp_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spfuncomp { O{} m }
   {
@@ -16016,7 +16019,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spdom, \sprec, \spcod}
 %   The public commands \ics*{spdom}, \ics*{sprec} and \ics*{spcod} enforce
-%   \emph{math mode}, open a local group, and delegate to \myhlc|\@@_spdom_exec:nnnnn|.
+%   \emph{math mode}, open a local group, and call \myhlc|\@@_spdom_exec:nnnnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spdom { O{} m }
   {
@@ -16313,7 +16316,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spabs}
 %   The public command \ics*{spabs} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spabs_exec:nn|.
+%   group and calls \myhlc|\@@_spabs_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spabs { O{} m }
   {
@@ -16514,8 +16517,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \subsection{The command \cs{spPoint}}\label{cmd:spPoint}
 %
 % The user-level command |\spPoint| provides a semantic interface for
-% a single geometric point. It delegates argument validation to the
-% Lua module \myluamod{}, constructing a valid \mynvmath{MathCAT}
+% a single geometric point. The argument is validated in the
+% Lua module \myluamod{}, to build a valid \mynvmath{MathCAT}
 % intent.
 %
 % \subsubsection{Definition of variables for \cs[no-index]{spPoint}}
@@ -16564,7 +16567,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{read-cmd, prefix, silent, concept, unknown}
 %   We define the \mymeta{keys} \mykey[spPoint]{read-cmd},
-%   \mykey[spPoint]{prefix}, \mykey[spPoint]{silent}  and
+%   \mykey[spPoint]{prefix}, \mykey[spPoint]{silent} and
 %   \mykey[spPoint]{concept}.
 %    \begin{macrocode}
 \keys_define:nn { spintent / spPoint }
@@ -16606,13 +16609,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spPoint_exec:nnn}
 %   The internal function \myhlc|\@@_spPoint_exec:nnn| processes the
 %   \mymarg{argument} passed in `|#2|'. It calls
-%   \myhlc|\@@_luafun_geo_point_parse_and_set:n|, reporting
-%   |spPoint-invalid-point| on error. If \mykey{silent} is |true| or
-%   \mykey{concept} is |false|, it sets \myhlc|\l_@@_spPoint_intent_arg_tl| to
-%   \myhlc|_($pt)|, or to `\myhlc|_-|' when \mykey{silent} is |true|, whatever
-%   \mykey{read-cmd} is. Otherwise it sets it to \myhlc|_punto:prefix($pt)|, with
-%   \mykey{prefix} placed after the leading \myhlc|_| when given. Finally it calls
-%   \myhlc|\@@_spPoint_mathml:n|.
+%   \myhlc|\@@_luafun_geo_point_parse_and_set:n|; if the argument is not valid it
+%   reports |spPoint-invalid-point| and nothing is printed. If \mykey{silent} is
+%   |true| or \mykey{concept} is |false|, it sets
+%   \myhlc|\l_@@_spPoint_intent_arg_tl| to \myhlc|_($pt)|, or to `\myhlc|_-|'
+%   when \mykey{silent} is |true|, whatever \mykey{read-cmd} is. Otherwise it sets
+%   it to \myhlc|_punto:prefix($pt)|, with \mykey{prefix} placed after the leading
+%   \myhlc|_| when given. Finally it calls \myhlc|\@@_spPoint_mathml:n|.
 %
 %   Before processing the \mymarg{argument}, it sets the optional \mymeta{keys} passed in `|#1|'.
 %    \begin{macrocode}
@@ -16620,45 +16623,47 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \keys_set:nn { spintent / spPoint } {#1}
     \@@_luafun_geo_point_parse_and_set:n { \exp_not:n {#2} }
-    \str_if_eq:VnT \l_@@_geo_luaset_error_str { true }
+    \str_if_eq:VnTF \l_@@_geo_luaset_error_str { true }
       {
         \msg_error:nne { spintent } { spPoint-invalid-point } { \exp_not:n {#2} }
       }
-    \bool_if:nTF
       {
-        \bool_lazy_or_p:nn
-          { \l_@@_spPoint_silent_bool }
-          { ! \l_@@_spPoint_concept_bool }
-      }
-      {
-        \tl_set:Nn \l_@@_spPoint_intent_arg_tl { _($pt) }
-        \bool_if:NT \l_@@_spPoint_silent_bool
+        \bool_if:nTF
           {
-            \tl_set:Nn \l_@@_spPoint_intent_arg_tl { _- }
+            \bool_lazy_or_p:nn
+              { \l_@@_spPoint_silent_bool }
+              { ! \l_@@_spPoint_concept_bool }
           }
-      }
-      {
-        \tl_set:Ne \l_@@_spPoint_intent_arg_tl
           {
-            _
-            \tl_if_empty:NF \l_@@_spPoint_prefix_tl
+            \tl_set:Nn \l_@@_spPoint_intent_arg_tl { _($pt) }
+            \bool_if:NT \l_@@_spPoint_silent_bool
               {
-                \tl_use:N \l_@@_spPoint_prefix_tl -
+                \tl_set:Nn \l_@@_spPoint_intent_arg_tl { _- }
               }
-            punto:prefix($pt)
           }
-      }
-    \@@_spPoint_mathml:n {#2}
-    \tl_if_novalue:nF {#3}
-      {
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
-        \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
-        \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
-        \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
-          { \msg_error:nne { spintent } { spcoord-invalid-arg } { \exp_not:n {#3} } }
-        \@@_spcoord_set_wrap_parens_size:
-        \str_if_eq:VnF \l_@@_spcoord_luaset_error_str { true }
-          { \@@_spcoord_mathml:N \l_@@_spPoint_silent_bool }
+          {
+            \tl_set:Ne \l_@@_spPoint_intent_arg_tl
+              {
+                _
+                \tl_if_empty:NF \l_@@_spPoint_prefix_tl
+                  {
+                    \tl_use:N \l_@@_spPoint_prefix_tl -
+                  }
+                punto:prefix($pt)
+              }
+          }
+        \@@_spPoint_mathml:n {#2}
+        \tl_if_novalue:nF {#3}
+          {
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
+            \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
+            \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
+            \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
+              { \msg_error:nne { spintent } { spcoord-invalid-arg } { \exp_not:n {#3} } }
+            \@@_spcoord_set_wrap_parens_size:
+            \str_if_eq:VnF \l_@@_spcoord_luaset_error_str { true }
+              { \@@_spcoord_mathml:N \l_@@_spPoint_silent_bool }
+          }
       }
   }
 %    \end{macrocode}
@@ -16685,7 +16690,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spPoint}
 %   The public command \ics*{spPoint} enforces \emph{math mode}, opens a local
-%   group, and delegates execution to \myhlc|\@@_spPoint_exec:nnn|.
+%   group, and calls \myhlc|\@@_spPoint_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spPoint { O{} m d() }
   {
@@ -17054,7 +17059,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spvec}
 %   The public command \ics*{spvec} enforces \emph{math mode}, opens a
-%   local group, and delegates execution to \myhlc|\@@_spvec_exec:nnn|.
+%   local group, and calls \myhlc|\@@_spvec_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spvec { O{} m d() }
   {
@@ -17450,7 +17455,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\sprecta}
 %   The public command \ics*{sprecta} enforces \emph{math mode}, opens a local
-%   group, and delegates execution to \myhlc|\@@_sprecta_exec:nn|.
+%   group, and calls \myhlc|\@@_sprecta_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \sprecta { O{} m }
   {
@@ -17700,7 +17705,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\sprayo}
 %   The public command \ics*{sprayo} enforces \emph{math mode}, opens a local
-%   group, and delegates execution to \myhlc|\@@_sprayo_exec:nn|.
+%   group, and calls \myhlc|\@@_sprayo_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \sprayo { O{} m }
   {
@@ -18090,8 +18095,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\spside, \spmside}
-%   Both public commands \ics*{spside} and \ics*{spmside} enforces \emph{math mode},
-%   opens a local group, and delegates execution to \myhlc|\@@_spside_exec:nnn|.
+%   Both public commands \ics*{spside} and \ics*{spmside} enforce \emph{math mode},
+%   open a local group, and call \myhlc|\@@_spside_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spside { O{} m }
   {
@@ -18579,8 +18584,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\spangle, \spmangle}
-%   Both public commands \ics*{spangle} and \ics*{spmangle} enforces \emph{math mode},
-%   opens a local group, and delegates execution to \myhlc|\@@_spangle_exec:nnn|.
+%   Both public commands \ics*{spangle} and \ics*{spmangle} enforce \emph{math mode},
+%   open a local group, and call \myhlc|\@@_spangle_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spangle { O{} m }
   {
@@ -18894,8 +18899,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\sparc, \spmarc}
-%   Both public commands \ics*{sparc} and \ics*{spmarc} enforces \emph{math mode},
-%   opens a local group, and delegates execution to \myhlc|\@@_sparc_exec:nnn|.
+%   Both public commands \ics*{sparc} and \ics*{spmarc} enforce \emph{math mode},
+%   open a local group, and call \myhlc|\@@_sparc_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \sparc { O{} m }
   {
@@ -19132,7 +19137,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spPoly_exec:nn}
 %   Calls \myhlc|\@@_luafun_geo_poly_parse_and_set:n|, reports
-%   |spPoly-invalid-points| on failure, then delegates to
+%   |spPoly-invalid-points| on failure, then calls
 %   \myhlc|\@@_spPoly_mathml:|. No |intent| is built here: it needs
 %   the reference list, which \myhlc|\@@_spPoly_mathml:| builds after
 %   splitting the vertices.
@@ -19194,7 +19199,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spPoly}
 %   The public command \ics*{spPoly} enforces \emph{math mode}, opens a local
-%   group, and delegates execution to \myhlc|\@@_spPoly_exec:nn|.
+%   group, and calls \myhlc|\@@_spPoly_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spPoly { O{} m }
   {
@@ -19486,7 +19491,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   |spAfig-invalid-arg| or |spPfig-invalid-arg| on failure. It warns with |spAfig-read-arg-key| or
 %   |spPfig-read-arg-key| when \mykey[spAfig,spPfig]{read-arg} is given for a bare number/letter
 %   argument that has no vertices, where it has no effect and is ignored. Sets
-%   \myhlc|\l_@@_spfig_op_tl| to \emph{«área»}/\emph{«perímetro»}, then delegates to
+%   \myhlc|\l_@@_spfig_op_tl| to \emph{«área»}/\emph{«perímetro»}, then calls
 %   \myhlc|\@@_spfig_mathml:n|.
 %
 %   Before processing the \mymarg{argument}, it sets the optional \mymeta{keys} passed in `|#2|'.
@@ -19924,7 +19929,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spAfig, \spPfig}
 %   Both public commands \ics*{spAfig} and \ics*{spPfig} enforce
-%   math mode, open a local group, and delegate execution to
+%   math mode, open a local group, and call
 %   \myhlc|\@@_spfig_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spAfig { O{} d() }
@@ -20301,7 +20306,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_sp_rad_diam_exec:nn}
 %   The function \myhlc|\@@_sp_rad_diam_exec:nn| receives the \emph{short name}
 %   of the command passed in `|#1|' and the optional \mymeta{keys} passed in `|#2|'
-%   then delegating the rendering to \myhlc|\@@_sp_rad_diam_mathml:n|.
+%   and calls \myhlc|\@@_sp_rad_diam_mathml:n|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_sp_rad_diam_exec:nn
   {
@@ -20312,8 +20317,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\sprad, \spdiam}
-%   Both public commands \ics*{sprad} and \ics*{spdiam} enforces \emph{math mode},
-%   opens a local group, and delegates execution to \myhlc|\@@_sp_rad_diam_exec:nn|.
+%   Both public commands \ics*{sprad} and \ics*{spdiam} enforce \emph{math mode},
+%   open a local group, and call \myhlc|\@@_sp_rad_diam_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \sprad { O{} }
   {
@@ -20756,7 +20761,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   |\spcirc| converts |-NoValue-| to |{ }| before calling \myhlc|\@@_spcirc_exec:nn|. When the
 %   group is empty, the function sets \myhlc|\l_@@_spcirc_has_arg_bool| to |false| and does not call
 %   \myhlc|\@@_luafun_geo_circ_parse_and_set:n|. Otherwise it calls that function and reports
-%   |spcirc-invalid-arg| on failure. Then it delegates to \myhlc|\@@_spcirc_mathml:|, which calls
+%   |spcirc-invalid-arg| on failure. Then it calls \myhlc|\@@_spcirc_mathml:|, which calls
 %   \myhlc|\@@_spcirc_build_concept:|.
 %
 %   Before processing the \mymarg{argument}, it sets the optional \mymeta{keys} passed in `|#1|'.
@@ -20866,7 +20871,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spcirc}
 %   The public command \ics*{spcirc} enforces math mode, opens a local group,
-%   and delegates execution to \myhlc|\@@_spcirc_exec:nn|. An omitted radius
+%   and calls \myhlc|\@@_spcirc_exec:nn|. An omitted radius
 %   forwards an explicit empty group instead of the |-NoValue-| marker.
 %    \begin{macrocode}
 \NewDocumentCommand \spcirc { O{} d() }
@@ -21278,9 +21283,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\@@_luafun_geo_circ_parse_and_set:n|. On error, it tries the short number or letter form
 %   with the function \myhlc|\@@_luafun_geo_afig_parse_and_set:n| or with the function
 %   \myhlc|\@@_luafun_geo_pfig_parse_and_set:n|, and a table-letter match is an error. It reports
-%   |spAcirc-invalid-arg| or |spPcirc-invalid-arg| on failure. Then it delegates to the function
-%   \myhlc|\@@_spcircfig_build_short:n| or to the function \myhlc|\@@_spcircfig_build_concept:nn|,
-%   and to \myhlc|\@@_spcircfig_mathml:nn|.
+%   |spAcirc-invalid-arg| or |spPcirc-invalid-arg| on failure. Then it calls the function
+%   \myhlc|\@@_spcircfig_build_short:n| or the function \myhlc|\@@_spcircfig_build_concept:nn|,
+%   and \myhlc|\@@_spcircfig_mathml:nn|.
 %
 %   \begin{important}*
 %     The commands |\spAcirc| and |\spPcirc| take no radius or diameter: the
@@ -21398,7 +21403,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spAcirc, \spPcirc}
 %   Both public commands \ics*{spAcirc} and \ics*{spPcirc} enforce
-%   math mode, open a local group, and delegate execution to
+%   math mode, open a local group, and call
 %   \myhlc|\@@_spcircfig_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spAcirc { O{} d() }
@@ -21586,14 +21591,14 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_spVol_verbal:}
-%   The function \myhlc|\@@_spVol_verbal:| delegates to
+%   The function \myhlc|\@@_spVol_verbal:| calls
 %   \myhlc|\@@_spVol_read_arg_print:| when \mykey{read-arg} is given and,
-%   otherwise, with \mykey{concept}|=false|, to \myhlc|\@@_spVol_symbol_print:|.
+%   otherwise, with \mykey{concept}|=false|, \myhlc|\@@_spVol_symbol_print:|.
 %   With \mykey{concept}|=true| it sets \myhlc|\l_@@_spVol_word_tl| to \emph{«volumen»}
 %   and \myhlc|\l_@@_spVol_suffix_tl| to |sub-|\mymeta{value} or \mymeta{value},
 %   according to \mykey{read-sub}; the suffix is combined natively only with
 %   \mykey{read-cmd}|=school|, and with \mykey{read-cmd}|=mathcat| it is left to
-%   \mynvmath{MathCAT}. It delegates the typesetting to
+%   \mynvmath{MathCAT}. It calls
 %   \myhlc|\@@_spVol_attach_subscript:|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spVol_verbal:
@@ -21762,7 +21767,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spVol}
 %   The public command \ics*{spVol} enforces \emph{math mode}, opens a
-%   local group, and delegates execution to \myhlc|\@@_spVol_mathml:|.
+%   local group, and calls \myhlc|\@@_spVol_mathml:|.
 %    \begin{macrocode}
 \NewDocumentCommand \spVol { O{} }
   {
@@ -21887,7 +21892,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spProm}
 %   The public command \ics*{spProm} enforces \emph{math mode}, opens a
-%   local group, and delegates execution to \myhlc|\@@_spProm_exec:nn|.
+%   local group, and calls \myhlc|\@@_spProm_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spProm { O{} m }
   {
@@ -22492,8 +22497,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\spmedia, \spmediana, \spmoda}
-%   The public commands \ics*{spmedia}, \ics*{spmediana} and \ics*{spmoda} delegate
-%   execution to \myhlc|\@@_stat_exec:nnn|, which prints the symbols |MA|,
+%   The public commands \ics*{spmedia}, \ics*{spmediana} and \ics*{spmoda} call
+%   \myhlc|\@@_stat_exec:nnn|, which prints the symbols |MA|,
 %   |MD| and |MO| through \myhlc|\@@_stat_simple:nnn| with the concepts
 %   |media-aritmética|, |mediana| and |moda|. With the key
 %   \mykey[spmedia]{var}, |\spmedia| prints instead |\mathrm{E}| through
@@ -22851,7 +22856,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}{\spcuartil, \spdecil, \spPerc}
 %   The public commands \ics*{spcuartil}, \ics*{spdecil} and \ics*{spPerc} enforce
 %   \emph{math mode}, open a local group, set the \mymeta{keys} and
-%   delegate execution to \myhlc|\@@_stat_pos_exec:nnnnn| with the symbols
+%   call \myhlc|\@@_stat_pos_exec:nnnnn| with the symbols
 %   |Q|, |D| and |P|, the measures |cuartil|, |decil| and |percentil| and
 %   the maxima |3|, |9| and |99|.
 %    \begin{macrocode}
@@ -23008,8 +23013,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   symbols |f| and |F|; with any other symbol, even with
 %   \mykey{read-arg}, it is rejected with |spFrec-invalid-sub-index|. The
 %   \mymarg{argument} is rejected whatever the value of the key
-%   \mykey{silent}. When it is accepted, the function delegates the
-%   printing to \myhlc|\@@_stat_simple:nnn|.
+%   \mykey{silent}. When it is accepted, the function calls
+%   \myhlc|\@@_stat_simple:nnn|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spFrec_exec:n
   {
@@ -23064,7 +23069,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spFrec}
 %   The public command \ics*{spFrec} enforces \emph{math mode}, opens a local
-%   group, sets the \mymeta{keys} and delegates execution to
+%   group, sets the \mymeta{keys} and calls
 %   \myhlc|\@@_spFrec_exec:n|.
 %    \begin{macrocode}
 \NewDocumentCommand \spFrec { O{} m }
@@ -23943,7 +23948,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spdist}
 %   The public command \ics*{spdist} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spdist_exec:nn|.
+%   group and calls \myhlc|\@@_spdist_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spdist { O{} m }
   {
@@ -24049,8 +24054,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   |casos-totales|. If the letter is not in the table, it is rejected with
 %   |spcase-invalid-letter| whatever the value of the keys
 %   \mykey[spcase]{silent} and \mykey[spcase]{read-arg}. Otherwise the
-%   function delegates the printing of the symbol, with the letter as its
-%   subscript, to \myhlc|\@@_stat_simple:nnn|.
+%   function prints the symbol, with the letter as its
+%   subscript, through \myhlc|\@@_stat_simple:nnn|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spcase_exec:n
   {
@@ -24076,7 +24081,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spcase}
 %   The public command \ics*{spcase} enforces \emph{math mode}, opens a local
-%   group, sets the \mymeta{keys} and delegates execution to
+%   group, sets the \mymeta{keys} and calls
 %   \myhlc|\@@_spcase_exec:n|.
 %    \begin{macrocode}
 \NewDocumentCommand \spcase { O{} m }
@@ -24159,7 +24164,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spOmega}
 %   The public command \ics*{spOmega} enforces \emph{math mode}, opens a local
-%   group, sets the \mymeta{keys} and delegates execution to
+%   group, sets the \mymeta{keys} and calls
 %   \myhlc|\@@_stat_simple:nnn|, with the symbol |\Omega| and the concept
 %   |espacio-muestral|, or the symbol |\#\Omega| and the concept
 %   |cardinalidad-del-espacio-muestral| when \mykey[spOmega]{card} is |true|.
@@ -24270,7 +24275,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spPval}
 %   The public command \ics*{spPval} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spPval_exec:nnn|.
+%   group and calls \myhlc|\@@_spPval_exec:nnn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spPval { O{} m m }
   {
@@ -24539,8 +24544,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   `|#1|' and calls \myhlc|\@@_luafun_spProb_parse_and_set:n| with the
 %   \mymarg{argument} in `|#2|'. If the Lua module reports an error, it is
 %   rejected with |spProb-invalid-arg| whatever the value of the key
-%   \mykey{silent}, and nothing is printed; otherwise it delegates the
-%   printing to \myhlc|\@@_spProb_mathml:|.
+%   \mykey{silent}, and nothing is printed; otherwise it calls
+%   \myhlc|\@@_spProb_mathml:|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spProb_exec:nn
   {
@@ -24555,7 +24560,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spProb}
 %   The public command \ics*{spProb} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spProb_exec:nn|.
+%   group and calls \myhlc|\@@_spProb_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spProb { O{} m }
   {
@@ -24804,7 +24809,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spcomp}
 %   The public command \ics*{spcomp} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spcomp_exec:nn|.
+%   group and calls \myhlc|\@@_spcomp_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spcomp { O{} m }
   {
@@ -25367,7 +25372,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   from the variable \myhlc|\l_@@_spcomb_luaset_single_str|, and calls
 %   \myhlc|\@@_luafun_spcomb_prepare:nnnn| with the pieces. Whatever the
 %   value of \mykey{silent}, an invalid case is rejected with its error
-%   message and nothing is printed; otherwise the printing is delegated to
+%   message and nothing is printed; otherwise the function calls
 %   \myhlc|\@@_spcomb_mathml:|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spcomb_exec:nn
@@ -25437,7 +25442,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spcomb_begin:nn}
 %   The function \myhlc|\@@_spcomb_begin:nn| opens a local group, activates
-%   the scope attribute and delegates execution to
+%   the scope attribute and calls
 %   \myhlc|\@@_spcomb_exec:nn|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spcomb_begin:nn
@@ -25451,8 +25456,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}{\spcomb}
-%   The public command \ics*{spcomb} enforces \emph{math mode} and delegates
-%   execution to \myhlc|\@@_spcomb_begin:nn|, which opens a local group. The
+%   The public command \ics*{spcomb} enforces \emph{math mode} and calls
+%   \myhlc|\@@_spcomb_begin:nn|, which opens a local group. The
 %   mandatory argument `|#2|' is |n| or |n,k|, and Lua splits it.
 %    \begin{macrocode}
 \NewDocumentCommand \spcomb { O{} m }
@@ -25567,7 +25572,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}{\spfact}
 %   The public command \ics*{spfact} enforces \emph{math mode}, opens a local
-%   group and delegates execution to \myhlc|\@@_spfact_exec:nn|.
+%   group and calls \myhlc|\@@_spfact_exec:nn|.
 %    \begin{macrocode}
 \NewDocumentCommand \spfact { O{} m }
   {

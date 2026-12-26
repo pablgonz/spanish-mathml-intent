@@ -676,6 +676,9 @@ $\spcod{???}$
 \TYPE{[spPoint-invalid-point]}
 $\spPoint{@}$
 
+\TYPE{[spPoint-invalid-point-mathcat]}
+$\spPoint[read-cmd=mathcat]{@}$
+
 \TYPE{[spPoint-invalid-coord]}
 $\spPoint{A}(1)$
 

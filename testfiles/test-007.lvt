@@ -166,6 +166,174 @@
 % doc: «mcd de 2 3 y 6»
 40. Lectura abreviada configurada: {\setspintent{spmcd}{read-sty=terse}$\spmcd(2, 3, 6)$}.
 
+\section*{F. La llave \texttt{read-cmd} con el valor \texttt{mathcat}}
+
+% doc: «rayo a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+41. Rayo: $\sprayo[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «recta a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+42. Recta: $\sprecta[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «vector a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+43. Vector: $\spvec[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «lado a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+44. Lado: $\spside[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «medida del lado a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+45. Medida del lado: $\spmside[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «ángulo a sub 1 b c» (MathCAT 0.7.9-rc.1, por escuchar)
+46. Ángulo: $\spangle[read-cmd=mathcat]{A_{1}BC}$.
+
+% doc: «medida del ángulo a sub 1 b c» (MathCAT 0.7.9-rc.1, por escuchar)
+47. Medida del ángulo: $\spmangle[read-cmd=mathcat]{A_{1}BC}$.
+
+% doc: «arco a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+48. Arco: $\sparc[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «medida del arco a sub 1 b» (MathCAT 0.7.9-rc.1, por escuchar)
+49. Medida del arco: $\spmarc[read-cmd=mathcat]{A_{1}B}$.
+
+% doc: «triángulo a sub 1 b c» (MathCAT 0.7.9-rc.1, por escuchar)
+50. Polígono: $\spPoly[read-cmd=mathcat]{A_{1}BC}$.
+
+% doc: «área del triángulo a sub 1 b c» (MathCAT 0.7.9-rc.1, por escuchar)
+51. Área: $\spAfig[read-cmd=mathcat](A_{1}BC)$.
+
+% doc: «perímetro del triángulo a sub 1 b c» (MathCAT 0.7.9-rc.1, por escuchar)
+52. Perímetro: $\spPfig[read-cmd=mathcat](A_{1}BC)$.
+
+% doc: «circunferencia de centro en o sub 1 y radio r» (MathCAT 0.7.9-rc.1, por escuchar)
+53. Circunferencia: $\spcirc[read-cmd=mathcat](O_{1},r)$.
+
+% doc: «área de la circunferencia con centro en o sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+54. Área del círculo: $\spAcirc[read-cmd=mathcat](O_{1})$.
+
+% doc: «perímetro de la circunferencia con centro en o sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+55. Perímetro del círculo: $\spPcirc[read-cmd=mathcat](O_{1})$.
+
+% doc: «punto a prima» (MathCAT 0.7.9-rc.1, por escuchar)
+56. Punto con prima: $\spPoint[read-cmd=mathcat]{A'}$.
+
+% doc: «radio sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+57. Radio: $\sprad[read-cmd=mathcat,sub-index=1]$.
+
+% doc: «diámetro sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+58. Diámetro: $\spdiam[read-cmd=mathcat,sub-index=1]$.
+
+% doc: «volumen sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+59. Volumen: $\spVol[read-cmd=mathcat,sub-index=1]$.
+
+% doc: «intervalo cerrado en a sub 1 y abierto en b» (MathCAT 0.7.9-rc.1, por escuchar)
+60. Intervalo: $\spinterval[read-cmd=mathcat]{[a_{1},B[}$.
+
+% doc: «f de x» (MathCAT 0.7.9-rc.1, por escuchar)
+61. Función: $\spfun[read-cmd=mathcat]{f(x)}$.
+
+\section*{G. Llaves de la geometría}
+
+% doc: «diámetro 1» (MathCAT 0.7.9-rc.1, por escuchar)
+62. Diámetro con subíndice: $\spdiam[sub-index=1]$.
+
+% doc: «diámetro sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+63. Diámetro con la palabra \emph{sub}: $\spdiam[sub-index=1,read-sub=true]$.
+
+% doc: «d» (MathCAT 0.7.9-rc.1, por escuchar)
+64. Diámetro sin el concepto: $\spdiam[concept=false]$.
+
+% doc: «diámetro medida exacta» (MathCAT 0.7.9-rc.1, por escuchar)
+65. Diámetro con verbalización propia: $\spdiam[read-arg={medida exacta}]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+66. Diámetro silenciado: $\spdiam[silent=true]$.
+
+% doc: «medida del trazo a b» (MathCAT 0.7.9-rc.1, por escuchar)
+67. Medida del trazo: $\spmside[read-sty=trazo]{AB}$.
+
+% doc: «calcule área de la circunferencia con centro en o» (MathCAT 0.7.9-rc.1, por escuchar)
+68. Área del círculo con prefijo: $\spAcirc[prefix={calcule}](O)$.
+
+% doc: «o» (MathCAT 0.7.9-rc.1, por escuchar)
+69. Área del círculo sin el concepto: $\spAcirc[concept=false](O)$.
+
+% doc: «área de la rueda con centro en o» (MathCAT 0.7.9-rc.1, por escuchar)
+70. Área del círculo con verbalización propia: $\spAcirc[read-arg={rueda}](O)$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+71. Área del círculo silenciada: $\spAcirc[silent=true](O)$.
+
+% doc: «calcule perímetro de la circunferencia con centro en o» (MathCAT 0.7.9-rc.1, por escuchar)
+72. Perímetro del círculo con prefijo: $\spPcirc[prefix={calcule}](O)$.
+
+% doc: «o» (MathCAT 0.7.9-rc.1, por escuchar)
+73. Perímetro del círculo sin el concepto: $\spPcirc[concept=false](O)$.
+
+% doc: «perímetro de la rueda con centro en o» (MathCAT 0.7.9-rc.1, por escuchar)
+74. Perímetro del círculo con verbalización propia: $\spPcirc[read-arg={rueda}](O)$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+75. Perímetro del círculo silenciado: $\spPcirc[silent=true](O)$.
+
+\section*{H. Llaves de la estadística y de los números}
+
+% doc: «mediana sub x» (MathCAT 0.7.9-rc.1, por escuchar)
+76. Mediana con la palabra \emph{sub}: $\spmediana[sub-index=x,read-sub=true]$.
+
+% doc: «valor central» (MathCAT 0.7.9-rc.1, por escuchar)
+77. Mediana con verbalización propia: $\spmediana[read-arg={valor central}]$.
+
+% doc: «valor más repetido» (MathCAT 0.7.9-rc.1, por escuchar)
+78. Moda con verbalización propia: $\spmoda[read-arg={valor más repetido}]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+79. Moda silenciada: $\spmoda[silent=true]$.
+
+% doc: «desviación estándar s de x» (MathCAT 0.7.9-rc.1, por escuchar)
+80. Desviación con la palabra \emph{de}: $\spdesv[sub-index=x,read-sub=false]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+81. Varianza silenciada: $\spvarz[silent=true]$.
+
+% doc: «rango sub x» (MathCAT 0.7.9-rc.1, por escuchar)
+82. Rango con la palabra \emph{sub}: $\sprango[sub-index=x,read-sub=true]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+83. Rango silenciado: $\sprango[silent=true]$.
+
+% doc: «rango intercuartil de x» (MathCAT 0.7.9-rc.1, por escuchar)
+84. Rango intercuartil con subíndice: $\spriq[sub-index=x]$.
+
+% doc: «rango intercuartil sub x» (MathCAT 0.7.9-rc.1, por escuchar)
+85. Rango intercuartil con la palabra \emph{sub}: $\spriq[sub-index=x,read-sub=true]$.
+
+% doc: «rango central» (MathCAT 0.7.9-rc.1, por escuchar)
+86. Rango intercuartil con verbalización propia: $\spriq[read-arg={rango central}]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+87. Mínimo silenciado: $\spmin[silent=true]$.
+
+% doc: «mayor valor» (MathCAT 0.7.9-rc.1, por escuchar)
+88. Máximo con verbalización propia: $\spmax[read-arg={mayor valor}]$.
+
+% doc: «(silencio)» (MathCAT 0.7.9-rc.1, por escuchar)
+89. Decil silenciado: $\spdecil[silent=true]{1}$.
+
+% doc: «3 punto 4 periódico dividido 2» (MathCAT 0.7.9-rc.1, por escuchar)
+90. División con periodo: $\spdiv[read-period-sep=punto]{3;4}{2}$.
+
+% doc: «3 por 10 al cuadrado dividido 2» (MathCAT 0.7.9-rc.1, por escuchar)
+91. División con notación científica: $\spdiv[notation-sym=times]{3e2}{2}$.
+
+% doc: «3 punto 4 periódico por 2» (MathCAT 0.7.9-rc.1, por escuchar)
+92. Multiplicación con periodo: $\spmul[read-period-sep=punto]{3;4}{2}$.
+
+% doc: «3 por 10 al cuadrado por 2» (MathCAT 0.7.9-rc.1, por escuchar)
+93. Multiplicación con notación científica: $\spmul[notation-sym=times]{3e2}{2}$.
+
+% doc: «3 punto 4 periódico metros» (MathCAT 0.7.9-rc.1, por escuchar)
+94. Unidad con periodo: $\spunit[read-period-sep=punto]{3;4 m}$.
+
 \START
 
 \SHOWPDFTAGS
