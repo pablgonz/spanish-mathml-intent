@@ -334,6 +334,35 @@
 % doc: «3 punto 4 periódico metros» (MathCAT 0.7.9-rc.1, por escuchar)
 94. Unidad con periodo: $\spunit[read-period-sep=punto]{3;4 m}$.
 
+\section*{I. Varios comandos en una fórmula}
+
+% doc: «punto c un tercio coma 2» (MathCAT 0.7.9-rc.1, por escuchar)
+95. Coordenada con \texttt{\textbackslash dfrac}: $\spPoint{C}(\dfrac{1}{3}, 2)$.
+
+% doc: «vector a es igual a un tercio coma 2» (MathCAT 0.7.9-rc.1, por escuchar)
+96. Vector con \texttt{\textbackslash dfrac}: $\spvec{a}(\dfrac{1}{3}, 2)$.
+
+% doc: «punto a pertenece a divisores de 6» (MathCAT 0.7.9-rc.1, por escuchar)
+97. Punto y divisores: $\spPoint{A} \in \spnD(6)$.
+
+% doc: «radio es igual a múltiplos de 6» (MathCAT 0.7.9-rc.1, por escuchar)
+98. Radio y múltiplos: $\sprad = \spnM(6)$.
+
+% doc: «punto a es igual a máximo común divisor de 2 y 3» (MathCAT 0.7.9-rc.1, por escuchar)
+99. Punto y máximo común divisor: $\spPoint{A} = \spmcd(2, 3)$.
+
+% doc: «radio es igual a las 23 y 45 minutos» (MathCAT 0.7.9-rc.1, por escuchar)
+100. Radio y hora: $\sprad = \sptime{23:45}$.
+
+% doc: «radio es igual a 2 y un tercio» (MathCAT 0.7.9-rc.1, por escuchar)
+101. Radio y número mixto: $\sprad = \spmQ{2}{1}{3}$.
+
+% doc: «radio es igual a valor absoluto de x» (MathCAT 0.7.9-rc.1, por escuchar)
+102. Radio y valor absoluto: $\sprad = \spabs{x}$.
+
+% doc: «punto a 1 coma 2 coma punto b un medio coma 3» (MathCAT 0.7.9-rc.1, por escuchar)
+103. Dos puntos con coordenadas: $\spPoint{A}(1, 2), \spPoint{B}(\dfrac{1}{2}, 3)$.
+
 \START
 
 \SHOWPDFTAGS

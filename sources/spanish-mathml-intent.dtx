@@ -7482,6 +7482,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        next to other commands of the package.
 %      \item |\spPoint| with an invalid argument and
 %        \mykey{read-cmd}|=mathcat| no longer hangs the compilation.
+%      \item Workaround for an error of \mynvmath{MathCAT} that skipped or misread
+%        part of a formula, as in |\spPoint{C}(\dfrac{1}{3}, 2)| or
+%        |\spPoint{A} \in \spnD(6)|.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
 %        invisible characters.
@@ -8005,7 +8008,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{variable}[int]{\c_@@_invisible_sep_int}
 %   A raw, untagged copy of the character |U+2063| defined with the
 %   \hologo{LuaTeX} primitive |\Umathchardef|. It is used as content inside an
-%   explicit |\MathMLintent|\mymarg{intent}, typically |:silent|.
+%   |\mathopen|; everywhere else \myhlc|\@@_invisible_op:| takes its place.
 %    \begin{macrocode}
 \hook_gput_code:nnn { begindocument } { spintent }
   {
@@ -8018,6 +8021,29 @@ spmmli-tool -o -p build/ ejemplo.tex
 % but that’s engine dependent.'' We follow this recommendation.
 % \end{important}
 % \end{variable}
+%
+% \begin{macro}[int]{\@@_invisible_op:}
+%   Prints the same empty character as \myhlc|\c_@@_invisible_sep_int|, but
+%   writes it to MathML as an |<mo>| instead of an |<mi>|. It is used as
+%   content inside an explicit |\MathMLintent|\mymarg{intent}, typically
+%   |:silent|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_invisible_op:
+  {
+    \@@_luafun_invisible_op:
+  }
+%    \end{macrocode}
+% \begin{important}*
+%   This is a workaround for \mynvmath{MathCAT} (up to 0.7.9-rc.1). When an
+%   |<mi>| contains only U+2063, \mynvmath{MathCAT} changes it to |<mo>| and
+%   removes the \emph{first} element of the row if it is invisible, instead of
+%   the preceding one. The next element of the row is then lost:
+%   |$\spPoint{A} \in \spnD(6)$| is read without the |6|, and
+%   |$\spPoint{C}(\dfrac{1}{3}, 2)$| as \emph{«TEMP NAME de un tercio»}. When
+%   \mynvmath{MathCAT} fixes it, the body of this function can be
+%   \myhlc|\c_@@_invisible_sep_int| again.
+% \end{important}
+% \end{macro}
 %
 % \begin{macro}[int]{\@@_function_apply:}
 %   Places the invisible function application (U+2061) between the name of a
@@ -8706,7 +8732,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLarg { dp }
           {
             % keep "dp" in mathml-AF
-            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+            \MathMLintent { :silent } { \@@_invisible_op: }
             \@@_spnum_render_dec:
           }
       }
@@ -11019,7 +11045,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _minutos }
               {
-                \c_@@_invisible_sep_int
+                \@@_invisible_op:
               }
           }
       }
@@ -12312,27 +12338,30 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_mc_mathml_args:n}
 %   The function \myhlc|\@@_mc_mathml_args:n| receives the short identifier
 %   in `|#1|' and puts the intents around the
-%   already-formatted \myhlc|\l_@@_mc_args_seq|.
+%   already-formatted \myhlc|\l_@@_mc_args_seq|. The outer invisible
+%   separator of the first |\spnum| is not written, since next to the one
+%   placed after the parenthesis it makes the pause longer.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_mc_mathml_args:n
   {
+    \@@_luafun_invisible_sep_mark:
     \bool_if:cTF { l_@@_sp #1 _silent_bool }
       {
         \seq_set_map:NNn \l_@@_mc_args_seq \l_@@_mc_args_seq
           {
             \MathMLintent { _- } { \@@_inner_sep: ##1 }
           }
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
+        \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
         \MathMLintent { :silent } { \lparen }
         % prevent "intervalo"
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+        \MathMLintent { :silent } { \@@_invisible_op: }
         \seq_use:Nnnn \l_@@_mc_args_seq
           { \MathMLintent { :silent:pause-short } { , } }
           { \MathMLintent { :silent:pause-short } { , } }
           { \MathMLintent { :silent:pause-short } { , } }
       }
       {
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent doble "de"
+        \MathMLintent { :silent } { \@@_invisible_op: } % prevent doble "de"
         \bool_if:cTF { l_@@_sp #1 _concept_bool }
           {
             \MathMLintent { _de } { \lparen }
@@ -12341,18 +12370,18 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent { :silent } { \lparen }
           }
         % prevent "intervalo"
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+        \MathMLintent { :silent } { \@@_invisible_op: }
         \seq_use:Nnnn \l_@@_mc_args_seq
           {
             \MathMLintent { :silent } { , }
-            \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" medio
+            \MathMLintent { _y- } { \@@_invisible_op: } % "y" medio
           }
           {
             \MathMLintent { :silent:pause-short } { , }
           }
           {
             \MathMLintent { :silent } { , }
-            \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" final
+            \MathMLintent { _y- } { \@@_invisible_op: } % "y" final
           }
       }
     \MathMLintent { :silent } { \rparen }
@@ -12379,7 +12408,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{important}*
 %   We should use |\mathrm| instead of |\operatorname|, which generates
-%   unwanted spacing when \myhlc|\c__spintent_invisible_sep_int| is
+%   unwanted spacing when \myhlc|\@@_invisible_op:| is
 %   applied.
 % \end{important}
 %    \begin{macrocode}
@@ -12716,7 +12745,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \MathMLintent { :silent } { \operatorname {#1} }
     \MathMLintent { :silent } { \lparen }
-    \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent doble "de"
+    \MathMLintent { :silent } { \@@_invisible_op: } % prevent doble "de"
     \MathMLintent { _- } { \@@_inner_sep: #2 }
     \MathMLintent { :silent } { \rparen }
   }
@@ -12742,7 +12771,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \msg_error:nne { spintent } { md-invalid-arg } { \exp_not:c { sp #1 } }
       }
       {
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
+        \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
         \MathMLintent { _son } { = \{ }
         \seq_set_from_clist:Ne
           \l_@@_md_out_seq { \tl_use:c { l_@@_sp #1 _luaset_result_tl } }
@@ -12751,7 +12780,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \str_if_eq:vnTF { l_@@_sp #1 _luaset_is_truncated_str } { false }
               {
                 \MathMLintent { :silent } { , }
-                \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" (solo dos)
+                \MathMLintent { _y- } { \@@_invisible_op: } % "y" (solo dos)
               }
               { \MathMLintent { :silent:pause-short } { , } }
           }
@@ -12760,7 +12789,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \str_if_eq:vnTF { l_@@_sp #1 _luaset_is_truncated_str } { false }
               {
                 \MathMLintent { :silent } { , }
-                \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" final
+                \MathMLintent { _y- } { \@@_invisible_op: } % "y" final
               }
               { \MathMLintent { :silent:pause-short } { , } }
           }
@@ -12836,7 +12865,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               { \MathMLintent { :silent } { \operatorname {#2} } }
             \MathMLintent { :silent } { \lparen }
             % prevent doble "de"
-            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+            \MathMLintent { :silent } { \@@_invisible_op: }
             n
             \MathMLintent { :silent } { \rparen }
           }
@@ -12859,7 +12888,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               { \MathMLintent { :silent } { \operatorname {#2} } }
             \MathMLintent { :silent } { \lparen }
             % prevent doble "de"
-            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+            \MathMLintent { :silent } { \@@_invisible_op: }
             \str_if_eq:VnTF \l_@@_spnmd_luaset_is_number_str { true }
               { \spnum {#4} }
               {#4}
@@ -12872,7 +12901,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \bool_if:cTF { l_@@_sp #1 _silent_bool }
                   {
                     % prevent "por"
-                    \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+                    \MathMLintent { :silent } { \@@_invisible_op: }
                     \MathMLintent { _- }
                       {
                         \@@_inner_sep:
@@ -13593,8 +13622,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   connector between the integer part and the fraction by branching on
 %   the value stored in \myhlc|\l_@@_spmQ_join_word_str|, set by the key
 %   \mykey[spmQ]{join-word}. In all three cases the visual output is the
-%   Unicode invisible separator |U+2063| via \myhlc|\c_@@_invisible_sep_tl|,
-%   which produces a \lstinline+<mi>+ node in the \mynvmath{MathML}
+%   Unicode invisible separator |U+2063| via \myhlc|\@@_invisible_op:|,
+%   which produces a \lstinline+<mo>+ node in the \mynvmath{MathML}
 %   structure; what differs is the |:intent| text attached to it via
 %   |\MathMLintent|, which \mynvmath{NVDA/MathCAT} will verbalize as
 %   \emph{«entero»}, \emph{«enteros»} or \emph{«y»} respectively.
@@ -13603,9 +13632,9 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \str_case:Vn \l_@@_spmQ_join_word_str
       {
-        { entero  } { \MathMLintent { _entero  } { \c_@@_invisible_sep_int } }
-        { enteros } { \MathMLintent { _enteros } { \c_@@_invisible_sep_int } }
-        { y       } { \MathMLintent { _y-      } { \c_@@_invisible_sep_int } }
+        { entero  } { \MathMLintent { _entero  } { \@@_invisible_op: } }
+        { enteros } { \MathMLintent { _enteros } { \@@_invisible_op: } }
+        { y       } { \MathMLintent { _y-      } { \@@_invisible_op: } }
       }
   }
 %    \end{macrocode}
@@ -13686,7 +13715,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               }
             \MathMLintent { \l_@@_spmQ_intent_read_sign_str }
               {
-                \l_@@_luaset_sign_tl \c_@@_invisible_sep_int
+                \l_@@_luaset_sign_tl \@@_invisible_op:
                 \MathMLarg { e } { \@@_spmQ_print_scale_int: }
               }
           }
@@ -14312,7 +14341,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \mathord
           {
             % prevent "intervalo"
-            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+            \MathMLintent { :silent } { \@@_invisible_op: }
             \@@_spcoord_mathml:N \l_@@_spcoord_silent_bool
           }
       }
@@ -14852,7 +14881,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \str_if_eq:eeTF { \str_use:c { l_@@_spinterval_luaset_ #1 _integer_str } }
       { true }
       % keep "a,b" apart in mathml-AF
-      { \MathMLintent { :silent } { \c_@@_invisible_sep_int } }
+      { \MathMLintent { :silent } { \@@_invisible_op: } }
       { \@@_inner_sep: }
     \str_use:c { l_@@_spinterval_luaset_ #1 _braced_str }
   }
@@ -16298,7 +16327,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \bool_if:NT \l_@@_spabs_close_bool
               {
                 \MathMLintent { _fin-del-valor-absoluto }
-                  { \c_@@_invisible_sep_int }
+                  { \@@_invisible_op: }
               }
           }
           {
@@ -16655,7 +16684,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spPoint_mathml:n {#2}
         \tl_if_novalue:nF {#3}
           {
-            \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
+            \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
             \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
             \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
             \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
@@ -16858,7 +16887,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       { \MathMLintent { :silent } { \equal } }
       { \equal } % vector notation =( , )
         % prevent "intervalo"
-        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
+        \MathMLintent { :silent } { \@@_invisible_op: }
         \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
         \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
         \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
@@ -26061,9 +26090,37 @@ register_tex_cmd("luafun_spdsym_two_dots", function()
     node.write(noad)
 end, {})
 
+-- \__spintent_invisible_op: escribe <mo>U+2063</mo>, siempre dentro de un
+-- \MathMLintent. Imprime lo mismo que \c__spintent_invisible_sep_int, un
+-- ord vacio, pero ese sale como <mi>, y MathCAT (hasta 0.7.9-rc.1) lo cambia
+-- a <mo> y borra el primer elemento de la fila si es invisible, en vez del
+-- anterior: pierde el elemento que sigue. Con mathml_core, luamml volveria
+-- a escribir <mi>. Contenido real de la formula: sin marca sptmp.
+register_tex_cmd("luafun_invisible_op", function()
+    local kernel = node.new("math_char")
+    kernel.char  = 0x2063
+    kernel.fam   = 0
+    local noad   = node.new("noad")
+    noad.subtype = 0   -- noad_ord
+    noad.nucleus = kernel
+
+    local properties = node.get_properties_table()
+    local p = properties[kernel] or {}
+    p.mathml_table = {
+        [0]         = "mo",
+        "\u{2063}",
+        mathvariant = "normal",
+        [":nodes"]  = { kernel },
+    }
+    properties[kernel] = p
+
+    node.write(noad)
+end, {})
+
 -- Marca el fantasma exterior como ya colocado, sin escribirlo: lo usa
 -- \spmQ para que \spnZ no lo escriba dentro de la fraccion y los
--- comandos siguientes de la formula se comporten como antes.
+-- comandos siguientes de la formula se comporten como antes, y tambien
+-- \spmcd y \spmcm con sus argumentos.
 register_tex_cmd("luafun_invisible_sep_mark", function()
     spintent_ghost_injected = true
 end, {})

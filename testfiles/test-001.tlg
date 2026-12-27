@@ -178,13 +178,13 @@ TEST 1: Show PDF Tags
              id="ID.00033"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00034"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00035"
               intent="14:number"
@@ -253,13 +253,13 @@ TEST 1: Show PDF Tags
              id="ID.00045"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00046"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00047"
               intent="14:number"
@@ -330,13 +330,13 @@ TEST 1: Show PDF Tags
               id="ID.00058"
               arg="dp"
              >
-            <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            <mo xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.00059"
                intent=":silent"
                mathvariant="normal"
               >
              <?MarkedContent page="1" ?>⁣
-            </mi>
+            </mo>
             <mn xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.00060"
                intent="1:number"
@@ -507,13 +507,13 @@ TEST 1: Show PDF Tags
              id="ID.00087"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00088"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00089"
               intent="14:number"
@@ -848,13 +848,13 @@ TEST 1: Show PDF Tags
              id="ID.00143"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00144"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00145"
               intent="14:number"
@@ -1620,13 +1620,13 @@ TEST 1: Show PDF Tags
              id="ID.00266"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00267"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="1" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00268"
               intent="14:number"
@@ -2781,13 +2781,13 @@ TEST 1: Show PDF Tags
              id="ID.00448"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00449"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="2" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00450"
               intent="8:number"
@@ -2963,13 +2963,13 @@ TEST 1: Show PDF Tags
              id="ID.00478"
              arg="dp"
             >
-           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00479"
               intent=":silent"
               mathvariant="normal"
              >
             <?MarkedContent page="2" ?>⁣
-           </mi>
+           </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.00480"
               intent="5:number"

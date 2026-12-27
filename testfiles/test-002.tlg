@@ -202,13 +202,13 @@ TEST 1: Show PDF Tags
           >
          <?MarkedContent page="1" ?>23:45
         </mtext>
-        <mi xmlns="http://www.w3.org/1998/Math/MathML"
+        <mo xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00037"
            intent="_minutos"
            mathvariant="normal"
           >
          <?MarkedContent page="1" ?>⁣
-        </mi>
+        </mo>
        </math>
        <?MarkedContent page="1" ?>
       </Formula>
