@@ -3689,7 +3689,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \end{syntax}
 %   El comando \ics*{spPoint} trabaja en \emph{modo matemático} y
 %   recibe el \emph{argumento obligatorio} \mymarg{punto}, el cual es una
-%   \emph{única letra mayúscula} con prima `|'|' o subíndice
+%   \emph{única letra mayúscula} con prima `|'|' y/o subíndice
 %   `|_{...}|' y el \emph{argumento opcional delimitado por paréntesis}
 %   \myparg{abscisa\textnormal{\textcolor{red}{,}} ordenada}, el cual se
 %   procesa internamente bajo el comando |\spcoord|.
@@ -3700,7 +3700,8 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % |$\spPoint{A}$| imprimirá `$\spPoint{A}$' en la salida \texttt{PDF} y
 % \mynvmath{NVDA/MathCAT} verbalizará \emph{«punto A»};
 % |$\spPoint{A_{1}}$| imprimirá `\mysubout{$\spPoint{A_{1}}$}' y verbalizará
-% \emph{«punto A sub uno»}.
+% \emph{«punto A sub uno»}; |$\spPoint{A_{1}'}$| imprimirá
+% `\mysubout{$\spPoint{A_{1}'}$}' y verbalizará \emph{«punto A sub uno prima»}.
 %
 % Si se proporciona el \emph{argumento opcional delimitado por paréntesis},
 % |$\spPoint{A}(-3,4)$| imprimirá `$\spPoint{A}(-3,4)$' en la salida \texttt{PDF} y
@@ -3762,7 +3763,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \end{function}
 %
 % Si el \emph{argumento} es de la forma \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
-% con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales se aplica
+% con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales se aplica
 % |\overrightarrow| en la impresión; si el \emph{argumento} es de
 % la forma \mymarg{letra} minúscula con subíndice `|_{...}|' opcional
 % se aplica |\vec| en la impresión.
@@ -3896,7 +3897,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \end{syntax}
 %   El comando \ics*{sprayo} trabaja en \emph{modo matemático} y
 %   recibe el \emph{argumento obligatorio} \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
-%   con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales. Representa
+%   con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales. Representa
 %   un \emph{rayo} o \emph{semirrecta} con origen en el primer
 %   punto y dirección hacia el segundo, aplicando |\overrightarrow| en la impresión.
 % \end{function}
@@ -3972,7 +3973,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 %   El comando \ics*{spside} trabaja en \emph{modo matemático} y
 %   recibe el \emph{argumento obligatorio} \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
-%   con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales. Representa
+%   con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales. Representa
 %   un \emph{lado}, \emph{segmento} o \emph{trazo} determinado por dos puntos,
 %   aplicando |\overline| en la impresión.
 % \end{function}
@@ -4053,7 +4054,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 %   El comando \ics*{spmside} trabaja en \emph{modo matemático} y
 %   recibe el \emph{argumento obligatorio} \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
-%   con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales. Representa
+%   con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales. Representa
 %   la \emph{medida} del \emph{lado}, \emph{segmento} o \emph{trazo}
 %   determinado por dos puntos. La distinción entre |\spside| y |\spmside| es
 %   semántica: |\spside| representa el \emph{objeto geométrico}
@@ -4154,7 +4155,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
 %   aplicando |\angle| o |\rightanglesqr| en la impresión. Solo los argumentos
 %   de la forma \mymarg{punto} o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
-%   admiten prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales.
+%   admiten prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales.
 % \end{function}
 %
 % Si no se proporciona el \emph{argumento opcional}
@@ -4249,7 +4250,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
 %   aplicando |\measuredangle| o |\measuredrightangle| en la impresión.
 %   Solo los argumentos de la forma \mymarg{punto} o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
-%   admiten prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales.
+%   admiten prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales.
 % \end{function}
 %
 % Si no se proporciona el \emph{argumento opcional}
@@ -4371,7 +4372,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   El comando \ics*{sparc} trabaja en \emph{modo matemático} y recibe un
 %   \emph{argumento obligatorio} de la forma \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
 %   o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
-%   con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales aplicando
+%   con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales aplicando
 %   |\widearc| en la impresión.
 % \end{function}
 %
@@ -4434,7 +4435,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   El comando \ics*{spmarc} trabaja en \emph{modo matemático} y
 %   recibe un \emph{argumento obligatorio} de la forma \mymarg{punto\textnormal{\textcolor{gray}{,}} punto}
 %   o \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto}
-%   con prima(s) `|'|' o subíndice(s) `|_{...}|' opcionales colocando
+%   con prima(s) `|'|' y/o subíndice(s) `|_{...}|' opcionales colocando
 %   `$\operatorname{m}$' antes de aplicar |\widearc| en la impresión.
 % \end{function}
 %
@@ -4496,7 +4497,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \end{syntax}
 %   El comando \ics*{spPoly} trabaja en \emph{modo matemático} y
 %   recibe el \emph{argumento obligatorio} \mymarg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} \ldots},
-%   una lista de al menos tres \mymarg{puntos} con prima(s) `|'|' o
+%   una lista de al menos tres \mymarg{puntos} con prima(s) `|'|' y/o
 %   subíndice(s) `|_{...}|' opcionales. El \emph{símbolo} usado en la
 %   impresión se maneja por medio de la llave \mykey{print-sym} y la
 %   verbalización del concepto asociado se determina acorde al número
@@ -4629,7 +4630,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % \begin{important}*
 %   El \emph{argumento} \myparg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} \ldots}
-%   acepta prima(s) `|'|' o subíndice(s) `|_{...}|'. El \emph{argumento}
+%   acepta prima(s) `|'|' y/o subíndice(s) `|_{...}|'. El \emph{argumento}
 %   \myparg{\textnormal{F} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{P} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{B} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{L} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{T}}
 %   solo acepta subíndices `|_{...}|' y tiene una impresión y verbalización
 %   fija para cada letra: |F| \emph{«figura»}, |P| \emph{«polígono»},
@@ -4819,7 +4820,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % \begin{important}*
 %   El \emph{argumento} \myparg{punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} punto\textnormal{\textcolor{gray}{,}} \ldots}
-%   acepta prima(s) `|'|' o subíndice(s) `|_{...}|'. El \emph{argumento}
+%   acepta prima(s) `|'|' y/o subíndice(s) `|_{...}|'. El \emph{argumento}
 %   \myparg{\textnormal{F} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{P} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{B} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{L} \textnormal{\textcolor{lightgray}{\textbar}} \textnormal{T}}
 %   solo acepta subíndices `|_{...}|' y tiene una impresión y verbalización
 %   fija para cada letra: |F| \emph{«figura»}, |P| \emph{«polígono»},
@@ -5110,7 +5111,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %
 % \begin{important}*
 %   El argumento \myparg{centro} y el argumento \mymeta{radio} cuando tiene
-%   la forma \mymeta{punto punto} aceptan prima `|'|' o subíndice `|_{...}|'.
+%   la forma \mymeta{punto punto} aceptan prima `|'|' y/o subíndice `|_{...}|'.
 % \end{important}
 %
 % \subsubsection*{Llaves para \cs[no-index]{spcirc}}
@@ -5272,7 +5273,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«área de la circunferencia uno»}.
 %
 % \begin{important}*
-%   El \emph{argumento} \myparg{centro} acepta prima `|'|' o
+%   El \emph{argumento} \myparg{centro} acepta prima `|'|' y/o
 %   subíndice `|_{...}|' y no acepta un \mymeta{radio}. Una coma `|,|'
 %   en el argumento devuelve siempre un \enquote{error} y se detiene la compilación del documento.
 % \end{important}
@@ -5410,7 +5411,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \texttt{PDF} y \mynvmath{NVDA/MathCAT} verbalizará \emph{«perímetro de la circunferencia uno»}.
 %
 % \begin{important}*
-%   El \emph{argumento} \myparg{centro} acepta prima `|'|' o
+%   El \emph{argumento} \myparg{centro} acepta prima `|'|' y/o
 %   subíndice `|_{...}|' y no acepta un \mymeta{radio}. Una coma `|,|'
 %   en el argumento devuelve siempre un \enquote{error} y se detiene la compilación del documento.
 % \end{important}
@@ -5764,7 +5765,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \mymarg{f(x)}, donde `$f$' es el \emph{nombre} de la función y lo que va
 %   entre paréntesis son uno o más \emph{argumentos} separados por coma
 %   `\textcolor{red}{,}'. El nombre es una letra, mayúscula o minúscula, con
-%   prima(s) `|'|' o subíndice `|_{...}|' opcionales; el subíndice siempre va
+%   prima(s) `|'|' y/o subíndice `|_{...}|' opcionales; el subíndice siempre va
 %   entre llaves. Los argumentos pueden ser letras, números o
 %   expresiones.
 % \end{function}
@@ -5855,7 +5856,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   Los comandos \ics*{spdom}, \ics*{sprec} y \ics*{spcod} trabajan en
 %   \emph{modo matemático} y reciben el \emph{argumento} obligatorio
 %   \mymarg{función}: el nombre de una función como en |\spfun|, esto es, una letra
-%   con prima(s) o subíndice opcionales y, si se quiere, el exponente
+%   con prima(s) y/o subíndice opcionales y, si se quiere, el exponente
 %   `|^{-1}|', sin argumentos. Imprimen respectivamente $\operatorname{Dom}$,
 %   $\operatorname{Rec}$ y $\operatorname{Cod}$ seguidos de la función entre
 %   paréntesis.
@@ -5917,7 +5918,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 %   \emph{argumento} obligatorio \mymarg{composición}: dos o más
 %   \emph{funciones} separadas por |\circ|, como en \mymarg{f\circ g} o
 %   \mymarg{f\circ g\circ h}. Cada función es un nombre como en |\spfun|:
-%   una letra, mayúscula o minúscula, con prima(s) o subíndice opcionales, y el
+%   una letra, mayúscula o minúscula, con prima(s) y/o subíndice opcionales, y el
 %   exponente `|^{-1}|' de la función inversa. La composición puede ir entre
 %   paréntesis, \mymarg{(f\circ g)}, y puede aplicarse a uno o más argumentos
 %   entre paréntesis separados por coma, \mymarg{(f\circ g)(x)}. Los
@@ -7523,6 +7524,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item |\spfun|, |\spdom|, |\sprec|, |\spcod| and |\spfuncomp| accept
 %        any subscript in braces, as in |\spfun{f_{n+1}(x)}|; those with several
 %        symbols no longer take the annotation of the next function.
+%      \item Points and functions accept a subscript and primes together, as in
+%        |\spside{A_{1}'B_{1}'}| or |\spfun{f_{1}'(x)}|.
+%      \item The letters of a subscript such as |P_{ijk}| are read one by one;
+%        those that form a word, such as |P_{max}|, are not.
 %      \item With \mykey{read-cmd}|=school| a capital letter is not announced,
 %        whatever the settings of \mynvmath{MathCAT} 0.7.9 are.
 %      \item The closing of |\spabs| is a single node, since
@@ -13964,12 +13969,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % The commands described in this section provide a semantic interface for
 % geometric objects in Spanish mathematical contexts. They parse their
-% arguments in \myluamod{} and share six variables, with which the intent is built. The
+% arguments in \myluamod{} and share seven variables, with which the intent is built. The
 % first is \myhlc{\l_@@_geo_luaset_error_str}, the second is
 % \myhlc{\l_@@_geo_luaset_intent_str} and the third is
 % \myhlc{\l_@@_geo_luaset_print_tl}. The fourth is
 % \myhlc{\l_@@_geo_luaset_letra_str}, the fifth is
-% \myhlc{\l_@@_geo_luaset_sub_str} and the last is
+% \myhlc{\l_@@_geo_luaset_sub_str}, the sixth is
+% \myhlc{\l_@@_geo_luaset_sub_prima_str} and the last is
 % \myhlc{\l_@@_geo_luaset_tipo_str}. A single point is always annotated with
 % \myhlc|\@@_mathmlarg_point:nnn|. Every command activates
 % \myhlc|\l_@@_scope_attr_int| inside its own group, so that its queue only
@@ -14002,6 +14008,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_geo_luaset_is_name_str,
 %     \l_@@_geo_luaset_letra_str,
 %     \l_@@_geo_luaset_sub_str,
+%     \l_@@_geo_luaset_sub_prima_str,
 %     \l_@@_geo_luaset_tipo_str,
 %   }
 %   The variable \myhlc|\l_@@_geo_luaset_points_clist| stores the points of
@@ -14012,12 +14019,15 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   single point or name, \myhlc|\l_@@_geo_luaset_letra_str| stores its
 %   letter, \myhlc|\l_@@_geo_luaset_sub_str| stores its subscript or prime
 %   and \myhlc|\l_@@_geo_luaset_tipo_str| stores |sub| or |prima|, and is
-%   empty if there is none.
+%   empty if there is none. With a subscript and primes together, as in
+%   |A_{1}'|, the type is |sub| and \myhlc|\l_@@_geo_luaset_sub_prima_str|
+%   stores the primes; otherwise it is empty.
 %    \begin{macrocode}
 \clist_new:N \l_@@_geo_luaset_points_clist
 \str_new:N   \l_@@_geo_luaset_is_name_str
 \str_new:N   \l_@@_geo_luaset_letra_str
 \str_new:N   \l_@@_geo_luaset_sub_str
+\str_new:N   \l_@@_geo_luaset_sub_prima_str
 \str_new:N   \l_@@_geo_luaset_tipo_str
 %    \end{macrocode}
 % \end{variable}
@@ -15277,7 +15287,11 @@ spmmli-tool -o -p build/ ejemplo.tex
     \l_@@_geo_luaset_letra_str
     \str_case:VnF \l_@@_geo_luaset_tipo_str
       {
-        { sub }   { \c_math_subscript_token { \l_@@_geo_luaset_sub_str } }
+        { sub }
+          {
+            \c_math_subscript_token { \l_@@_geo_luaset_sub_str }
+            \l_@@_geo_luaset_sub_prima_str
+          }
         { prima } { \l_@@_geo_luaset_sub_str }
       }
       { }
@@ -15313,6 +15327,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \l_@@_geo_luaset_letra_str
             \c_math_subscript_token
               { \@@_silent_sub:n { \l_@@_geo_luaset_sub_str } }
+            \l_@@_geo_luaset_sub_prima_str
           }
         { prima }
           { \l_@@_geo_luaset_letra_str \l_@@_geo_luaset_sub_str }
@@ -15671,6 +15686,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \@@_silent_sub:n
                   { \use:c { l_@@_spfuncomp_luaset_sub_ #1 _str } }
               }
+            \use:c { l_@@_spfuncomp_luaset_sub_prima_ #1 _str }
           }
         { prima }
           {
@@ -16418,6 +16434,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                   \l_@@_geo_luaset_letra_str
                   \c_math_subscript_token
                     { \@@_silent_sub:n { \l_@@_geo_luaset_sub_str } }
+                  \l_@@_geo_luaset_sub_prima_str
                 }
               }
               {
@@ -16427,6 +16444,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                       {
                         \l_@@_geo_luaset_letra_str
                         \c_math_subscript_token { \l_@@_geo_luaset_sub_str }
+                        \l_@@_geo_luaset_sub_prima_str
                       }
                     }
                 }
@@ -16834,7 +16852,9 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_luafun_geo_parse_and_set:n { \exp_not:n {#2} }
     \str_if_eq:VnT \l_@@_geo_luaset_is_name_str { true }
       {
-        \str_if_eq:VnT \l_@@_geo_luaset_tipo_str { prima }
+        \bool_lazy_or:nnT
+          { \str_if_eq_p:Vn \l_@@_geo_luaset_tipo_str { prima } }
+          { ! \str_if_empty_p:N \l_@@_geo_luaset_sub_prima_str }
           { \str_set:Nn \l_@@_geo_luaset_error_str { true } }
       }
     \str_if_eq:VnT \l_@@_geo_luaset_is_name_str { false }
@@ -17278,6 +17298,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                               \MathMLintent { :silent }
                                 { \l_@@_geo_luaset_sub_str }
                             }
+                          \l_@@_geo_luaset_sub_prima_str
                         }
                       }
                   }
@@ -17297,6 +17318,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                                 \l_@@_geo_luaset_letra_str
                                 \c_math_subscript_token
                                   { \l_@@_geo_luaset_sub_str }
+                                \l_@@_geo_luaset_sub_prima_str
                               }
                             }
                         }
@@ -18478,11 +18500,13 @@ spmmli-tool -o -p build/ ejemplo.tex
                                   \MathMLintent { :silent }
                                     { \l_@@_geo_luaset_sub_str }
                                 }
+                              \l_@@_geo_luaset_sub_prima_str
                             }
                           }
                           {
                             \l_@@_geo_luaset_letra_str
                             \c_math_subscript_token { \l_@@_geo_luaset_sub_str }
+                            \l_@@_geo_luaset_sub_prima_str
                           }
                       }
 %    \end{macrocode}
@@ -27803,21 +27827,26 @@ end
 
 -- Locales compartidos con la sección FUNCIONES; se asignan dentro del bloque de GEOMETRÍA PLANA
 local spintent_geo_primas, spintent_geo_normalize_primes, spintent_geo_build_body_nombre, spintent_geo_build_visual_nombre
-local spintent_fun_prima_ordinal, spintent_geo_sub_texto, spintent_geo_cont_sub
+local spintent_fun_prima_ordinal, spintent_geo_sub_texto, spintent_geo_indice
 
 -- GEOMETRÍA PLANA
 
 do
-spintent_geo_cont_sub = C((1 - P"}")^1)
-spintent_geo_primas   = C(P"'"^1)
+local spintent_geo_cont_sub = C((1 - P"}")^1)
+spintent_geo_primas = C(P"'"^1)
+
+-- Lo que sigue a la letra: subíndice, primas o ambos. Captura contenido,
+-- tipo ("sub", "prima" o "") y, con "sub", las primas ("" si no hay).
+-- A'_{1} y A_{1}' son lo mismo: se imprimen y se leen igual.
+spintent_geo_indice =
+    P"_{" * spintent_geo_cont_sub * P"}" * Cc"sub" * (spintent_geo_primas + Cc"")
+    + spintent_geo_primas * P"_{" * spintent_geo_cont_sub * P"}"
+        / function(primas, sub) return sub, "sub", primas end
+    + spintent_geo_primas * Cc"prima"
+    + Cc"" * Cc""
 
 local spintent_geo_punto = Ct(
-    C(R"AZ") *
-    (
-        P"_{" * spintent_geo_cont_sub * P"}" * Cc"sub"
-        + spintent_geo_primas             * Cc"prima"
-        + Cc""                            * Cc""
-    )
+    C(R"AZ") * spintent_geo_indice
 )
 
 -- No usa spintent_opt_spaces: su "/ ''" (captura de sustitución),
@@ -27850,12 +27879,7 @@ local spintent_geo_puntos_concat = Ct( spintent_geo_punto^1 ) * P(-1)
 -- ("A") siga interpretándose como nombre de recta en \sprecta (no
 -- como lista de 1 punto).
 local spintent_geo_nombre_recta = Ct(
-    C(R"AZ" + R"az") *
-    (
-        P"_{" * spintent_geo_cont_sub * P"}" * Cc"sub"
-        + spintent_geo_primas             * Cc"prima"
-        + Cc""                            * Cc""
-    )
+    C(R"AZ" + R"az") * spintent_geo_indice
 ) * P(-1)
 
 local spintent_geo_num_a_texto = {
@@ -27932,6 +27956,25 @@ local spintent_geo_sub_palabras = {
     cdots = "puntos-suspensivos", max = "máximo", min = "mínimo",
 }
 
+-- Letras seguidas en minúscula: A_{ijk} son índices, "i j k", y A_{max} una
+-- palabra, como en MathCAT. Son índices si van en orden alfabético o si no
+-- tienen vocal; con "i" como única vocal, también, salvo las de la tabla.
+local spintent_geo_sub_con_i = {
+    min = true, lim = true, inf = true, ini = true, fin = true,
+    int = true, dif = true, mil = true,
+}
+
+local function spintent_geo_sub_es_palabra(letras)
+    if #letras < 3 then return false end
+    local orden = true
+    for i = 2, #letras do
+        orden = orden and letras:byte(i) == letras:byte(i - 1) + 1
+    end
+    if orden then return false end
+    return s_match(letras, "[aeou]") ~= nil
+        or spintent_geo_sub_con_i[letras] == true
+end
+
 function spintent_geo_sub_texto(sub)
     if spintent_geo_num_a_texto[sub] then
         return spintent_geo_num_a_texto[sub]
@@ -27950,8 +27993,8 @@ function spintent_geo_sub_texto(sub)
             partes[#partes + 1] = op or spintent_geo_sub_palabras[cmd] or cmd
         elseif pieza then
             i = i + #pieza
-            -- dos letras o mayúsculas seguidas son índices, no una palabra
-            if #pieza == 2 and s_match(pieza, "%a") or s_match(pieza, "^%u+$") then
+            if s_match(pieza, "^%u+$")
+                or s_match(pieza, "%a") and not spintent_geo_sub_es_palabra(pieza) then
                 pieza = s_gsub(pieza, "(%a)(%a)", "%1-%2")
                 pieza = s_gsub(pieza, "(%a)(%a)", "%1-%2")
             end
@@ -27988,11 +28031,13 @@ local function spintent_geo_build_intent(cmd, puntos, primas)
     for _, pt in ipairs(puntos) do
         local letra, mod, tipo = pt[1], pt[2], pt[3]
         partes[#partes + 1] = letra
+        local comillas = tipo == "prima" and mod or pt[4] or ""
         if tipo == "sub" then
             partes[#partes + 1] = "sub"
             partes[#partes + 1] = spintent_geo_sub_texto(mod)
-        elseif tipo == "prima" then
-            local n = #mod
+        end
+        if comillas ~= "" then
+            local n = #comillas
             partes[#partes + 1] = (primas or spintent_geo_prima_prefijo)[n] or (n .. "-prima")
         end
     end
@@ -28018,7 +28063,7 @@ function spintent_geo_build_body_nombre(nombre, primas)
     return spintent_geo_build_body({ nombre }, primas)
 end
 
--- Un solo punto {letra, contenido, tipo}: usada tanto para el texto
+-- Un solo punto {letra, contenido, tipo, primas}: usada tanto para el texto
 -- visual (TeX) como para reconstruir el crudo sin combinar de
 -- "points_clist" -- el mismo formato sirve para las dos cosas, ya que
 -- para "prima" el contenido ya trae las comillas ("'", "''", ...)
@@ -28027,7 +28072,7 @@ end
 function spintent_geo_build_visual_nombre(nombre)
     local letra, mod, tipo = nombre[1], nombre[2], nombre[3]
     if tipo == "sub" then
-        return letra .. "_{" .. mod .. "}"
+        return letra .. "_{" .. mod .. "}" .. (nombre[4] or "")
     elseif tipo == "prima" then
         return letra .. mod
     else
@@ -28069,6 +28114,7 @@ register_tex_cmd("luafun_geo_point_parse_and_set",
         spintent_set_macro("geo_luaset_print_tl",   "")
         spintent_set_macro("geo_luaset_letra_str",  "")
         spintent_set_macro("geo_luaset_sub_str",    "")
+        spintent_set_macro("geo_luaset_sub_prima_str", "")
         spintent_set_macro("geo_luaset_tipo_str",   "")
         return
     end
@@ -28085,6 +28131,7 @@ register_tex_cmd("luafun_geo_point_parse_and_set",
     -- asignárselo a otro comando (\spPoint{A_{1}}\spPoint{B}).
     spintent_set_macro("geo_luaset_letra_str", punto[1])
     spintent_set_macro("geo_luaset_sub_str",   punto[2] or "")
+    spintent_set_macro("geo_luaset_sub_prima_str", punto[4] or "")
     spintent_set_macro("geo_luaset_tipo_str",  punto[3] or "")
 end, { "string" })
 
@@ -28100,6 +28147,7 @@ local function spintent_geo_set_error_recta()
     spintent_set_macro("geo_luaset_points_clist", "")
     spintent_set_macro("geo_luaset_letra_str",    "")
     spintent_set_macro("geo_luaset_sub_str",      "")
+    spintent_set_macro("geo_luaset_sub_prima_str", "")
     spintent_set_macro("geo_luaset_tipo_str",     "")
 end
 
@@ -28139,6 +28187,7 @@ register_tex_cmd("luafun_geo_parse_and_set", function(csv)
         -- subíndice VISUAL aparte de la base.
         spintent_set_macro("geo_luaset_letra_str", nombre[1])
         spintent_set_macro("geo_luaset_sub_str",   nombre[2] or "")
+        spintent_set_macro("geo_luaset_sub_prima_str", nombre[4] or "")
         spintent_set_macro("geo_luaset_tipo_str",  nombre[3] or "")
         return
     end
@@ -29349,7 +29398,7 @@ end
 do
 --
 -- \spfun reconoce  nombre(arg, arg, ...)  donde nombre es una letra
--- (mayúscula o minúscula) con subíndice entre llaves o con primas,
+-- (mayúscula o minúscula) con subíndice entre llaves, primas o ambos,
 -- igual que un punto de la geometría, y con
 -- el exponente ^{-1} opcional de la función inversa (que no se
 -- combina con primas). Solo la inversa puede ir sin paréntesis. Los
@@ -29364,12 +29413,7 @@ do
 -- \spdom, \sprec y \spcod reciben solo el nombre (con la misma
 -- gramática) y lo dejan en las mismas variables.
 local spintent_fun_head = Ct(
-    C(R"az" + R"AZ") *
-    (
-        P"_{" * spintent_geo_cont_sub * P"}" * Cc"sub"
-        + spintent_geo_primas               * Cc"prima"
-        + Cc""                              * Cc""
-    )
+    C(R"az" + R"AZ") * spintent_geo_indice
 ) * lpeg_base.Cp()
 
 -- Nombre + exponente ^{-1} opcional. Devuelve nombre, inv (booleano) y
@@ -29383,7 +29427,7 @@ local function spintent_fun_parse_name(raw)
     local inv = false
     local after = s_match(rest, "^%s*%^%s*%{%s*%-%s*1%s*%}(.*)$")
     if after then
-        if nombre[3] == "prima" then return nil end
+        if nombre[3] == "prima" or (nombre[4] or "") ~= "" then return nil end
         inv, rest = true, after
     end
     return nombre, inv, rest
@@ -29493,6 +29537,7 @@ local function spintent_fun_set_error()
     spintent_set_macro("geo_luaset_print_tl",    "")
     spintent_set_macro("geo_luaset_letra_str",   "")
     spintent_set_macro("geo_luaset_sub_str",     "")
+    spintent_set_macro("geo_luaset_sub_prima_str", "")
     spintent_set_macro("geo_luaset_tipo_str",    "")
 end
 
@@ -29509,6 +29554,7 @@ local function spintent_fun_set_name(nombre, inv)
     spintent_set_macro("geo_luaset_print_tl",   visual)
     spintent_set_macro("geo_luaset_letra_str",  nombre[1])
     spintent_set_macro("geo_luaset_sub_str",    nombre[2] or "")
+    spintent_set_macro("geo_luaset_sub_prima_str", nombre[4] or "")
     spintent_set_macro("geo_luaset_tipo_str",   nombre[3] or "")
     spintent_set_bool("spfun_luaset_inv_str",  inv)
 end
@@ -29624,7 +29670,8 @@ local function spintent_fun_comp_funs(str)
             intent = intent .. "-inversa"
             visual = visual .. "^{-1}"
         end
-        funs[i] = { intent, visual, nombre[1], nombre[2] or "", nombre[3] or "", inv }
+        funs[i] = { intent, visual, nombre[1], nombre[2] or "", nombre[3] or "", inv,
+                    nombre[4] or "" }
     end
     return funs
 end
@@ -29669,6 +29716,7 @@ register_tex_cmd("luafun_spfuncomp_parse_and_set", function(raw)
         spintent_set_macro("spfuncomp_luaset_letra_" .. i .. "_str", funs[i][3])
         spintent_set_macro("spfuncomp_luaset_sub_" .. i .. "_str",   funs[i][4])
         spintent_set_macro("spfuncomp_luaset_tipo_" .. i .. "_str",  funs[i][5])
+        spintent_set_macro("spfuncomp_luaset_sub_prima_" .. i .. "_str", funs[i][7])
         spintent_set_bool("spfuncomp_luaset_inv_" .. i .. "_str",   funs[i][6])
     end
     if args then
