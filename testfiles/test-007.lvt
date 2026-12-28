@@ -386,6 +386,32 @@
   \spPoint{B}
 \end{align*}
 
+\section*{K. Exponentes y subíndices después de un comando}
+
+% doc: «lado a b al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+110. Lado con exponente: $\spside{AB}^{2}$.
+
+% doc: «vector a b al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+111. Vector con exponente: $\spvec{AB}^{2}$.
+
+% doc: «rayo a b sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+112. Rayo con subíndice: $\sprayo{AB}_{1}$.
+
+% doc: «radio 1 al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+113. Radio con subíndice y exponente: $\sprad[sub-index=1]^{2}$.
+
+% doc: «promedio de x al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+114. Promedio con exponente: $\spProm{x}^{2}$.
+
+% doc: «área del triángulo a b c al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+115. Área con exponente: $\spAfig(ABC)^{2}$.
+
+% doc: «complemento de a al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+116. Complemento con exponente: $\spcomp[bar=true]{A}^{2}$.
+
+% doc: «C tilde sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
+117. Símbolo con acento y subíndice: $\spread[read-arg={C tilde}]{\widetilde{C}}_{1}$.
+
 \START
 
 \SHOWPDFTAGS

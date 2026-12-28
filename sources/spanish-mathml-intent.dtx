@@ -7484,7 +7484,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item |\spPoint| with an invalid argument and
 %        \mykey{read-cmd}|=mathcat| no longer hangs the compilation.
 %      \item Requires \mypkg{luamml} 0.10.0. The invisible characters that the
-%        package added to every formula are now used in very few places, and
+%        package added to every formula are now used in fewer places, and
 %        formulas no longer start with a pause.
 %      \item The bar of an argument such as |\overline{x}| is always read, also in
 %        |\spcoord|, |\spinterval|, |\sprazon| and |\spPval|.
@@ -7939,12 +7939,14 @@ spmmli-tool -o -p build/ ejemplo.tex
 % A second callback, also installed before the one of \mypkg{luamml}, corrects
 % the place of the attribute when the content of a native |\MathMLarg| or
 % |\MathMLintent| is only an |\overline| or an |\underline|: \mypkg{luamml}
-% puts it on what is under the bar, so that the bar is not read.
+% puts it on what is under the bar, so that the bar is not read. The bar is
+% wrapped in an |<mrow>| that holds the attribute, and nothing is done when the
+% bar has a subscript or an exponent.
 % \end{macro}
 %
 % The other two are the \enquote{ghost} characters, an invisible |U+2063| tagged
 % |:silent| through their own |mathml_filter|, which the queue never claims.
-% Since \mypkg{luamml} 0.10.0 they are needed in very few places.
+% Since \mypkg{luamml} 0.10.0 they are needed in fewer places.
 %
 % \begin{macro}[int]{\@@_invisible_sep:}
 %   Places the ghost before the outer |\MathMLintent| of the formula, only
@@ -7990,11 +7992,15 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_inner_sep:}
 %   Places the ghost just inside a native |\MathMLintent| or |\MathMLarg|
-%   group. Every call has effect. It is used in \ics*{spcirc}, so that
-%   \mynvmath{MathCAT} does not read its symbol as the name of a function; in
-%   \ics*{spcomp}, so that the exponent is not attached to an accent; and in
-%   the commands that print the symbol of a statistical measure, so that a
-%   fraction with them is read in its long form.
+%   group. Every call has effect. When the content of the group is a single
+%   atom, such as |\overline{AB}|, |\vec{a}| or |r_{1}|, \mypkg{luamml} leaves
+%   that atom alone in the formula. An exponent written after the command, as in
+%   |$\spvec{AB}^{2}$|, is then attached to the same atom, the intent covers it
+%   and it is not read. The ghost goes first in the commands where this can
+%   happen. It is also used in \ics*{spcirc}, so that \mynvmath{MathCAT} does
+%   not read its symbol as the name of a function, and in the commands that
+%   print the symbol of a statistical measure, so that a fraction with them is
+%   read in its long form.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_inner_sep:
   {
@@ -11521,12 +11527,17 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spread_mathml:nn, \@@_spread_mathml:nV}
 %   The function \myhlc|\@@_spread_mathml:nn| receives the \mymarg{symbol}
 %   in `|#1|' and the reading in `|#2|'. It typesets the symbol
-%   inside a |\MathMLintent| whose literal is the reading preceded by `\myhlc|_|'.
+%   inside a |\MathMLintent|, preceded by \myhlc|\@@_inner_sep:| if it is not
+%   a single command, whose literal is the reading preceded by `\myhlc|_|'.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spread_mathml:nn
   {
     \@@_invisible_sep:
-    \MathMLintent { _ #2 } { #1 }
+    \MathMLintent { _ #2 }
+      {
+        \tl_if_single_token:nF {#1} { \@@_inner_sep: }
+        #1
+      }
   }
 \cs_generate_variant:Nn \@@_spread_mathml:nn { nV }
 %    \end{macrocode}
@@ -16868,6 +16879,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \@@_invisible_sep:
                     \MathMLintent { \l_@@_spvec_intent_arg_tl }
                       {
+                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_spvec_kv_tl }
                         {
@@ -16889,6 +16901,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \@@_invisible_sep:
                     \MathMLintent { \l_@@_spvec_intent_arg_tl }
                       {
+                        \@@_inner_sep:
                         \vec
                           {
                             \bool_if:NT \l_@@_spvec_autofit_bool
@@ -16913,6 +16926,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \@@_invisible_sep:
             \MathMLintent { \l_@@_spvec_intent_arg_tl }
               {
+                \@@_inner_sep:
                 \@@_luafun_mrow_intent_arg:nn
                   { } { \l_@@_spvec_kv_tl }
                 {
@@ -16973,6 +16987,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { \l_@@_spvec_intent_arg_tl }
           {
+            \@@_inner_sep:
             \overrightarrow
               {
                 \int_zero:N \l_@@_spvec_pt_idx_int
@@ -17209,6 +17224,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                       }
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
+                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_sprecta_kv_tl }
                         {
@@ -17230,6 +17246,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
                         {
+                          \@@_inner_sep:
                           \MathMLarg { pt }
                             {
                               {
@@ -17266,6 +17283,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                       }
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
+                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_sprecta_kv_tl }
                         {
@@ -17278,6 +17296,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
                         {
+                          \@@_inner_sep:
                           \MathMLarg { pt }
                             {
                               {
@@ -17364,6 +17383,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { \l_@@_sprecta_intent_arg_tl }
           {
+            \@@_inner_sep:
             \overleftrightarrow
               {
                 \int_zero:N \l_@@_sprecta_pt_idx_int
@@ -17613,6 +17633,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_sprayo_intent_arg_tl }
       {
+        \@@_inner_sep:
         \overrightarrow
           {
             \int_zero:N \l_@@_sprayo_pt_idx_int
@@ -17975,9 +17996,10 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   up under \texttt{spside} or \texttt{spmside}. This call decides |arg| or the
 %   literal |intent| per point, so \mykey{concept} plays no role at that level.
 %    \begin{macrocode}
-    \@@_invisible_sep: % (luamml issues #26)
+    \@@_invisible_sep:
     \MathMLintent { \l_@@_spside_intent_arg_tl }
       {
+        \@@_inner_sep:
         \str_if_eq:eeTF {#1} { side }
           {
             \overline { \@@_spside_points_loop:n {#1} }
@@ -18798,6 +18820,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_sparc_intent_arg_tl }
       {
+        \@@_inner_sep:
         \str_if_eq:eeT {#1} { marc }
           {
             \@@_luafun_mrow_intent_arg:nn
@@ -19807,6 +19830,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spfig_build_simple:n {#1}
         \MathMLintent { \l_@@_spfig_intent_arg_tl }
           {
+            \@@_inner_sep:
             \str_if_eq:eeTF {#1} { Afig } { \@@_mathcal:n { A } }
               { \@@_mathcal:n { P } }
             \tl_if_empty:NF \l_@@_geo_final_print_tl
@@ -19820,6 +19844,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spfig_build_concept_vertices:n {#1}
         \MathMLintent { \l_@@_spfig_intent_arg_tl }
           {
+            \@@_inner_sep:
             \@@_luafun_mrow_intent_arg:nn
               { } { intent = ":silent" }
             {
@@ -20047,6 +20072,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _- }
               {
+                \@@_inner_sep:
                 \l_@@_sp_rad_diam_letra_tl
                 \c_math_subscript_token
                   {
@@ -20093,6 +20119,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                             \str_use:c { l_@@_sp #1 _sub_index_str }
                           }
                           {
+                            \@@_inner_sep:
                             \l_@@_sp_rad_diam_letra_tl
                             \c_math_subscript_token
                               {
@@ -20141,6 +20168,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                             \str_use:c { l_@@_sp #1 _sub_index_str }
                           }
                           {
+                            \@@_inner_sep:
                             \l_@@_sp_rad_diam_letra_tl
                             \c_math_subscript_token
                               {
@@ -20202,6 +20230,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent
           { _ \l_@@_sp_rad_diam_read_arg_full_tl :nofix }
           {
+            \@@_inner_sep:
             \l_@@_sp_rad_diam_letra_tl
             \c_math_subscript_token
               {
@@ -21268,6 +21297,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_spcircfig_intent_arg_tl }
       {
+        \@@_inner_sep:
         \@@_luafun_mrow_intent_arg:nn
           { } { intent = ":silent" }
         {
@@ -21484,6 +21514,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
+            \@@_inner_sep:
             \mathcal{V}
             \c_math_subscript_token
               {
@@ -21562,6 +21593,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \l_@@_spVol_sub_index_str
               }
               {
+                \@@_inner_sep:
                 \mathcal{V}
                 \c_math_subscript_token
                   {
@@ -21605,6 +21637,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent
               { _ \l_@@_spVol_word_tl - \l_@@_spVol_suffix_tl :nofix }
               {
+                \@@_inner_sep:
                 \mathcal{V}
                 \c_math_subscript_token
                   {
@@ -21656,6 +21689,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent
           { _ \l_@@_spVol_read_arg_full_tl :nofix }
           {
+            \@@_inner_sep:
             \mathcal{V}
             \c_math_subscript_token
               {
@@ -21768,6 +21802,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
+            \@@_inner_sep:
             \bar {#1}
           }
       }
@@ -21779,7 +21814,8 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
         \MathMLintent { _ \l_@@_spProm_intent_tl :prefix($a) }
           {
-            \bar { \MathMLarg { a } { #1 } }
+            \@@_inner_sep:
+            \bar { \MathMLarg { a } { \@@_inner_sep: #1 } }
           }
       }
   }
@@ -22324,6 +22360,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
+            \@@_inner_sep:
             \@@_stat_var_typeset:nn {#1} {#2}
           }
       }
@@ -22336,6 +22373,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
               {
+                \@@_inner_sep:
                 \@@_stat_var_typeset:nn {#1} {#2}
               }
           }
@@ -22355,6 +22393,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_stat_intent_tl }
       {
+        \@@_inner_sep:
         #2
         \c_math_subscript_token { \@@_stat_var_arg:n {#1} }
       }
@@ -22693,6 +22732,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
+            \@@_inner_sep:
             \@@_stat_pos_typeset:nn {#2} {#4}
           }
       }
@@ -22701,12 +22741,14 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ #3 - #4 :nofix }
               {
+                \@@_inner_sep:
                 \@@_stat_pos_typeset:nn {#2} {#4}
               }
           }
           {
             \MathMLintent { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
               {
+                \@@_inner_sep:
                 \@@_stat_pos_typeset:nn {#2} {#4}
               }
           }
@@ -23527,6 +23569,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                         \rparen
                       }
                       {
+                        \@@_inner_sep:
                         \str_use:N \l_@@_spdist_luaset_name_str
                         \c_math_subscript_token { \@@_spdist_df_arg: }
                       }
@@ -24619,6 +24662,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
+            \@@_inner_sep:
             \@@_spcomp_typeset:n { \@@_spcomp_event:n {#1} }
           }
       }
@@ -24634,6 +24678,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                   { _complemento-de:prefix($a) }
               }
               {
+                \@@_inner_sep:
                 \@@_spcomp_typeset:n
                   {
                     \MathMLarg { a }
@@ -24644,6 +24689,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ \tl_use:N \l_@@_spcomp_read_arg_tl :nofix }
               {
+                \@@_inner_sep:
                 \@@_spcomp_typeset:n { \@@_spcomp_event:n {#1} }
               }
           }
@@ -25137,7 +25183,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \cs_set_eq:NN \@@_spcomb_psep: \@@_spcomb_psep_plain:
         \cs_set_eq:NN \@@_spcomb_last:n \@@_spcomb_last_plain:n
         \MathMLintent { _- }
-          { \@@_spcomb_symbol: }
+          { \@@_inner_sep: \@@_spcomb_symbol: }
       }
       {
         \tl_if_empty:NTF \l_@@_spcomb_read_arg_tl
@@ -25153,10 +25199,11 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent
                       { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                       {
+                        \@@_inner_sep:
                         \MathMLarg { c }
                           {
                             \MathMLintent { _elementos:postfix($n) }
-                              { \@@_spcomb_symbol: }
+                              { \@@_inner_sep: \@@_spcomb_symbol: }
                           }
                       }
                   }
@@ -25165,16 +25212,17 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \bool_if:NTF \l_@@_spcomb_use_binom_bool
                       {
                         \MathMLintent { _sobre:infix($n,$k) }
-                          { \@@_spcomb_symbol: }
+                          { \@@_inner_sep: \@@_spcomb_symbol: }
                       }
                       {
                         \MathMLintent
                           { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                           {
+                            \@@_inner_sep:
                             \MathMLarg { c }
                               {
                                 \MathMLintent { _elementos-tomados-de-a:infix($n,$k) }
-                                  { \@@_spcomb_symbol: }
+                                  { \@@_inner_sep: \@@_spcomb_symbol: }
                               }
                           }
                       }
@@ -25184,10 +25232,11 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent
                       { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                       {
+                        \@@_inner_sep:
                         \MathMLarg { c }
                           {
                             \MathMLintent { _elementos-con-repeticiones:infix($n,$m) }
-                              { \@@_spcomb_symbol: }
+                              { \@@_inner_sep: \@@_spcomb_symbol: }
                           }
                       }
                   }
@@ -25199,7 +25248,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \cs_set_eq:NN \@@_spcomb_psep: \@@_spcomb_psep_plain:
             \cs_set_eq:NN \@@_spcomb_last:n \@@_spcomb_last_plain:n
             \MathMLintent { _ \tl_use:N \l_@@_spcomb_read_arg_tl :nofix }
-              { \@@_spcomb_symbol: }
+              { \@@_inner_sep: \@@_spcomb_symbol: }
           }
       }
   }
@@ -25742,8 +25791,11 @@ luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
 -- \underline, luamml (hasta 0.10.0) guarda la anotacion en el nucleo del noad:
 -- el atributo queda en lo que esta bajo la barra y no en el <mover>, y
 -- \spProb{\overline{A}} se leeria "probabilidad de a". Aqui la anotacion pasa
--- del nucleo al noad. Una anotacion hecha dentro de la barra esta en la lista
--- del nucleo, no en el nucleo mismo, y no se toca.
+-- del nucleo al noad, en un <mrow> propio, porque el <mo> de la barra sale
+-- vacio en mathml-SE y MathCAT puede descartar el <mover> con su atributo. Con
+-- subindice o exponente no se hace nada: la anotacion los taparia. Una anotacion
+-- hecha dentro de la barra esta en la lista del nucleo, no en el nucleo mismo,
+-- y no se toca.
 local spintent_bar_noads = {}
 for number, name in pairs(node.subtypes("noad")) do
     if name == "over" or name == "under" then
@@ -25762,13 +25814,17 @@ end
 function spintent_lift_list(head, properties)
     for n in node.traverse(head) do
         local id = n.id
-        if id == spintent_noad_t and spintent_bar_noads[n.subtype] then
-            local p = n.nucleus and properties[n.nucleus]
-            if p and p.mathml_filter then
+        if id == spintent_noad_t and spintent_bar_noads[n.subtype]
+            and not n.sub and not n.sup then
+            local p      = n.nucleus and properties[n.nucleus]
+            local filter = p and p.mathml_filter
+            if filter then
                 local own = properties[n] or {}
-                own.mathml_filter = p.mathml_filter
-                p.mathml_filter   = nil
-                properties[n]     = own
+                own.mathml_filter = function(mathml, core)
+                    return filter({ [0] = "mrow", mathml }, core)
+                end
+                p.mathml_filter = nil
+                properties[n]   = own
             end
         end
         if id == spintent_fraction_t then
@@ -25808,8 +25864,8 @@ register_tex_cmd("luafun_set_debug_ghost", function(state)
     spintent_debug_ghost = (state == "true")
 end, { "string" })
 
--- Reemplaza \c__spintent_invisible_sep_int en los pocos lugares donde
--- un \MathMLintent nativo necesita un segundo hermano. Se auto-anota con su propio mathml_filter al
+-- Reemplaza \c__spintent_invisible_sep_int en los comandos donde un
+-- \MathMLintent nativo necesita un segundo hermano. Se auto-anota con su propio mathml_filter al
 -- crearse -- por eso la recursión de wrap_mrow_intent_arg lo
 -- reconoce como "ya reclamado" y lo salta, en vez de confundirlo
 -- con un objetivo libre de la cola. A diferencia del fantasma
