@@ -40,6 +40,13 @@ jobs:
           package_file: .github/tl_packages
           texlive_version: ${{ matrix.version }}
 
+      # Temporary: luamml 0.10.0 is not in TeX Live yet, remove this step then
+      - name: Install luamml 0.10.0 from GitHub
+        run: |
+          git clone --depth 1 --branch v0.10.0 https://github.com/latex3/luamml.git "$RUNNER_TEMP/luamml"
+          cd "$RUNNER_TEMP/luamml"
+          l3build install
+
       - name: Install show-pdf-tags RNC schemas
         run: tlmgr install --with-doc show-pdf-tags
 

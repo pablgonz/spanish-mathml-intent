@@ -363,6 +363,29 @@
 % doc: «punto a 1 coma 2 coma punto b un medio coma 3» (MathCAT 0.7.9-rc.1, por escuchar)
 103. Dos puntos con coordenadas: $\spPoint{A}(1, 2), \spPoint{B}(\dfrac{1}{2}, 3)$.
 
+\section*{J. Argumentos con barra y celdas de un solo comando}
+
+% doc: «x con vacío encima coma 2» (MathCAT 0.7.9-rc.1, por escuchar)
+104. Coordenada con barra: $\spcoord{\overline{x}, 2}$.
+
+% doc: «intervalo cerrado de x con vacío encima a 4» (MathCAT 0.7.9-rc.1, por escuchar)
+105. Intervalo con barra: $\spinterval{[\overline{x}, 4]}$.
+
+% doc: «x con vacío encima es a 2» (MathCAT 0.7.9-rc.1, por escuchar)
+106. Razón con barra: $\sprazon[inline=true]{\overline{x}}{2}$.
+
+% doc: «probabilidad de a con vacío encima» (MathCAT 0.7.9-rc.1, por escuchar)
+107. Probabilidad con barra: $\spProb{\overline{A}}$.
+
+% doc: «f de x con vacío encima» (MathCAT 0.7.9-rc.1, por escuchar)
+108. Función con barra: $\spfun{f(\overline{x})}$.
+
+% doc: «2 líneas línea 1 punto a línea 2 punto b» (MathCAT 0.7.9-rc.1, por escuchar)
+109. Punto solo en una celda: \begin{align*}
+  \spPoint{A} \\
+  \spPoint{B}
+\end{align*}
+
 \START
 
 \SHOWPDFTAGS

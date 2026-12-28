@@ -3,3 +3,4 @@ Release v1.5:
 - Expected value and variance of a random variable; more units in \spunit.
 - Geometry commands and \spfun are read correctly in fractions and powers.
 - Wording aligned with MathCAT 0.7.9; \spdate accepts dots (02.01.1981).
+- Requires luamml 0.10.0.

@@ -963,7 +963,8 @@ end, "shekel_fallback_patch")
 % mientras sigo aprendiendo sobre \emph{accesibilidad} en \texttt{PDF}.}»}.
 %
 % \begin{important}*
-%  El requerimiento mínimo es \hologo{LaTeX}\cite{latex2e} release 2026-11-01.
+%  El requerimiento mínimo es \hologo{LaTeX}\cite{latex2e} release 2026-11-01 y
+%  \mypkg{luamml}\cite{luamml} 0.10.0.
 % \end{important}
 %
 % Este paquete solo se puede utilizar con \hologo{LuaLaTeX} y
@@ -7482,9 +7483,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        next to other commands of the package.
 %      \item |\spPoint| with an invalid argument and
 %        \mykey{read-cmd}|=mathcat| no longer hangs the compilation.
-%      \item Workaround for an error of \mynvmath{MathCAT} that skipped or misread
-%        part of a formula, as in |\spPoint{C}(\dfrac{1}{3}, 2)| or
-%        |\spPoint{A} \in \spnD(6)|.
+%      \item Requires \mypkg{luamml} 0.10.0. The invisible characters that the
+%        package added to every formula are now used in very few places, and
+%        formulas no longer start with a pause.
+%      \item The bar of an argument such as |\overline{x}| is always read, also in
+%        |\spcoord|, |\spinterval|, |\sprazon| and |\spPval|.
+%      \item |\spread| keeps the space before a relation such as |\cong|.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
 %        invisible characters.
@@ -7758,6 +7762,29 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsection{The setting of \texttt{luamml}}
+%
+% By default \mypkg{luamml}\cite{luamml} promotes the sole top-level |<mrow>|
+% of a formula to |<math>|, with its |intent|, as in issue
+% \href{https://github.com/latex3/luamml/issues/26}{\#26}. Since version 0.10.0
+% this can be changed: with the value |attr|, an |<mrow>| that has attributes is
+% kept. If the version of \mypkg{luamml} is older we return an \enquote{error}.
+%    \begin{macrocode}
+\msg_new:nnnn { spintent } { luamml-too-old }
+  {
+    The~spanish-mathml-intent~package~requires~luamml~0.10.0~or~later.
+  }
+  {
+    Update~your~TeX~distribution.
+  }
+\hook_gput_code:nnn { begindocument } { spintent }
+  {
+    \cs_if_exist:NTF \luamml_gset_setting:nn
+      { \luamml_gset_setting:nn { mrow_flatten_mode_outer } { attr } }
+      { \msg_error:nn { spintent } { luamml-too-old } }
+  }
+%    \end{macrocode}
+%
 % \begin{macro}[int]{\@@_luafun_set_debug_ghost:n}
 %   Passes \mykey{AFghost} to Lua as a plain string. If it is |true|, the two
 %   ghost characters are marked with |sptmp="outer"| or |sptmp="inner"| in the
@@ -7908,23 +7935,30 @@ spmmli-tool -o -p build/ ejemplo.tex
 % superscripts, fractions and degrees of radicals of a command only the content
 % typeset by other commands is annotated. The queue does not see the
 % claims of a native |\MathMLarg| or |\MathMLintent|.
+%
+% A second callback, also installed before the one of \mypkg{luamml}, corrects
+% the place of the attribute when the content of a native |\MathMLarg| or
+% |\MathMLintent| is only an |\overline| or an |\underline|: \mypkg{luamml}
+% puts it on what is under the bar, so that the bar is not read.
 % \end{macro}
 %
 % The other two are the \enquote{ghost} characters, an invisible |U+2063| tagged
-% |:silent| through their own |mathml_filter|, which the queue never claims. A
-% ghost is added as an extra sibling of the |<mrow>| so that it is not the only
-% top-level content of the formula; otherwise \mypkg{luamml} would promote it to
-% |<math intent=...>|, as in issue
-% \href{https://github.com/latex3/luamml/issues/26}{\#26}.
+% |:silent| through their own |mathml_filter|, which the queue never claims.
+% Since \mypkg{luamml} 0.10.0 they are needed in very few places.
 %
 % \begin{macro}[int]{\@@_invisible_sep:}
-%   Places the ghost before the outer |\MathMLintent| of the formula. Only the
-%   first call in the document has effect; the following ones, in any command,
-%   do nothing.
+%   Places the ghost before the outer |\MathMLintent| of the formula, only
+%   inside the environments |align| and |gather| of \mypkg{amsmath} and their
+%   variants. When an |<mrow>| is the sole content of a cell of these
+%   environments, \mynvmath{MathCAT} reads \emph{«punto de a»} instead of
+%   \emph{«punto a»}. Only the first call in each cell has effect; the
+%   following ones, in any command, do nothing.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_invisible_sep:
   {
-    \@@_luafun_invisible_sep:
+    \bool_lazy_or:nnT
+      { \legacy_if_p:n { inalign@ } } { \legacy_if_p:n { ingather@ } }
+      { \@@_luafun_invisible_sep: }
   }
 %    \end{macrocode}
 % \begin{important}*
@@ -7955,8 +7989,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_inner_sep:}
-%   Places the ghost just inside a native |\MathMLintent| group. Every call has
-%   effect, one for each such group of the formula, nested or sibling.
+%   Places the ghost just inside a native |\MathMLintent| or |\MathMLarg|
+%   group. Every call has effect. It is used in \ics*{spcirc}, so that
+%   \mynvmath{MathCAT} does not read its symbol as the name of a function; in
+%   \ics*{spcomp}, so that the exponent is not attached to an accent; and in
+%   the commands that print the symbol of a statistical measure, so that a
+%   fraction with them is read in its long form.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_inner_sep:
   {
@@ -8008,7 +8046,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{variable}[int]{\c_@@_invisible_sep_int}
 %   A raw, untagged copy of the character |U+2063| defined with the
 %   \hologo{LuaTeX} primitive |\Umathchardef|. It is used as content inside an
-%   |\mathopen|; everywhere else \myhlc|\@@_invisible_op:| takes its place.
+%   explicit |\MathMLintent|\mymarg{intent}, typically |:silent|.
 %    \begin{macrocode}
 \hook_gput_code:nnn { begindocument } { spintent }
   {
@@ -8021,29 +8059,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 % but that’s engine dependent.'' We follow this recommendation.
 % \end{important}
 % \end{variable}
-%
-% \begin{macro}[int]{\@@_invisible_op:}
-%   Prints the same empty character as \myhlc|\c_@@_invisible_sep_int|, but
-%   writes it to MathML as an |<mo>| instead of an |<mi>|. It is used as
-%   content inside an explicit |\MathMLintent|\mymarg{intent}, typically
-%   |:silent|.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_invisible_op:
-  {
-    \@@_luafun_invisible_op:
-  }
-%    \end{macrocode}
-% \begin{important}*
-%   This is a workaround for \mynvmath{MathCAT} (up to 0.7.9-rc.1). When an
-%   |<mi>| contains only U+2063, \mynvmath{MathCAT} changes it to |<mo>| and
-%   removes the \emph{first} element of the row if it is invisible, instead of
-%   the preceding one. The next element of the row is then lost:
-%   |$\spPoint{A} \in \spnD(6)$| is read without the |6|, and
-%   |$\spPoint{C}(\dfrac{1}{3}, 2)$| as \emph{«TEMP NAME de un tercio»}. When
-%   \mynvmath{MathCAT} fixes it, the body of this function can be
-%   \myhlc|\c_@@_invisible_sep_int| again.
-% \end{important}
-% \end{macro}
 %
 % \begin{macro}[int]{\@@_function_apply:}
 %   Places the invisible function application (U+2061) between the name of a
@@ -8717,9 +8732,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %  \myhlc|\l_@@_luaset_dec_sep_tl|. We print the decimal separator
 %  stored in \myhlc|\l_@@_luaset_dec_sep_tl| using |\mathord| to remove
 %  spaces around it and then use the command |\MathMLarg| where we insert
-%  \myhlc|\@@_invisible_sep:| for compatibility with \mynvmath{MathML} and
-%  finally call the function \myhlc|\@@_spnum_render_dec:| to print the
-%  finite decimal part.
+%  a silent invisible separator and finally call the function
+%  \myhlc|\@@_spnum_render_dec:| to print the finite decimal part.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spnum_render_decimal_sep:
   {
@@ -8732,7 +8746,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLarg { dp }
           {
             % keep "dp" in mathml-AF
-            \MathMLintent { :silent } { \@@_invisible_op: }
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
             \@@_spnum_render_dec:
           }
       }
@@ -8741,13 +8755,11 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \str_if_eq:VnTF \l_@@_luaset_dec_is_all_zeros_str { true }
           {
-            \@@_inner_sep:
             \@@_spnum_print_period_bar:
           }
           {
             \MathMLintent { _con:prefix($pnum) }
               {
-                \@@_inner_sep:
                 \MathMLarg { pnum }
                   {
                     \@@_spnum_print_period_bar:
@@ -8811,10 +8823,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   It triggers the sign and base number evaluation, and then checks if a scientific
 %   exponent is present. If it is, it appends the correct base-10 notation symbol
 %   and exponent to complete the sequence.
-%
-% \begin{important}*
-%   Note for \myhlc|\@@_invisible_sep:|.
-% \end{important}
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spnum_print_integer:
   {
@@ -9221,9 +9229,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \emph{\enquote{units}} and agrees them, \emph{\enquote{un metro}},
 %   \emph{\enquote{23 metros}}, and says the \emph{\enquote{units}} of the
 %   denominator in singular, \emph{\enquote{partido por segundo cuadrado}}.
-%   The ghost \myhlc|\@@_inner_sep:| keeps the argument |b| as an |<mrow>|,
-%   so that its name is not lost when the denominator is a single unit with
-%   an exponent.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spunit_slash_mathml:
   {
@@ -9238,7 +9243,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         /
         \MathMLarg { b }
           {
-            \@@_inner_sep:
             \@@_spunit_print_product:n { below }
           }
       }
@@ -10062,7 +10066,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _ \l_@@_spmoney_res_main_voice_str :postfix($n) }
           {
-            \@@_inner_sep:
             \MathMLarg { n } { \@@_spmoney_render_only_integer_node: }
           }
         \@@_spmoney_print_sep_con:
@@ -10081,7 +10084,6 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \MathMLintent { \l_@@_spmoney_intent_sub_unit_str }
       {
-        \@@_inner_sep:
         \MathMLarg { sub }
           {
             \@@_spnum_render_dec:
@@ -10738,7 +10740,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _antes-de-cristo:postfix($z) }
           {
-            \@@_inner_sep:
             \MathMLarg { z }
               {
                 \MathMLintent {#2}
@@ -10751,7 +10752,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _después-de-cristo:postfix($z) }
           {
-            \@@_inner_sep:
             \MathMLarg { z }
               {
                 \MathMLintent {#2}
@@ -10995,7 +10995,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _segundos:postfix($m) }
               {
-                \@@_inner_sep:
                 \MathMLarg { m }
                   {
                     \text {#2}
@@ -11045,7 +11044,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _minutos }
               {
-                \@@_invisible_op:
+                \c_@@_invisible_sep_int
               }
           }
       }
@@ -11521,14 +11520,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spread_mathml:nn, \@@_spread_mathml:nV}
 %   The function \myhlc|\@@_spread_mathml:nn| receives the \mymarg{symbol}
-%   in `|#1|' and the reading in `|#2|'. It typesets the symbol, preceded by
-%   \myhlc|\@@_inner_sep:|, inside a |\MathMLintent| whose literal is the
-%   reading preceded by `\myhlc|_|'.
+%   in `|#1|' and the reading in `|#2|'. It typesets the symbol
+%   inside a |\MathMLintent| whose literal is the reading preceded by `\myhlc|_|'.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spread_mathml:nn
   {
     \@@_invisible_sep:
-    \MathMLintent { _ #2 } { \@@_inner_sep: #1 }
+    \MathMLintent { _ #2 } { #1 }
   }
 \cs_generate_variant:Nn \@@_spread_mathml:nn { nV }
 %    \end{macrocode}
@@ -12338,30 +12336,27 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_mc_mathml_args:n}
 %   The function \myhlc|\@@_mc_mathml_args:n| receives the short identifier
 %   in `|#1|' and puts the intents around the
-%   already-formatted \myhlc|\l_@@_mc_args_seq|. The outer invisible
-%   separator of the first |\spnum| is not written, since next to the one
-%   placed after the parenthesis it makes the pause longer.
+%   already-formatted \myhlc|\l_@@_mc_args_seq|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_mc_mathml_args:n
   {
-    \@@_luafun_invisible_sep_mark:
     \bool_if:cTF { l_@@_sp #1 _silent_bool }
       {
         \seq_set_map:NNn \l_@@_mc_args_seq \l_@@_mc_args_seq
           {
-            \MathMLintent { _- } { \@@_inner_sep: ##1 }
+            \MathMLintent { _- } { ##1 }
           }
-        \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
         \MathMLintent { :silent } { \lparen }
         % prevent "intervalo"
-        \MathMLintent { :silent } { \@@_invisible_op: }
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
         \seq_use:Nnnn \l_@@_mc_args_seq
           { \MathMLintent { :silent:pause-short } { , } }
           { \MathMLintent { :silent:pause-short } { , } }
           { \MathMLintent { :silent:pause-short } { , } }
       }
       {
-        \MathMLintent { :silent } { \@@_invisible_op: } % prevent doble "de"
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent doble "de"
         \bool_if:cTF { l_@@_sp #1 _concept_bool }
           {
             \MathMLintent { _de } { \lparen }
@@ -12370,18 +12365,18 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent { :silent } { \lparen }
           }
         % prevent "intervalo"
-        \MathMLintent { :silent } { \@@_invisible_op: }
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
         \seq_use:Nnnn \l_@@_mc_args_seq
           {
             \MathMLintent { :silent } { , }
-            \MathMLintent { _y- } { \@@_invisible_op: } % "y" medio
+            \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" medio
           }
           {
             \MathMLintent { :silent:pause-short } { , }
           }
           {
             \MathMLintent { :silent } { , }
-            \MathMLintent { _y- } { \@@_invisible_op: } % "y" final
+            \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" final
           }
       }
     \MathMLintent { :silent } { \rparen }
@@ -12408,7 +12403,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{important}*
 %   We should use |\mathrm| instead of |\operatorname|, which generates
-%   unwanted spacing when \myhlc|\@@_invisible_op:| is
+%   unwanted spacing when \myhlc|\c__spintent_invisible_sep_int| is
 %   applied.
 % \end{important}
 %    \begin{macrocode}
@@ -12519,7 +12514,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \MathMLintent { :silent } { = }
                 \MathMLintent { _- }
                   {
-                    \@@_inner_sep:
                     \tl_use:c { l_@@_sp #1 _luaset_ #1 _value_tl }
                   }
               }
@@ -12745,8 +12739,8 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \MathMLintent { :silent } { \operatorname {#1} }
     \MathMLintent { :silent } { \lparen }
-    \MathMLintent { :silent } { \@@_invisible_op: } % prevent doble "de"
-    \MathMLintent { _- } { \@@_inner_sep: #2 }
+    \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent doble "de"
+    \MathMLintent { _- } { #2 }
     \MathMLintent { :silent } { \rparen }
   }
 %    \end{macrocode}
@@ -12771,7 +12765,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \msg_error:nne { spintent } { md-invalid-arg } { \exp_not:c { sp #1 } }
       }
       {
-        \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
         \MathMLintent { _son } { = \{ }
         \seq_set_from_clist:Ne
           \l_@@_md_out_seq { \tl_use:c { l_@@_sp #1 _luaset_result_tl } }
@@ -12780,7 +12774,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \str_if_eq:vnTF { l_@@_sp #1 _luaset_is_truncated_str } { false }
               {
                 \MathMLintent { :silent } { , }
-                \MathMLintent { _y- } { \@@_invisible_op: } % "y" (solo dos)
+                \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" (solo dos)
               }
               { \MathMLintent { :silent:pause-short } { , } }
           }
@@ -12789,7 +12783,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \str_if_eq:vnTF { l_@@_sp #1 _luaset_is_truncated_str } { false }
               {
                 \MathMLintent { :silent } { , }
-                \MathMLintent { _y- } { \@@_invisible_op: } % "y" final
+                \MathMLintent { _y- } { \c_@@_invisible_sep_int } % "y" final
               }
               { \MathMLintent { :silent:pause-short } { , } }
           }
@@ -12865,7 +12859,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               { \MathMLintent { :silent } { \operatorname {#2} } }
             \MathMLintent { :silent } { \lparen }
             % prevent doble "de"
-            \MathMLintent { :silent } { \@@_invisible_op: }
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
             n
             \MathMLintent { :silent } { \rparen }
           }
@@ -12888,7 +12882,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               { \MathMLintent { :silent } { \operatorname {#2} } }
             \MathMLintent { :silent } { \lparen }
             % prevent doble "de"
-            \MathMLintent { :silent } { \@@_invisible_op: }
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
             \str_if_eq:VnTF \l_@@_spnmd_luaset_is_number_str { true }
               { \spnum {#4} }
               {#4}
@@ -12901,10 +12895,9 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \bool_if:cTF { l_@@_sp #1 _silent_bool }
                   {
                     % prevent "por"
-                    \MathMLintent { :silent } { \@@_invisible_op: }
+                    \MathMLintent { :silent } { \c_@@_invisible_sep_int }
                     \MathMLintent { _- }
                       {
-                        \@@_inner_sep:
                         \@@_spnM_spnD_result:nn {#1} {#4}
                       }
                   }
@@ -13028,7 +13021,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \bool_if:NTF \l_@@_sprazon_inline_bool
               { #1 : #2 }
               {
@@ -13051,7 +13043,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _es-a:infix($num,$denom) }
               {
-                \@@_inner_sep:
                 \bool_if:NTF \l_@@_sprazon_use_dfrac_bool
                   {
                     \dfrac { \MathMLarg { num } {#1} } { \MathMLarg { denom } {#2} }
@@ -13622,8 +13613,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   connector between the integer part and the fraction by branching on
 %   the value stored in \myhlc|\l_@@_spmQ_join_word_str|, set by the key
 %   \mykey[spmQ]{join-word}. In all three cases the visual output is the
-%   Unicode invisible separator |U+2063| via \myhlc|\@@_invisible_op:|,
-%   which produces a \lstinline+<mo>+ node in the \mynvmath{MathML}
+%   Unicode invisible separator |U+2063| via \myhlc|\c_@@_invisible_sep_tl|,
+%   which produces a \lstinline+<mi>+ node in the \mynvmath{MathML}
 %   structure; what differs is the |:intent| text attached to it via
 %   |\MathMLintent|, which \mynvmath{NVDA/MathCAT} will verbalize as
 %   \emph{«entero»}, \emph{«enteros»} or \emph{«y»} respectively.
@@ -13632,9 +13623,9 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \str_case:Vn \l_@@_spmQ_join_word_str
       {
-        { entero  } { \MathMLintent { _entero  } { \@@_invisible_op: } }
-        { enteros } { \MathMLintent { _enteros } { \@@_invisible_op: } }
-        { y       } { \MathMLintent { _y-      } { \@@_invisible_op: } }
+        { entero  } { \MathMLintent { _entero  } { \c_@@_invisible_sep_int } }
+        { enteros } { \MathMLintent { _enteros } { \c_@@_invisible_sep_int } }
+        { y       } { \MathMLintent { _y-      } { \c_@@_invisible_sep_int } }
       }
   }
 %    \end{macrocode}
@@ -13686,7 +13677,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   glyph together with a \mynvmath{MathML} argument |($e)| containing the
 %   scaled integer inside a |\MathMLintent|, so that
 %   \mynvmath{NVDA/MathCAT} verbalizes the sign as a prefix before the
-%   integer value. An \myhlc|\@@_invisible_sep:| call between the sign and
+%   integer value. An invisible separator between the sign and
 %   the |MathMLarg| forces the opening of a new \lstinline+<mrow>+ in the
 %   \mynvmath{MathML} structure, which is required for the intent tree to
 %   be well-formed.
@@ -13715,7 +13706,7 @@ spmmli-tool -o -p build/ ejemplo.tex
               }
             \MathMLintent { \l_@@_spmQ_intent_read_sign_str }
               {
-                \l_@@_luaset_sign_tl \@@_invisible_op:
+                \l_@@_luaset_sign_tl \c_@@_invisible_sep_int
                 \MathMLarg { e } { \@@_spmQ_print_scale_int: }
               }
           }
@@ -13872,7 +13863,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \@@_spmQ_print:nnn {#1} {#2} {#3}
           }
       }
@@ -14048,19 +14038,16 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spcoord_luaset_x_type_str,
 %     \l_@@_spcoord_luaset_x_value_str,
 %     \l_@@_spcoord_luaset_x_has_frac_str,
-%     \l_@@_spcoord_luaset_x_composite_str,
 %     \l_@@_spcoord_luaset_y_sign_str,
 %     \l_@@_spcoord_luaset_y_type_str,
 %     \l_@@_spcoord_luaset_y_value_str,
 %     \l_@@_spcoord_luaset_y_has_frac_str,
-%     \l_@@_spcoord_luaset_y_composite_str,
 %   }
 % The variables for the abscissa |x| and the ordinate |y| have the same
 % meaning and are set by the same function: \myhlc|_sign_str| is |+|, |-|, or
 % empty; \myhlc|_type_str| is |number| or |raw|; \myhlc|_value_str| is the
-% value with the sign already removed; \myhlc|_has_frac_str| is |none|,
-% |frac|, or |dfrac|; and \myhlc|_composite_str| is |true| when the value is a
-% sole subscripted, superscripted or radical node, |false| otherwise.
+% value with the sign already removed; and \myhlc|_has_frac_str| is |none|,
+% |frac|, or |dfrac|.
 %    \begin{macrocode}
 \clist_map_inline:nn { x , y }
   {
@@ -14068,7 +14055,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \str_new:c { l_@@_spcoord_luaset_ #1 _type_str      }
     \str_new:c { l_@@_spcoord_luaset_ #1 _value_str     }
     \str_new:c { l_@@_spcoord_luaset_ #1 _has_frac_str  }
-    \str_new:c { l_@@_spcoord_luaset_ #1 _composite_str }
   }
 %    \end{macrocode}
 % \end{variable}
@@ -14249,29 +14235,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_spcoord_inner_sep:n}
-%   Receives |x| or |y| in `|#1|'. With the variable \myhlc|_composite_str| of that
-%   endpoint equal to |true|, places
-%   \myhlc|\@@_inner_sep:| first, so that the group |\MathMLarg| wraps holds
-%   two children and keeps its |arg|: luamml drops it from a sole node that
-%   carries a subscript, a superscript or a radical.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_spcoord_inner_sep:n
-  {
-    \str_if_eq:eeT
-      { \str_use:c { l_@@_spcoord_luaset_ #1 _composite_str } } { true }
-      { \@@_inner_sep: }
-  }
-%    \end{macrocode}
-% \end{macro}
-%
 % \begin{macro}[int]{\@@_spcoord_intent_infix:}
 %   Sets \myhlc|\l_@@_spcoord_intent_str| to \myhlc|_coma:infix| or
 %   \myhlc|_punto-y-coma:infix|, according to \myhlc|\l_@@_spcoord_luaset_sep_str|,
 %   and wraps both sides, each referenced with \MathMLarg, with it. The names
 %   |$x| and |$y| stand for the output of \myhlc|\@@_spcoord_print:n|.
 %   The second side always starts with \myhlc|\@@_pause_sep:|, which adds a
-%   short pause after the comma and also keeps two children in its group.
+%   short pause after the comma.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spcoord_intent_infix:
   {
@@ -14281,7 +14251,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \MathMLintent { \l_@@_spcoord_intent_str ($x, $y) }
       {
         \MathMLarg{x}
-          { \@@_spcoord_inner_sep:n { x } \@@_spcoord_print:n { x } }
+          { \@@_spcoord_print:n { x } }
         \MathMLintent { :silent } { \l_@@_spcoord_luaset_sep_str }
         \MathMLarg{y}
           { \@@_pause_sep: \@@_spcoord_print:n { y } }
@@ -14341,7 +14311,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \mathord
           {
             % prevent "intervalo"
-            \MathMLintent { :silent } { \@@_invisible_op: }
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int }
             \@@_spcoord_mathml:N \l_@@_spcoord_silent_bool
           }
       }
@@ -14429,7 +14399,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spinterval_luaset_a_value_str,
 %     \l_@@_spinterval_luaset_a_inf_str,
 %     \l_@@_spinterval_luaset_a_tall_str,
-%     \l_@@_spinterval_luaset_a_composite_str,
 %     \l_@@_spinterval_luaset_a_integer_str,
 %     \l_@@_spinterval_luaset_a_short_str,
 %     \l_@@_spinterval_luaset_a_braced_str,
@@ -14438,7 +14407,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spinterval_luaset_b_value_str,
 %     \l_@@_spinterval_luaset_b_inf_str,
 %     \l_@@_spinterval_luaset_b_tall_str,
-%     \l_@@_spinterval_luaset_b_composite_str,
 %     \l_@@_spinterval_luaset_b_integer_str,
 %     \l_@@_spinterval_luaset_b_short_str,
 %     \l_@@_spinterval_luaset_b_braced_str,
@@ -14447,9 +14415,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   function. The variable \myhlc|_sign_str| is |+|, |-|, or empty;
 %   \myhlc|_type_str| is |number|, |raw| or |infinity|; \myhlc|_value_str| is
 %   the value with the sign already removed; \myhlc|_inf_str| is |pos|, |neg|
-%   or |none|; \myhlc|_tall_str| is |dfrac|, |frac| or |none|; and
-%   \myhlc|_composite_str| is |true| when the value is a sole subscripted,
-%   superscripted or radical node. The variables \myhlc|_integer_str| and
+%   or |none|; and \myhlc|_tall_str| is |dfrac|, |frac| or |none|. The variables \myhlc|_integer_str| and
 %   \myhlc|_short_str| are |true| when the value is an integer and when it is
 %   an integer of at most three digits, respectively; \myhlc|_braced_str|
 %   holds the value with each comma protected by braces.
@@ -14461,7 +14427,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \str_new:c { l_@@_spinterval_luaset_ #1 _value_str     }
     \str_new:c { l_@@_spinterval_luaset_ #1 _inf_str       }
     \str_new:c { l_@@_spinterval_luaset_ #1 _tall_str      }
-    \str_new:c { l_@@_spinterval_luaset_ #1 _composite_str }
     \str_new:c { l_@@_spinterval_luaset_ #1 _integer_str   }
     \str_new:c { l_@@_spinterval_luaset_ #1 _short_str     }
     \str_new:c { l_@@_spinterval_luaset_ #1 _braced_str    }
@@ -14856,33 +14821,17 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_spinterval_inner_sep:n}
-%   The internal function \myhlc|\@@_spinterval_inner_sep:n| calls
-%   \myhlc|\@@_inner_sep:| when the endpoint |a| or |b| passed in `|#1|' is composite.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_spinterval_inner_sep:n
-  {
-    \str_if_eq:eeT
-      { \str_use:c { l_@@_spinterval_luaset_ #1 _composite_str } } { true }
-      { \@@_inner_sep: }
-  }
-%    \end{macrocode}
-% \end{macro}
-%
 % \begin{macro}[int]{\@@_spinterval_plain_number:n}
 %   The internal function \myhlc|\@@_spinterval_plain_number:n| typesets the value of
 %   the endpoint passed in `|#1|' as a number, with each comma protected by braces.
-%   Unless the value is an integer it is preceded by \myhlc|\@@_inner_sep:|. An
-%   integer is preceded by a permanent silent ghost instead, which survives in mathml-AF
-%   and keeps MathCAT from merging |1,5| into a single decimal number.
+%   An integer is preceded by a silent invisible separator, which keeps
+%   \mynvmath{MathCAT} from merging |1,5| into a single decimal number.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spinterval_plain_number:n
   {
-    \str_if_eq:eeTF { \str_use:c { l_@@_spinterval_luaset_ #1 _integer_str } }
+    \str_if_eq:eeT { \str_use:c { l_@@_spinterval_luaset_ #1 _integer_str } }
       { true }
-      % keep "a,b" apart in mathml-AF
-      { \MathMLintent { :silent } { \@@_invisible_op: } }
-      { \@@_inner_sep: }
+      { \MathMLintent { :silent } { \c_@@_invisible_sep_int } } % keep "a,b" apart
     \str_use:c { l_@@_spinterval_luaset_ #1 _braced_str }
   }
 %    \end{macrocode}
@@ -14891,7 +14840,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spinterval_value:n}
 %   The internal function \myhlc|\@@_spinterval_value:n| typesets the value of the
 %   endpoint passed in `|#1|' according to its type: |\infty| for infinity; for a number,
-%   \myhlc|\@@_inner_sep:| followed by |\spnum| when \mykey[spinterval]{read-cmd} is
+%   |\spnum| when \mykey[spinterval]{read-cmd} is
 %   |school| and the value is not an integer of at most three digits, or
 %   \myhlc|\@@_spinterval_plain_number:n| otherwise, since |\spnum| reads such an
 %   integer as MathCAT does; and the value as written for any other type.
@@ -14912,7 +14861,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                   { true }
                   { \@@_spinterval_plain_number:n {#1} }
                   {
-                    \@@_inner_sep:
                     \exp_args:NV \spnum \l_@@_spinterval_tmp_tl
                   }
               }
@@ -14928,8 +14876,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   The internal function \myhlc|\@@_spinterval_print:n| typesets the endpoint passed
 %   in `|#1|' with its sign. With \mykey{read-cmd}|=school| a sign |+| or |-| is wrapped, with
 %   its value, in a native |\MathMLintent| with the intent \myhlc|_más:prefix($vp)| or
-%   \myhlc|_menos:prefix($vn)|, the value tagged with |\MathMLarg| and preceded by
-%   \myhlc|\@@_spinterval_inner_sep:n|; an endpoint without sign is typeset through
+%   \myhlc|_menos:prefix($vn)|, the value tagged with |\MathMLarg|;
+%   an endpoint without sign is typeset through
 %   \myhlc|\@@_spinterval_value:n|. With \mykey{read-cmd}|=mathcat| the sign is typeset as is,
 %   followed by the value.
 %    \begin{macrocode}
@@ -14946,8 +14894,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     +
                     \MathMLarg { vp }
                       {
-                        \@@_spinterval_inner_sep:n {#1}
-                          \@@_spinterval_value:n {#1}
+                        \@@_spinterval_value:n {#1}
                       }
                   }
               }
@@ -14958,8 +14905,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                     -
                     \MathMLarg { vn }
                       {
-                        \@@_spinterval_inner_sep:n {#1}
-                          \@@_spinterval_value:n {#1}
+                        \@@_spinterval_value:n {#1}
                       }
                   }
               }
@@ -14978,7 +14924,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   The internal function \myhlc|\@@_spinterval_mathml:| builds the annotated interval
 %   with a native |\MathMLintent| that carries the intent of the whole interval. It
 %   contains the left delimiter silenced, a |\MathMLarg| named |ab| that wraps
-%   \myhlc|\@@_inner_sep:| and a |\MathMLintent| with the intent of the group of
+%   a |\MathMLintent| with the intent of the group of
 %   endpoints, and the right delimiter silenced. The group holds the endpoints |a| and
 %   |b|, each tagged with |\MathMLarg| and typeset by \myhlc|\@@_spinterval_print:n|,
 %   separated by the silenced separator.
@@ -14990,19 +14936,16 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent { :silent } { \l_@@_spinterval_delim_l_tl }
         \MathMLarg { ab }
           {
-            \@@_inner_sep:
             \MathMLintent { \l_@@_spinterval_intent_group_tl }
               {
                 \MathMLarg { a }
                   {
-                    \@@_spinterval_inner_sep:n { a }
-                      \@@_spinterval_print:n { a }
+                    \@@_spinterval_print:n { a }
                   }
                 \MathMLintent { :silent } { \l_@@_spinterval_luaset_sep_str }
                 \MathMLarg { b }
                   {
-                    \@@_spinterval_inner_sep:n { b }
-                      \@@_spinterval_print:n { b }
+                    \@@_spinterval_print:n { b }
                   }
               }
           }
@@ -15316,29 +15259,19 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spfun_name_mathcat:}
 %   For \mykey{read-cmd}|=mathcat| the name is tagged |arg="f"| with a native
-%   |\MathMLarg|, without using the queue. With a subscript or primes,
-%   the inner separator keeps the |arg| on a wrapping |<mrow>|.
+%   |\MathMLarg|, without using the queue.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spfun_name_mathcat:
   {
     \@@_spfun_fname:
-    \bool_lazy_and:nnTF
-      { \str_if_eq_p:Vn \l_@@_geo_luaset_tipo_str { } }
-      { \str_if_eq_p:Vn \l_@@_spfun_luaset_inv_str { false } }
-      { \MathMLarg { \l_@@_spfun_fname_tl } { \@@_spfun_name_plain: } }
-      {
-        \MathMLarg { \l_@@_spfun_fname_tl }
-          { \@@_inner_sep: \@@_spfun_name_plain: }
-      }
+    \MathMLarg { \l_@@_spfun_fname_tl } { \@@_spfun_name_plain: }
   }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_spfun_arg:n}
 %   Tags argument number |#1| with |arg="a<i>"|, named by \myhlc|\@@_spfun_aname:n|.
-%   A single node, which is a letter, a number or a command such as |\alpha|, carries its
-%   |arg| directly; any other argument starts with the inner separator, which
-%   forces an |<mrow>| to hold the |arg|. An argument that is itself a call,
+%   An argument that is itself a call,
 %   such as |g(x)| or |g^{-1}(y)|, is typeset by \myhlc|\@@_spfun_nested:n|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spfun_arg:n
@@ -15346,22 +15279,11 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_spfun_aname:n {#1}
     \str_set_eq:Nc \l_@@_spfun_tmp_str
       { l_@@_spfun_luaset_simple_ #1 _str }
-    \str_case:VnF \l_@@_spfun_tmp_str
+    \MathMLarg { \l_@@_spfun_aname_tl }
       {
-        { true }
-          {
-            \MathMLarg { \l_@@_spfun_aname_tl }
-              { \tl_use:c { l_@@_spfun_luaset_arg_ #1 _tl } }
-          }
-        { call }
-          {
-            \MathMLarg { \l_@@_spfun_aname_tl }
-              { \@@_inner_sep: \@@_spfun_nested:n {#1} }
-          }
-      }
-      {
-        \MathMLarg { \l_@@_spfun_aname_tl }
-          { \@@_inner_sep: \tl_use:c { l_@@_spfun_luaset_arg_ #1 _tl } }
+        \str_if_eq:VnTF \l_@@_spfun_tmp_str { call }
+          { \@@_spfun_nested:n {#1} }
+          { \tl_use:c { l_@@_spfun_luaset_arg_ #1 _tl } }
       }
   }
 %    \end{macrocode}
@@ -15458,7 +15380,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \@@_spfun_name_plain:
             \int_compare:nNnF { \l_@@_spfun_nargs_int } = { 0 }
               {
@@ -15472,8 +15393,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spfun_set_intent:
         \MathMLintent { \l_@@_spfun_intent_arg_tl }
           {
-            \int_compare:nNnT { \l_@@_spfun_nargs_int } = { 0 }
-              { \@@_inner_sep: }
             \str_if_eq:VnTF \l_@@_spfun_mode_str { school }
               { \@@_spfun_name_school: }
               { \@@_spfun_name_mathcat: }
@@ -15772,7 +15691,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \bool_if:NTF \l_@@_spfuncomp_silent_bool
       {
         \MathMLintent { _- }
-          { \@@_inner_sep: \@@_spfuncomp_plain: }
+          { \@@_spfuncomp_plain: }
       }
       {
         \str_if_eq:VnTF \l_@@_spfuncomp_luaset_apply_str { true }
@@ -15793,11 +15712,10 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \MathMLintent { \l_@@_spfun_call_tl }
                   {
                     \MathMLarg { c }
-                      { \@@_inner_sep: \@@_spfuncomp_group: }
+                      { \@@_spfuncomp_group: }
                     \MathMLintent { :silent } { \lparen }
                     \MathMLarg { l }
                       {
-                        \@@_inner_sep:
                         \MathMLintent
                           { _coma:infix ( \l_@@_spfun_refs_tl ) }
                           { \@@_spfun_args: }
@@ -15811,7 +15729,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \MathMLintent { \l_@@_spfun_call_tl }
                   {
                     \MathMLarg { c }
-                      { \@@_inner_sep: \@@_spfuncomp_group: }
+                      { \@@_spfuncomp_group: }
                     \MathMLintent { :silent } { \lparen }
                     \@@_spfun_args:
                     \MathMLintent { :silent } { \rparen }
@@ -15970,17 +15888,14 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spdom_name:}
 %   Tags the name with |arg="f"| through a native |\MathMLarg|; inside it, a
-%   native |\MathMLintent| gives the name its literal |intent|. Both groups
-%   start with the inner separator, so each one gets its own |<mrow>| even
-%   when the name is a single node.
+%   native |\MathMLintent| gives the name its literal |intent|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdom_name:
   {
     \MathMLarg { f }
       {
-        \@@_inner_sep:
         \MathMLintent { _ \l_@@_geo_luaset_intent_str - }
-          { \@@_inner_sep: \@@_spfun_name_plain: }
+          { \@@_spfun_name_plain: }
       }
   }
 %    \end{macrocode}
@@ -15998,7 +15913,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \operatorname { \l_@@_spdom_op_tl }
             \lparen \@@_spfun_name_plain: \rparen
           }
@@ -16291,16 +16205,14 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spabs_mathml:n}
 %   The function \myhlc|\@@_spabs_mathml:n| prints the absolute value of `|#1|'
 %   inside one native |\MathMLintent|, preceded by the outer ghost
-%   \myhlc|\@@_invisible_sep:| and followed by the inner ghost
-%   \myhlc|\@@_inner_sep:|. With \mykey{silent}|=true| the
+%   \myhlc|\@@_invisible_sep:|. With \mykey{silent}|=true| the
 %   intent is `\myhlc|_-|'; with \mykey{read-arg} given it is
 %   \myhlc|_|\mymeta{read-arg}|:nofix|; otherwise it is \myhlc|_valor-absoluto($x)|. In this
 %   last case, when \myhlc|\@@_spabs_set_close:n| sets the closing, a native
 %   |\MathMLintent| with the literal intent \myhlc|_fin-del-valor-absoluto| follows the bars
 %   as a sibling, holding only an invisible character, and the outer ghost is
 %   omitted because the formula already has two top-level nodes. The closing
-%   is a single node because \mynvmath{MathCAT} crashes when an |<mrow>| holds
-%   an invisible |<mo>| followed by an invisible |<mi>|.
+%   is a single node.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spabs_mathml:n
   {
@@ -16309,7 +16221,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { _- }
           {
-            \l_@@_spabs_delim_l_tl \@@_inner_sep: #1
+            \l_@@_spabs_delim_l_tl #1
               \l_@@_spabs_delim_r_tl
           }
       }
@@ -16321,20 +16233,20 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent { _valor-absoluto($x) }
               {
                 \l_@@_spabs_delim_l_tl
-                \MathMLarg { x } { \@@_inner_sep: #1 }
+                \MathMLarg { x } { #1 }
                 \l_@@_spabs_delim_r_tl
               }
             \bool_if:NT \l_@@_spabs_close_bool
               {
                 \MathMLintent { _fin-del-valor-absoluto }
-                  { \@@_invisible_op: }
+                  { \c_@@_invisible_sep_int }
               }
           }
           {
             \@@_invisible_sep:
             \MathMLintent { _ \tl_use:N \l_@@_spabs_read_arg_tl :nofix }
               {
-                \l_@@_spabs_delim_l_tl \@@_inner_sep: #1
+                \l_@@_spabs_delim_l_tl #1
                   \l_@@_spabs_delim_r_tl
               }
           }
@@ -16455,7 +16367,6 @@ spmmli-tool -o -p build/ ejemplo.tex
               }
               {
                 {
-                  \@@_inner_sep:
                   \MathMLarg { \l_@@_mathmlarg_point_ref_tl }
                     {
                       {
@@ -16489,7 +16400,6 @@ spmmli-tool -o -p build/ ejemplo.tex
               }
               {
                 {
-                  \@@_inner_sep:
                   \MathMLarg { \l_@@_mathmlarg_point_ref_tl }
                     {
                       {
@@ -16684,7 +16594,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spPoint_mathml:n {#2}
         \tl_if_novalue:nF {#3}
           {
-            \MathMLintent { :silent } { \@@_invisible_op: } % prevent "por"
+            \MathMLintent { :silent } { \c_@@_invisible_sep_int } % prevent "por"
             \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
             \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
             \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
@@ -16703,14 +16613,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   and then wraps \myhlc|\@@_mathmlarg_point:nnn|, which parses `|#1|', tags it
 %   |arg="pt"| and silences a subscript or prime, inside a native
 %   |\MathMLintent| carrying \myhlc|\l_@@_spPoint_intent_arg_tl| as the concept
-%   |intent|. Inside that group it calls \myhlc|\@@_inner_sep:| first.
+%   |intent|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spPoint_mathml:n
   {
     \@@_invisible_sep:
     \MathMLintent { \l_@@_spPoint_intent_arg_tl }
       {
-        \@@_inner_sep:
         \@@_mathmlarg_point:nnn { pt } { spPoint } {#1}
       }
   }
@@ -16887,7 +16796,7 @@ spmmli-tool -o -p build/ ejemplo.tex
       { \MathMLintent { :silent } { \equal } }
       { \equal } % vector notation =( , )
         % prevent "intervalo"
-        \MathMLintent { :silent } { \@@_invisible_op: }
+        \MathMLintent { :silent } { \c_@@_invisible_sep_int }
         \tl_set:Nn \l_@@_spcoord_raw_arg_tl {#3}
         \@@_luafun_spcoord_parse_and_set:n { \exp_not:n {#3} }
         \str_if_eq:VnT \l_@@_spcoord_luaset_error_str { true }
@@ -16959,7 +16868,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \@@_invisible_sep:
                     \MathMLintent { \l_@@_spvec_intent_arg_tl }
                       {
-                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_spvec_kv_tl }
                         {
@@ -16981,7 +16889,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \@@_invisible_sep:
                     \MathMLintent { \l_@@_spvec_intent_arg_tl }
                       {
-                        \@@_inner_sep:
                         \vec
                           {
                             \bool_if:NT \l_@@_spvec_autofit_bool
@@ -17006,7 +16913,6 @@ spmmli-tool -o -p build/ ejemplo.tex
             \@@_invisible_sep:
             \MathMLintent { \l_@@_spvec_intent_arg_tl }
               {
-                \@@_inner_sep:
                 \@@_luafun_mrow_intent_arg:nn
                   { } { \l_@@_spvec_kv_tl }
                 {
@@ -17067,7 +16973,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { \l_@@_spvec_intent_arg_tl }
           {
-            \@@_inner_sep:
             \overrightarrow
               {
                 \int_zero:N \l_@@_spvec_pt_idx_int
@@ -17304,7 +17209,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                       }
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
-                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_sprecta_kv_tl }
                         {
@@ -17326,7 +17230,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
                         {
-                          \@@_inner_sep:
                           \MathMLarg { pt }
                             {
                               {
@@ -17363,7 +17266,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                       }
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
-                        \@@_inner_sep:
                         \@@_luafun_mrow_intent_arg:nn
                           { } { \l_@@_sprecta_kv_tl }
                         {
@@ -17376,7 +17278,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent { \l_@@_sprecta_intent_arg_tl }
                       {
                         {
-                          \@@_inner_sep:
                           \MathMLarg { pt }
                             {
                               {
@@ -17463,7 +17364,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_invisible_sep:
         \MathMLintent { \l_@@_sprecta_intent_arg_tl }
           {
-            \@@_inner_sep:
             \overleftrightarrow
               {
                 \int_zero:N \l_@@_sprecta_pt_idx_int
@@ -17669,8 +17569,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|_\l_@@_sprayo_read_sty_str|\myhlc|:prefix(refs)|, where the word
 %   |rayo| or |semirrecta| comes from \mykey{read-sty}, with \mykey{prefix}
 %   placed after the leading \myhlc|_| when given. It is applied with a native
-%   |\MathMLintent| wrapping |\overrightarrow|, preceded by
-%   \myhlc|\@@_inner_sep:|. The sequence is walked a second time, calling
+%   |\MathMLintent| wrapping |\overrightarrow|. The sequence is walked a second time, calling
 %   \myhlc|\@@_mathmlarg_point:nnn| once per point with its |pts|$n$ reference
 %   name and the values of \mykey[sprayo]{silent} and \mykey[sprayo]{read-cmd}
 %   looked up under |sprayo|. This call decides |arg| or the literal |intent|
@@ -17714,7 +17613,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_sprayo_intent_arg_tl }
       {
-        \@@_inner_sep:
         \overrightarrow
           {
             \int_zero:N \l_@@_sprayo_pt_idx_int
@@ -17948,8 +17846,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   The internal function \myhlc|\@@_spside_exec:nnn| receives the
 %   short name of the command, |side| or |mside|, in `|#1|' and the
 %   \mymarg{argument} in `|#3|'. It calls
-%   \myhlc|\@@_luafun_geo_parse_and_set:n| to process `|#3|', returning
-%   an \enquote{error} if invalid, then builds \myhlc|\l_@@_spside_intent_tl|.
+%   \myhlc|\@@_luafun_geo_parse_and_set:n| to process `|#3|'. If it
+%   is invalid it returns an \enquote{error} and nothing is printed; otherwise
+%   it builds \myhlc|\l_@@_spside_intent_tl|.
 %
 %   When \mykey{read-arg} is empty, it is set from \mykey{read-sty},
 %   prefixed with `|medida-del-|' for |\spmside|. When \mykey{read-arg}
@@ -17967,7 +17866,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \keys_set:nn { spintent / sp #1 } {#2}
     \@@_luafun_geo_parse_and_set:n { \exp_not:n {#3} }
-    \bool_if:nT
+    \bool_if:nTF
       {
         \str_if_eq_p:Vn \l_@@_geo_luaset_error_str { true } ||
         \str_if_eq_p:Vn \l_@@_geo_luaset_is_name_str { true }
@@ -17976,27 +17875,29 @@ spmmli-tool -o -p build/ ejemplo.tex
         \msg_error:nnee { spintent } { sp #1 -invalid-points }
           { \c_backslash_str sp #1 } { \exp_not:n {#3} }
       }
-    \tl_if_empty:cTF { l_@@_sp #1 _read_arg_tl }
       {
-        \tl_set:Ne \l_@@_spside_intent_tl
-          { \str_use:c { l_@@_sp #1 _read_sty_str } }
-        \str_if_eq:eeT {#1} { mside }
+        \tl_if_empty:cTF { l_@@_sp #1 _read_arg_tl }
           {
-            \tl_put_left:Nn \l_@@_spside_intent_tl { medida-del- }
-          }
-      }
-      {
-        \tl_set:Ne \l_@@_spside_intent_tl
-          { \tl_use:c { l_@@_sp #1 _read_arg_tl } }
-        \bool_if:cT { l_@@_sp #1 _concept_bool }
-          {
+            \tl_set:Ne \l_@@_spside_intent_tl
+              { \str_use:c { l_@@_sp #1 _read_sty_str } }
             \str_if_eq:eeT {#1} { mside }
               {
                 \tl_put_left:Nn \l_@@_spside_intent_tl { medida-del- }
               }
           }
+          {
+            \tl_set:Ne \l_@@_spside_intent_tl
+              { \tl_use:c { l_@@_sp #1 _read_arg_tl } }
+            \bool_if:cT { l_@@_sp #1 _concept_bool }
+              {
+                \str_if_eq:eeT {#1} { mside }
+                  {
+                    \tl_put_left:Nn \l_@@_spside_intent_tl { medida-del- }
+                  }
+              }
+          }
+        \@@_spside_mathml:n {#1}
       }
-    \@@_spside_mathml:n {#1}
   }
 %    \end{macrocode}
 % \end{macro}
@@ -18064,8 +17965,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
       }
 %    \end{macrocode}
-%   It is applied with a native |\MathMLintent|, preceded by
-%   \myhlc|\@@_inner_sep:|. Inside, for |#1=side| the points are wrapped in
+%   It is applied with a native |\MathMLintent|. Inside, for |#1=side| the points are wrapped in
 %   |\overline|; for |#1=mside|, a silent |\operatorname{m}| precedes the
 %   |\overline|-wrapped points when \mykey{print-sym} is |true|, and the points
 %   are typeset bare, without |\overline|, when it is |false|. In every case the
@@ -18078,7 +17978,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep: % (luamml issues #26)
     \MathMLintent { \l_@@_spside_intent_arg_tl }
       {
-        \@@_inner_sep:
         \str_if_eq:eeTF {#1} { side }
           {
             \overline { \@@_spside_points_loop:n {#1} }
@@ -18587,7 +18486,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
         \MathMLintent { \l_@@_spangle_intent_arg_tl }
           {
-            \@@_inner_sep:
             \bool_if:NT \l_@@_spangle_print_sym_now_bool
               {
                 \@@_luafun_mrow_intent_arg:nn
@@ -18891,10 +18789,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \end{macrocode}
 %   It is applied with a single native |\MathMLintent| wrapping
 %   \myhlc|\@@_sparc_print_arc:n| directly, with the same shape as
-%   \myhlc|\@@_spside_mathml:n|, preceded by
-%   \myhlc|\@@_inner_sep:|, a second sibling so the sole
-%   |<mrow>| does not collapse into |<math>|, \mypkg{luamml} issue
-%   \href{https://github.com/latex3/luamml/issues/26}{\#26}. A silent
+%   \myhlc|\@@_spside_mathml:n|. A silent
 %   |\operatorname{m}| always precedes it for |\spmarc|, since there is no
 %   \mykey{print-sym} key here. The sequence is walked a second time,
 %   calling \myhlc|\@@_mathmlarg_point:nnn| once per point with its
@@ -18903,7 +18798,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_sparc_intent_arg_tl }
       {
-        \@@_inner_sep:
         \str_if_eq:eeT {#1} { marc }
           {
             \@@_luafun_mrow_intent_arg:nn
@@ -19166,8 +19060,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spPoly_exec:nn}
 %   Calls \myhlc|\@@_luafun_geo_poly_parse_and_set:n|, reports
-%   |spPoly-invalid-points| on failure, then calls
-%   \myhlc|\@@_spPoly_mathml:|. No |intent| is built here: it needs
+%   |spPoly-invalid-points| on failure, in which case nothing is printed, or
+%   calls \myhlc|\@@_spPoly_mathml:|. No |intent| is built here: it needs
 %   the reference list, which \myhlc|\@@_spPoly_mathml:| builds after
 %   splitting the vertices.
 %
@@ -19177,12 +19071,12 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \keys_set:nn { spintent / spPoly } {#1}
     \@@_luafun_geo_poly_parse_and_set:n { \exp_not:n {#2} }
-    \str_if_eq:VnT \l_@@_geo_luaset_error_str { true }
+    \str_if_eq:VnTF \l_@@_geo_luaset_error_str { true }
       {
         \msg_error:nne { spintent } { spPoly-invalid-points }
           { \exp_not:n {#2} }
       }
-    \@@_spPoly_mathml:
+      { \@@_spPoly_mathml: }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -19190,10 +19084,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spPoly_mathml:}
 %   Builds the reference list with \myhlc|\@@_spPoly_build_refs:| and the
 %   concept |intent| with \myhlc|\@@_spPoly_build_concept:|, then wraps
-%   everything in a single native |\MathMLintent|, preceded by
-%   \myhlc|\@@_inner_sep:|, a second sibling so the sole
-%   |<mrow>| does not collapse into |<math>|, \mypkg{luamml} issue
-%   \href{https://github.com/latex3/luamml/issues/26}{\#26}.
+%   everything in a single native |\MathMLintent|.
 %
 %   The keys \mykey{print-sym} and \mykey{concept}/\mykey{silent} are
 %   independent. The key \mykey{print-sym} only decides whether the glyph
@@ -19210,7 +19101,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_spPoly_build_concept:
     \MathMLintent { \l_@@_spPoly_intent_arg_tl }
       {
-        \@@_inner_sep:
         \bool_if:NT \l_@@_spPoly_print_sym_bool
           {
             \str_if_empty:NF \l_@@_geo_luaset_poly_sym_str
@@ -19908,8 +19798,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   shared |mathml_filter| callback reaches through the |sub| field of the noad.
 %
 %   The function \myhlc|\@@_invisible_sep:| precedes both branches.
-%   It adds a second sibling so that the sole |<mrow>| does not collapse into
-%   |<math>|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spfig_mathml:n
   {
@@ -19919,7 +19807,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spfig_build_simple:n {#1}
         \MathMLintent { \l_@@_spfig_intent_arg_tl }
           {
-            \@@_inner_sep:
             \str_if_eq:eeTF {#1} { Afig } { \@@_mathcal:n { A } }
               { \@@_mathcal:n { P } }
             \tl_if_empty:NF \l_@@_geo_final_print_tl
@@ -19933,7 +19820,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \@@_spfig_build_concept_vertices:n {#1}
         \MathMLintent { \l_@@_spfig_intent_arg_tl }
           {
-            \@@_inner_sep:
             \@@_luafun_mrow_intent_arg:nn
               { } { intent = ":silent" }
             {
@@ -20161,7 +20047,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _- }
               {
-                \@@_inner_sep:
                 \l_@@_sp_rad_diam_letra_tl
                 \c_math_subscript_token
                   {
@@ -20208,7 +20093,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                             \str_use:c { l_@@_sp #1 _sub_index_str }
                           }
                           {
-                            \@@_inner_sep:
                             \l_@@_sp_rad_diam_letra_tl
                             \c_math_subscript_token
                               {
@@ -20257,7 +20141,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                             \str_use:c { l_@@_sp #1 _sub_index_str }
                           }
                           {
-                            \@@_inner_sep:
                             \l_@@_sp_rad_diam_letra_tl
                             \c_math_subscript_token
                               {
@@ -20319,7 +20202,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent
           { _ \l_@@_sp_rad_diam_read_arg_full_tl :nofix }
           {
-            \@@_inner_sep:
             \l_@@_sp_rad_diam_letra_tl
             \c_math_subscript_token
               {
@@ -20866,7 +20748,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { \l_@@_spcirc_connector_arg_tl }
               {
-                \@@_inner_sep:
                 \@@_luafun_mrow_intent_arg:nn { } { intent = ":silent" } \lparen
                 \@@_mathmlarg_point:nnV { pt } { spcirc }
                   \l_@@_geo_luaset_points_clist
@@ -20876,7 +20757,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { \l_@@_spcirc_connector_arg_tl }
               {
-                \@@_inner_sep:
                 \@@_luafun_mrow_intent_arg:nn { } { intent = ":silent" } \lparen
                 \@@_mathmlarg_point:nnV { pt } { spcirc }
                   \l_@@_geo_luaset_points_clist
@@ -20886,7 +20766,6 @@ spmmli-tool -o -p build/ ejemplo.tex
               {
                 \MathMLintent { _- }
                   {
-                    \@@_inner_sep:
                     \@@_spcirc_radio_print:
                   }
               }
@@ -21389,7 +21268,6 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { \l_@@_spcircfig_intent_arg_tl }
       {
-        \@@_inner_sep:
         \@@_luafun_mrow_intent_arg:nn
           { } { intent = ":silent" }
         {
@@ -21606,7 +21484,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \mathcal{V}
             \c_math_subscript_token
               {
@@ -21685,7 +21562,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \l_@@_spVol_sub_index_str
               }
               {
-                \@@_inner_sep:
                 \mathcal{V}
                 \c_math_subscript_token
                   {
@@ -21729,7 +21605,6 @@ spmmli-tool -o -p build/ ejemplo.tex
             \MathMLintent
               { _ \l_@@_spVol_word_tl - \l_@@_spVol_suffix_tl :nofix }
               {
-                \@@_inner_sep:
                 \mathcal{V}
                 \c_math_subscript_token
                   {
@@ -21781,7 +21656,6 @@ spmmli-tool -o -p build/ ejemplo.tex
         \MathMLintent
           { _ \l_@@_spVol_read_arg_full_tl :nofix }
           {
-            \@@_inner_sep:
             \mathcal{V}
             \c_math_subscript_token
               {
@@ -21885,12 +21759,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   Otherwise the \mymarg{argument} is tagged through a native
 %   |\MathMLarg|, |a|, inside |\bar|, and the outer |\MathMLintent|
 %   reads \myhlc|_promedio-de:prefix($a)|. When \mykey{read-arg} is not
-%   empty, its text replaces |promedio-de|. The inner ghost
-%   \myhlc|\@@_inner_sep:| keeps the content of the intent from
-%   collapsing into a single child; a second one inside the
-%   |\MathMLarg| does the same for the argument, whose |arg| attribute
-%   would otherwise be lost when the argument is a single compound
-%   element, such as a letter with a subscript.
+%   empty, its text replaces |promedio-de|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spProm_mathml:n
   {
@@ -21899,7 +21768,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \bar {#1}
           }
       }
@@ -21911,8 +21779,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
         \MathMLintent { _ \l_@@_spProm_intent_tl :prefix($a) }
           {
-            \@@_inner_sep:
-            \bar { \MathMLarg { a } { \@@_inner_sep: #1 } }
+            \bar { \MathMLarg { a } { #1 } }
           }
       }
   }
@@ -22406,15 +22273,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_stat_var_arg:n}
 %   The function \myhlc|\@@_stat_var_arg:n| typesets the value of the key
-%   \mykey{var} of the command `|#1|' as the |\MathMLarg| named |v|. The
-%   function \myhlc|\@@_inner_sep:| goes first in it, so that the |arg| is
-%   kept when the random variable is a sole node.
+%   \mykey{var} of the command `|#1|' as the |\MathMLarg| named |v|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_stat_var_arg:n
   {
     \MathMLarg { v }
       {
-        \@@_inner_sep:
         \tl_use:c { l_@@_ #1 _var_tl }
       }
   }
@@ -22451,8 +22315,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   |\mathrm{E}[X^{2}]| and |\mathrm{E}[X]^{2}| are not heard the same. With
 %   \mykey{silent}|=true|, the whole has the intent `\myhlc|_-|'; with
 %   \mykey{read-arg} given, it has the intent
-%   \myhlc|_|\mymeta{read-arg}|:nofix|, preceded by the inner ghost
-%   \myhlc|\@@_inner_sep:|.
+%   \myhlc|_|\mymeta{read-arg}|:nofix|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_stat_var_mathml:nnn
   {
@@ -22461,7 +22324,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \@@_stat_var_typeset:nn {#1} {#2}
           }
       }
@@ -22474,7 +22336,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
               {
-                \@@_inner_sep:
                 \@@_stat_var_typeset:nn {#1} {#2}
               }
           }
@@ -22487,16 +22348,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   The function \myhlc|\@@_stat_var_sub_mathml:nn| receives the short name
 %   of the command in `|#1|' and the symbol in `|#2|'. It typesets the random
 %   variable as the subscript of the symbol, inside one native |\MathMLintent|
-%   with the intent stored in \myhlc|\l_@@_stat_intent_tl|. The function
-%   \myhlc|\@@_inner_sep:| goes first, because luamml drops the intent from a
-%   sole node that carries a subscript.
+%   with the intent stored in \myhlc|\l_@@_stat_intent_tl|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_stat_var_sub_mathml:nn
   {
     \@@_invisible_sep:
     \MathMLintent { \l_@@_stat_intent_tl }
       {
-        \@@_inner_sep:
         #2
         \c_math_subscript_token { \@@_stat_var_arg:n {#1} }
       }
@@ -22821,7 +22679,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   command in `|#1|', the symbol in `|#2|', the name of the measure in
 %   `|#3|' and the index in `|#4|'. The symbol with its index is always
 %   typeset by \myhlc|\@@_stat_pos_typeset:nn| inside one native
-%   |\MathMLintent|, preceded by the inner ghost \myhlc|\@@_inner_sep:|.
+%   |\MathMLintent|.
 %
 %   With \mykey{silent}|=true|, the intent is `\myhlc|_-|'. With \mykey{read-arg}
 %   given, the intent is \myhlc|_|\mymeta{read-arg}|:nofix|. Otherwise the
@@ -22835,7 +22693,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \@@_stat_pos_typeset:nn {#2} {#4}
           }
       }
@@ -22844,14 +22701,12 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ #3 - #4 :nofix }
               {
-                \@@_inner_sep:
                 \@@_stat_pos_typeset:nn {#2} {#4}
               }
           }
           {
             \MathMLintent { _ \tl_use:c { l_@@_ #1 _read_arg_tl } :nofix }
               {
-                \@@_inner_sep:
                 \@@_stat_pos_typeset:nn {#2} {#4}
               }
           }
@@ -23202,16 +23057,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{variable}[int]
 %   {
 %     \l_@@_spdist_luaset_lhs_str,
-%     \l_@@_spdist_luaset_lhs_composite_str,
 %     \l_@@_spdist_luaset_lhs_school_str,
 %     \l_@@_spdist_luaset_first_str,
-%     \l_@@_spdist_luaset_first_composite_str,
 %     \l_@@_spdist_luaset_first_school_str,
 %     \l_@@_spdist_luaset_second_str,
-%     \l_@@_spdist_luaset_second_composite_str,
 %     \l_@@_spdist_luaset_second_school_str,
 %     \l_@@_spdist_luaset_third_str,
-%     \l_@@_spdist_luaset_third_composite_str,
 %     \l_@@_spdist_luaset_third_school_str,
 %   }
 %   The variable \myhlc|\l_@@_spdist_luaset_lhs_str| stores the random
@@ -23220,24 +23071,18 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   \myhlc|\l_@@_spdist_luaset_third_str| store the first, the second and
 %   the third parameter; with the key \mykey[spdist]{fun}, the variable
 %   \myhlc|\l_@@_spdist_luaset_first_str| stores the point. Their
-%   |_composite_str| variables store |true| when
-%   the value is a sole subscripted, superscripted or radical node. Their
 %   |_school_str| variables store the body of the literal intent of a value
 %   that is a capital letter or a letter with a subscript, such as |X| or
 %   |X-sub-uno|, when \mykey[spdist]{read-cmd} is |school|, and are empty
 %   otherwise.
 %    \begin{macrocode}
 \str_new:N \l_@@_spdist_luaset_lhs_str
-\str_new:N \l_@@_spdist_luaset_lhs_composite_str
 \str_new:N \l_@@_spdist_luaset_lhs_school_str
 \str_new:N \l_@@_spdist_luaset_first_str
-\str_new:N \l_@@_spdist_luaset_first_composite_str
 \str_new:N \l_@@_spdist_luaset_first_school_str
 \str_new:N \l_@@_spdist_luaset_second_str
-\str_new:N \l_@@_spdist_luaset_second_composite_str
 \str_new:N \l_@@_spdist_luaset_second_school_str
 \str_new:N \l_@@_spdist_luaset_third_str
-\str_new:N \l_@@_spdist_luaset_third_composite_str
 \str_new:N \l_@@_spdist_luaset_third_school_str
 %    \end{macrocode}
 % \end{variable}
@@ -23459,26 +23304,17 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   or |third| in `|#1|'. It typesets the stored value. When its
 %   |_school_str| variable is not empty, the value is wrapped in the literal
 %   intent that it holds, so that \mynvmath{NVDA/MathCAT} does not announce a
-%   capital letter and reads the subscript as in \emph{«X sub uno»}. It is
-%   preceded by \myhlc|\@@_inner_sep:| when its |_composite_str| variable is
-%   |true|, so that the group |\MathMLarg| wraps holds two children and keeps
-%   its |arg|.
+%   capital letter and reads the subscript as in \emph{«X sub uno»}.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_value:n
   {
     \str_if_empty:cTF { l_@@_spdist_luaset_ #1 _school_str }
       {
-        \str_if_eq:eeT
-          { \str_use:c { l_@@_spdist_luaset_ #1 _composite_str } } { true }
-          { \@@_inner_sep: }
         \str_use:c { l_@@_spdist_luaset_ #1 _str }
       }
       {
         \MathMLintent { _ \str_use:c { l_@@_spdist_luaset_ #1 _school_str } - }
           {
-            \str_if_eq:eeT
-              { \str_use:c { l_@@_spdist_luaset_ #1 _composite_str } } { true }
-              { \@@_inner_sep: }
             \str_use:c { l_@@_spdist_luaset_ #1 _str }
           }
       }
@@ -23638,9 +23474,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   silent and the elements are read as they are, after the words
 %   |uniforme-discreta-en-el-conjunto|.
 %   When the parameters are degrees of freedom, they are read with the words
-%   |grados-de-libertad| after them. In the subscript,
-%   \myhlc|\@@_inner_sep:| goes first, because luamml drops the intent
-%   from a sole node that carries a subscript.
+%   |grados-de-libertad| after them.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_distribution:
   {
@@ -23693,7 +23527,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                         \rparen
                       }
                       {
-                        \@@_inner_sep:
                         \str_use:N \l_@@_spdist_luaset_name_str
                         \c_math_subscript_token { \@@_spdist_df_arg: }
                       }
@@ -23717,8 +23550,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spdist_df_arg:}
 %   The function \myhlc|\@@_spdist_df_arg:| typesets the degrees of freedom
 %   as an |\MathMLarg| named |gl| that holds a |:postfix| intent with the
-%   words |grados-de-libertad|. The function \myhlc|\@@_inner_sep:| goes
-%   first in it, so that the intent is kept when the parameter is a sole node.
+%   words |grados-de-libertad|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_df_arg:
   {
@@ -23726,7 +23558,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _grados-de-libertad:postfix($z) }
           {
-            \@@_inner_sep:
             \@@_spdist_params:n { z }
           }
       }
@@ -23742,8 +23573,6 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   variable, it is the subscript of the name, |F_X(x)|, and the name has the
 %   |:prefix| intent made from \myhlc|\l_@@_spdist_luaset_head_str| and
 %   |-de|, so that it is read as \emph{«función de distribución de X en x»}.
-%   In that case \myhlc|\@@_inner_sep:| goes first, because luamml drops the
-%   intent from a sole node that carries a subscript.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spdist_function:
   {
@@ -23759,7 +23588,6 @@ spmmli-tool -o -p build/ ejemplo.tex
               {
                 \MathMLintent { _ \l_@@_spdist_luaset_head_str -de:prefix($v) }
                   {
-                    \@@_inner_sep:
                     \str_use:N \l_@@_spdist_luaset_name_str
                     \c_math_subscript_token
                       { \MathMLarg { v } { \@@_spdist_value:n { lhs } } }
@@ -24281,7 +24109,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \bool_if:NTF \l_@@_spPval_use_dfrac_bool
               { \dfrac {#1} {#2} }
               { \frac  {#1} {#2} }
@@ -24290,7 +24117,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _de:infix($num,$denom) }
           {
-            \@@_inner_sep:
             \bool_if:NTF \l_@@_spPval_use_dfrac_bool
               {
                 \dfrac { \MathMLarg { num } {#1} } { \MathMLarg { denom } {#2} }
@@ -24481,8 +24307,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spProb_mathml:}
 %   The function \myhlc|\@@_spProb_mathml:| prints |P(|\mymeta{content}|)| inside one native
-%   |\MathMLintent|, preceded by the outer ghost \myhlc|\@@_invisible_sep:| and the inner ghost
-%   \myhlc|\@@_inner_sep:|.
+%   |\MathMLintent|, preceded by the outer ghost \myhlc|\@@_invisible_sep:|.
 %
 %   With \mykey{silent}|=true|, the intent is `\myhlc|_-|'. With \mykey{read-arg}
 %   given, the intent is \myhlc|_|\mymeta{read-arg}|:nofix|. Otherwise the
@@ -24499,7 +24324,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             P \lparen \@@_spProb_content: \rparen
           }
       }
@@ -24510,12 +24334,11 @@ spmmli-tool -o -p build/ ejemplo.tex
               {
                 \MathMLintent { _probabilidad-de:prefix($a) }
                   {
-                    \@@_inner_sep:
                     P
                     \lparen
                       \MathMLarg { a }
                         {
-                          \@@_inner_sep: \@@_spProb_event:N
+                          \@@_spProb_event:N
                             \l_@@_spProb_luaset_a_str
                         }
                     \rparen
@@ -24524,7 +24347,6 @@ spmmli-tool -o -p build/ ejemplo.tex
               {
                 \MathMLintent { _probabilidad-de:prefix($p) }
                   {
-                    \@@_inner_sep:
                     P
                     \lparen
                       \MathMLarg { p }
@@ -24537,17 +24359,16 @@ spmmli-tool -o -p build/ ejemplo.tex
                               :infix($a,$b)
                             }
                             {
-                              \@@_inner_sep:
                               \MathMLarg { a }
                                 {
-                                  \@@_inner_sep: \@@_spProb_event:N
+                                  \@@_spProb_event:N
                                     \l_@@_spProb_luaset_a_str
                                 }
                               \str_case:Vn \l_@@_spProb_luaset_op_str
                                 { { cap } { \cap } { cup } { \cup } { mid } { \mid } }
                               \MathMLarg { b }
                                 {
-                                  \@@_inner_sep: \@@_spProb_event:N
+                                  \@@_spProb_event:N
                                     \l_@@_spProb_luaset_b_str
                                 }
                             }
@@ -24559,7 +24380,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ \tl_use:N \l_@@_spProb_read_arg_tl :nofix }
               {
-                \@@_inner_sep:
                 P \lparen \@@_spProb_content: \rparen
               }
           }
@@ -24784,8 +24604,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spcomp_mathml:n}
 %   The function \myhlc|\@@_spcomp_mathml:n| prints the complement of the
 %   event `|#1|' inside one native |\MathMLintent|, preceded by the outer
-%   ghost \myhlc|\@@_invisible_sep:| and by the inner ghost
-%   \myhlc|\@@_inner_sep:|. With \mykey{silent}%
+%   ghost \myhlc|\@@_invisible_sep:|. With \mykey{silent}%
 %   |=true| the intent is `\myhlc|_-|'; with \mykey{read-arg} given it is
 %   \myhlc|_|\mymeta{read-arg}|:nofix|; otherwise it is
 %   \myhlc|_complemento-de:prefix($a)| with the event tagged as |a|; when the
@@ -24800,7 +24619,6 @@ spmmli-tool -o -p build/ ejemplo.tex
       {
         \MathMLintent { _- }
           {
-            \@@_inner_sep:
             \@@_spcomp_typeset:n { \@@_spcomp_event:n {#1} }
           }
       }
@@ -24816,7 +24634,6 @@ spmmli-tool -o -p build/ ejemplo.tex
                   { _complemento-de:prefix($a) }
               }
               {
-                \@@_inner_sep:
                 \@@_spcomp_typeset:n
                   {
                     \MathMLarg { a }
@@ -24827,7 +24644,6 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _ \tl_use:N \l_@@_spcomp_read_arg_tl :nofix }
               {
-                \@@_inner_sep:
                 \@@_spcomp_typeset:n { \@@_spcomp_event:n {#1} }
               }
           }
@@ -25166,8 +24982,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   }
 %   The functions \myhlc|\@@_spcomb_arg:nn|, \myhlc|\@@_spcomb_sep:| and
 %   \myhlc|\@@_spcomb_last:n| are the places where the symbol is annotated.
-%   They are set locally to the annotated versions, which use an |\MathMLarg| with the
-%   inner ghost, a silent comma, and a last multiplicity that carries the
+%   They are set locally to the annotated versions, which use an |\MathMLarg|,
+%   a silent comma, and a last multiplicity that carries the
 %   intent \myhlc|_y-:prefix($l)| so that it reads \emph{\enquote{y 4}}, or to the plain
 %   ones, the content alone and a plain comma, so that the same function
 %   \myhlc|\@@_spcomb_symbol:| prints the symbol in both cases.
@@ -25177,7 +24993,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_spcomb_arg_ann:nn
   {
-    \MathMLarg {#1} { \@@_inner_sep: #2 }
+    \MathMLarg {#1} { #2 }
   }
 \cs_new_protected:Nn \@@_spcomb_arg_plain:nn
   {
@@ -25202,7 +25018,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 \cs_new_protected:Nn \@@_spcomb_last_ann:n
   {
     \MathMLintent { _y-:prefix($l) }
-      { \@@_inner_sep: \MathMLarg { l } { \@@_inner_sep: #1 } }
+      { \MathMLarg { l } { #1 } }
   }
 \cs_new_protected:Nn \@@_spcomb_last_plain:n
   {
@@ -25298,8 +25114,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 %
 % \begin{macro}[int]{\@@_spcomb_mathml:}
 %   The function \myhlc|\@@_spcomb_mathml:| prints the symbol inside one native
-%   |\MathMLintent|, preceded by the outer ghost \myhlc|\@@_invisible_sep:|
-%   and by the inner ghost \myhlc|\@@_inner_sep:|.
+%   |\MathMLintent|, preceded by the outer ghost \myhlc|\@@_invisible_sep:|.
 %
 %   With \mykey{silent}|=true| the intent is `\myhlc|_-|'. With \mykey{read-arg} given it is
 %   \myhlc|_|\mymeta{read-arg}|:nofix|. Otherwise the intent of the whole symbol is the concept
@@ -25322,7 +25137,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \cs_set_eq:NN \@@_spcomb_psep: \@@_spcomb_psep_plain:
         \cs_set_eq:NN \@@_spcomb_last:n \@@_spcomb_last_plain:n
         \MathMLintent { _- }
-          { \@@_inner_sep: \@@_spcomb_symbol: }
+          { \@@_spcomb_symbol: }
       }
       {
         \tl_if_empty:NTF \l_@@_spcomb_read_arg_tl
@@ -25338,11 +25153,10 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent
                       { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                       {
-                        \@@_inner_sep:
                         \MathMLarg { c }
                           {
                             \MathMLintent { _elementos:postfix($n) }
-                              { \@@_inner_sep: \@@_spcomb_symbol: }
+                              { \@@_spcomb_symbol: }
                           }
                       }
                   }
@@ -25351,17 +25165,16 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \bool_if:NTF \l_@@_spcomb_use_binom_bool
                       {
                         \MathMLintent { _sobre:infix($n,$k) }
-                          { \@@_inner_sep: \@@_spcomb_symbol: }
+                          { \@@_spcomb_symbol: }
                       }
                       {
                         \MathMLintent
                           { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                           {
-                            \@@_inner_sep:
                             \MathMLarg { c }
                               {
                                 \MathMLintent { _elementos-tomados-de-a:infix($n,$k) }
-                                  { \@@_inner_sep: \@@_spcomb_symbol: }
+                                  { \@@_spcomb_symbol: }
                               }
                           }
                       }
@@ -25371,11 +25184,10 @@ spmmli-tool -o -p build/ ejemplo.tex
                     \MathMLintent
                       { _ \tl_use:N \l_@@_spcomb_concept_tl -de:prefix($c) }
                       {
-                        \@@_inner_sep:
                         \MathMLarg { c }
                           {
                             \MathMLintent { _elementos-con-repeticiones:infix($n,$m) }
-                              { \@@_inner_sep: \@@_spcomb_symbol: }
+                              { \@@_spcomb_symbol: }
                           }
                       }
                   }
@@ -25387,7 +25199,7 @@ spmmli-tool -o -p build/ ejemplo.tex
             \cs_set_eq:NN \@@_spcomb_psep: \@@_spcomb_psep_plain:
             \cs_set_eq:NN \@@_spcomb_last:n \@@_spcomb_last_plain:n
             \MathMLintent { _ \tl_use:N \l_@@_spcomb_read_arg_tl :nofix }
-              { \@@_inner_sep: \@@_spcomb_symbol: }
+              { \@@_spcomb_symbol: }
           }
       }
   }
@@ -25570,8 +25382,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spfact_mathml:n}
 %   The function \myhlc|\@@_spfact_mathml:n| prints the factorial of `|#1|'
 %   inside one native |\MathMLintent|, preceded by the outer ghost
-%   \myhlc|\@@_invisible_sep:| and followed by the inner ghost
-%   \myhlc|\@@_inner_sep:|. With \mykey{silent}|=true| the intent is `\myhlc|_-|';
+%   \myhlc|\@@_invisible_sep:|. With \mykey{silent}|=true| the intent is `\myhlc|_-|';
 %   with \mykey{read-arg} given it is \myhlc|_|\mymeta{read-arg}|:nofix|;
 %   otherwise it is \myhlc|_factorial-de:prefix($n)|.
 %    \begin{macrocode}
@@ -25579,20 +25390,19 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \@@_invisible_sep:
     \bool_if:NTF \l_@@_spfact_silent_bool
-      { \MathMLintent { _- } { \@@_inner_sep: #1 \mathexclam } }
+      { \MathMLintent { _- } { #1 \mathexclam } }
       {
         \tl_if_empty:NTF \l_@@_spfact_read_arg_tl
           {
             \MathMLintent { _factorial-de:prefix($n) }
               {
-                \@@_inner_sep:
-                \MathMLarg { n } { \@@_inner_sep: #1 }
+                \MathMLarg { n } { #1 }
                 \mathexclam
               }
           }
           {
             \MathMLintent { _ \tl_use:N \l_@@_spfact_read_arg_tl :nofix }
-              { \@@_inner_sep: #1 \mathexclam }
+              { #1 \mathexclam }
           }
       }
   }
@@ -25928,6 +25738,67 @@ end, "spintent.wrap_mrow_intent")
 luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
     "spintent.wrap_mrow_intent", "before", "luamml.to_mathml")
 
+-- Si el contenido de \MathMLintent o \MathMLarg es solo un \overline o un
+-- \underline, luamml (hasta 0.10.0) guarda la anotacion en el nucleo del noad:
+-- el atributo queda en lo que esta bajo la barra y no en el <mover>, y
+-- \spProb{\overline{A}} se leeria "probabilidad de a". Aqui la anotacion pasa
+-- del nucleo al noad. Una anotacion hecha dentro de la barra esta en la lista
+-- del nucleo, no en el nucleo mismo, y no se toca.
+local spintent_bar_noads = {}
+for number, name in pairs(node.subtypes("noad")) do
+    if name == "over" or name == "under" then
+        spintent_bar_noads[number] = true
+    end
+end
+
+local spintent_lift_list
+
+local function spintent_lift_field(field, properties)
+    if field and field.id == spintent_sub_mlist_t then
+        spintent_lift_list(field.head, properties)
+    end
+end
+
+function spintent_lift_list(head, properties)
+    for n in node.traverse(head) do
+        local id = n.id
+        if id == spintent_noad_t and spintent_bar_noads[n.subtype] then
+            local p = n.nucleus and properties[n.nucleus]
+            if p and p.mathml_filter then
+                local own = properties[n] or {}
+                own.mathml_filter = p.mathml_filter
+                p.mathml_filter   = nil
+                properties[n]     = own
+            end
+        end
+        if id == spintent_fraction_t then
+            spintent_lift_field(n.num, properties)
+            spintent_lift_field(n.denom, properties)
+        elseif id == spintent_choice_t then
+            spintent_lift_list(n.display, properties)
+            spintent_lift_list(n.text, properties)
+            spintent_lift_list(n.script, properties)
+            spintent_lift_list(n.scriptscript, properties)
+        elseif id == spintent_noad_t or id == spintent_radical_t
+            or id == spintent_accent_t then
+            spintent_lift_field(n.nucleus, properties)
+            spintent_lift_field(n.sub, properties)
+            spintent_lift_field(n.sup, properties)
+            if id == spintent_radical_t then
+                spintent_lift_field(n.degree, properties)
+            end
+        end
+    end
+end
+
+luatexbase.add_to_callback("pre_mlist_to_hlist_filter", function(mlist)
+    spintent_lift_list(mlist, node.get_properties_table())
+    return true
+end, "spintent.lift_bar_intent")
+
+luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
+    "spintent.lift_bar_intent", "before", "luamml.to_mathml")
+
 -- Recibe "true"/"false" desde expl3, una sola vez, justo despues de
 -- cargar el modulo -- activa/desactiva la marca sptmp="inner"/"outer"
 -- en las dos funciones fantasma.
@@ -25937,9 +25808,8 @@ register_tex_cmd("luafun_set_debug_ghost", function(state)
     spintent_debug_ghost = (state == "true")
 end, { "string" })
 
--- Reemplaza \c__spintent_invisible_sep_int cuando se usa junto a
--- \MathMLintent nativo (necesita un segundo hermano para no
--- colapsar). Se auto-anota con su propio mathml_filter al
+-- Reemplaza \c__spintent_invisible_sep_int en los pocos lugares donde
+-- un \MathMLintent nativo necesita un segundo hermano. Se auto-anota con su propio mathml_filter al
 -- crearse -- por eso la recursión de wrap_mrow_intent_arg lo
 -- reconoce como "ya reclamado" y lo salta, en vez de confundirlo
 -- con un objetivo libre de la cola. A diferencia del fantasma
@@ -26002,10 +25872,8 @@ register_tex_cmd("luafun_pause_sep", function()
 end, {})
 
 -- \__spintent_invisible_sep: (fantasma exterior, <mo intent=":silent">).
--- Necesario cuando el resultado anotado es el único elemento de
--- nivel superior de la fórmula: sin un segundo hermano, to_math
--- renombra el <mrow> resultante directamente a <math intent=...>
--- en vez de dejarlo como hijo (luamml issue #26).
+-- Necesario solo en align y gather, cuando el resultado anotado es lo
+-- único de la celda: sin un segundo hermano, MathCAT lee "punto de a".
 local spintent_ghost_injected = false
 
 register_tex_cmd("luafun_invisible_sep", function()
@@ -26090,37 +25958,9 @@ register_tex_cmd("luafun_spdsym_two_dots", function()
     node.write(noad)
 end, {})
 
--- \__spintent_invisible_op: escribe <mo>U+2063</mo>, siempre dentro de un
--- \MathMLintent. Imprime lo mismo que \c__spintent_invisible_sep_int, un
--- ord vacio, pero ese sale como <mi>, y MathCAT (hasta 0.7.9-rc.1) lo cambia
--- a <mo> y borra el primer elemento de la fila si es invisible, en vez del
--- anterior: pierde el elemento que sigue. Con mathml_core, luamml volveria
--- a escribir <mi>. Contenido real de la formula: sin marca sptmp.
-register_tex_cmd("luafun_invisible_op", function()
-    local kernel = node.new("math_char")
-    kernel.char  = 0x2063
-    kernel.fam   = 0
-    local noad   = node.new("noad")
-    noad.subtype = 0   -- noad_ord
-    noad.nucleus = kernel
-
-    local properties = node.get_properties_table()
-    local p = properties[kernel] or {}
-    p.mathml_table = {
-        [0]         = "mo",
-        "\u{2063}",
-        mathvariant = "normal",
-        [":nodes"]  = { kernel },
-    }
-    properties[kernel] = p
-
-    node.write(noad)
-end, {})
-
 -- Marca el fantasma exterior como ya colocado, sin escribirlo: lo usa
 -- \spmQ para que \spnZ no lo escriba dentro de la fraccion y los
--- comandos siguientes de la formula se comporten como antes, y tambien
--- \spmcd y \spmcm con sus argumentos.
+-- comandos siguientes de la formula se comporten como antes.
 register_tex_cmd("luafun_invisible_sep_mark", function()
     spintent_ghost_injected = true
 end, {})
@@ -28460,7 +28300,7 @@ local function spintent_spcoord_tall(value)
     return "none"
 end
 
-local function spintent_spcoord_classify_base(part)
+local function spintent_spcoord_classify(part)
     local sign, rest = "", part
     local first = s_sub(part, 1, 1)
     if first == "+" or first == "-" then
@@ -28481,20 +28321,6 @@ local function spintent_spcoord_classify_base(part)
     end
 
     return sign, "raw", rest, "none"
-end
-
--- Un valor "raw" que es un solo nodo con subíndice, potencia o raíz
--- (x_{1}, a^{2}, \sqrt{2}) pierde el arg de \MathMLarg en luamml: se
--- avisa con una quinta salida para que TeX le agregue un segundo hijo.
-local function spintent_spcoord_classify(part)
-    local sign, type_, value, has_frac = spintent_spcoord_classify_base(part)
-    local comp = "false"
-    if type_ == "raw"
-        and not s_match(value, "^\\d?frac%f[%A]")
-        and (s_match(value, "[_^]") or s_match(value, "\\sqrt")) then
-        comp = "true"
-    end
-    return sign, type_, value, has_frac, comp
 end
 
 -- profundidad final de llaves y posiciones de ";" y "," a profundidad 0
@@ -28530,12 +28356,10 @@ local function spintent_spcoord_set_error()
     spintent_set_macro("spcoord_luaset_x_type_str",     "")
     spintent_set_macro("spcoord_luaset_x_value_str",    "")
     spintent_set_macro("spcoord_luaset_x_has_frac_str", "")
-    spintent_set_macro("spcoord_luaset_x_composite_str", "")
     spintent_set_macro("spcoord_luaset_y_sign_str",     "")
     spintent_set_macro("spcoord_luaset_y_type_str",     "")
     spintent_set_macro("spcoord_luaset_y_value_str",    "")
     spintent_set_macro("spcoord_luaset_y_has_frac_str", "")
-    spintent_set_macro("spcoord_luaset_y_composite_str", "")
 end
 
 register_tex_cmd("luafun_spcoord_parse_and_set", function(raw_content)
@@ -28569,8 +28393,8 @@ register_tex_cmd("luafun_spcoord_parse_and_set", function(raw_content)
         return
     end
 
-    local x_sign, x_type, x_value, x_has_frac, x_comp = spintent_spcoord_classify(x_raw)
-    local y_sign, y_type, y_value, y_has_frac, y_comp = spintent_spcoord_classify(y_raw)
+    local x_sign, x_type, x_value, x_has_frac = spintent_spcoord_classify(x_raw)
+    local y_sign, y_type, y_value, y_has_frac = spintent_spcoord_classify(y_raw)
 
     spintent_set_macro("spcoord_luaset_error_str", "false")
     spintent_set_macro("spcoord_luaset_sep_str",   sep_char)
@@ -28579,13 +28403,11 @@ register_tex_cmd("luafun_spcoord_parse_and_set", function(raw_content)
     spintent_set_macro("spcoord_luaset_x_type_str",     x_type)
     spintent_set_macro("spcoord_luaset_x_value_str",    x_value)
     spintent_set_macro("spcoord_luaset_x_has_frac_str", x_has_frac)
-    spintent_set_macro("spcoord_luaset_x_composite_str", x_comp)
 
     spintent_set_macro("spcoord_luaset_y_sign_str",     y_sign)
     spintent_set_macro("spcoord_luaset_y_type_str",     y_type)
     spintent_set_macro("spcoord_luaset_y_value_str",    y_value)
     spintent_set_macro("spcoord_luaset_y_has_frac_str", y_has_frac)
-    spintent_set_macro("spcoord_luaset_y_composite_str", y_comp)
 end, { "string" })
 
 -- Distribuciones de probabilidad
@@ -28632,9 +28454,8 @@ local spintent_dist_digits = {
 
 local spintent_dist_fields = {
     "kind", "family", "df", "name", "head", "mid", "sep", "std", "nparam",
-    "plural", "lhs", "lhs_composite", "lhs_school", "first",
-    "first_composite", "first_school", "second", "second_composite",
-    "second_school", "third", "third_composite", "third_school",
+    "plural", "lhs", "lhs_school", "first", "first_school", "second",
+    "second_school", "third", "third_school",
 }
 
 local function spintent_dist_error(code)
@@ -28642,25 +28463,6 @@ local function spintent_dist_error(code)
     for _, k in ipairs(spintent_dist_fields) do
         spintent_set_macro("spdist_luaset_" .. k .. "_str", "")
     end
-end
-
-local spintent_dist_structured = {
-    sqrt = true, frac = true, dfrac = true, tfrac = true, binom = true,
-    bar = true, hat = true, tilde = true, vec = true, dot = true,
-    ddot = true, overline = true, underline = true, widehat = true,
-    widetilde = true,
-}
-
-local function spintent_dist_composite(v)
-    if s_match(v, "[_^]") then
-        return "true"
-    end
-    for name in s_gmatch(v, "\\(%a+)") do
-        if spintent_dist_structured[name] then
-            return "true"
-        end
-    end
-    return "false"
 end
 
 -- intent literal de una letra con "mayúscula" o con subíndice: devuelve
@@ -28776,10 +28578,8 @@ local function spintent_dist_fun(var, dist, print_sty, read_sty, mode, raw, fun)
     spintent_set_macro("spdist_luaset_nparam_str", "1")
     spintent_set_macro("spdist_luaset_plural_str", "false")
     spintent_set_macro("spdist_luaset_lhs_str", var)
-    spintent_set_macro("spdist_luaset_lhs_composite_str", spintent_dist_composite(var))
     spintent_set_macro("spdist_luaset_lhs_school_str", spintent_dist_school(var, mode))
     spintent_set_macro("spdist_luaset_first_str", raw)
-    spintent_set_macro("spdist_luaset_first_composite_str", spintent_dist_composite(raw))
     spintent_set_macro("spdist_luaset_first_school_str", spintent_dist_school(raw, mode))
 end
 
@@ -28885,13 +28685,10 @@ register_tex_cmd("luafun_spdist_parse_and_set",
     spintent_set_macro("spdist_luaset_plural_str",
         #lhs_commas > 0 and "true" or "false")
     spintent_set_macro("spdist_luaset_lhs_str", var)
-    spintent_set_macro("spdist_luaset_lhs_composite_str", spintent_dist_composite(var))
     spintent_set_macro("spdist_luaset_lhs_school_str", spintent_dist_school(var, mode))
     for i, field in ipairs({ "first", "second", "third" }) do
         local p = params[i] or ""
         spintent_set_macro("spdist_luaset_" .. field .. "_str", p)
-        spintent_set_macro("spdist_luaset_" .. field .. "_composite_str",
-            p == "" and "" or spintent_dist_composite(p))
         spintent_set_macro("spdist_luaset_" .. field .. "_school_str",
             p == "" and "" or spintent_dist_school(p, mode))
     end
@@ -28905,7 +28702,7 @@ end, { "string", "string", "string", "string", "string", "string", "string" })
 local spintent_interval_left_open  = { ["("] = true,  ["["] = false, ["]"] = true }
 local spintent_interval_right_open = { [")"] = true,  ["]"] = false, ["["] = true }
 
-local spintent_interval_keys_end = { "sign", "type", "value", "inf", "tall", "composite", "integer", "short", "braced" }
+local spintent_interval_keys_end = { "sign", "type", "value", "inf", "tall", "integer", "short", "braced" }
 local spintent_interval_keys_all = { "left_sym", "right_sym", "type", "sep", "tall" }
 
 local function spintent_interval_set_error(code)
@@ -28998,8 +28795,8 @@ register_tex_cmd("luafun_spinterval_parse_and_set", function(raw_content)
         return
     end
 
-    local a_sign, a_type, a_value, _, a_comp = spintent_spcoord_classify(a_raw)
-    local b_sign, b_type, b_value, _, b_comp = spintent_spcoord_classify(b_raw)
+    local a_sign, a_type, a_value = spintent_spcoord_classify(a_raw)
+    local b_sign, b_type, b_value = spintent_spcoord_classify(b_raw)
     if a_inf ~= "none" then a_type = "infinity" end
     if b_inf ~= "none" then b_type = "infinity" end
 
@@ -29040,7 +28837,6 @@ register_tex_cmd("luafun_spinterval_parse_and_set", function(raw_content)
     spintent_set_macro("spinterval_luaset_a_value_str",     a_value)
     spintent_set_macro("spinterval_luaset_a_inf_str",       a_inf)
     spintent_set_macro("spinterval_luaset_a_tall_str",      a_tall)
-    spintent_set_macro("spinterval_luaset_a_composite_str", a_comp)
     spintent_set_macro("spinterval_luaset_a_integer_str",   is_integer(a_value))
     spintent_set_macro("spinterval_luaset_a_short_str",     is_short(a_value))
     spintent_set_macro("spinterval_luaset_a_braced_str",    (s_gsub(a_value, ",", "{,}")))
@@ -29050,7 +28846,6 @@ register_tex_cmd("luafun_spinterval_parse_and_set", function(raw_content)
     spintent_set_macro("spinterval_luaset_b_value_str",     b_value)
     spintent_set_macro("spinterval_luaset_b_inf_str",       b_inf)
     spintent_set_macro("spinterval_luaset_b_tall_str",      b_tall)
-    spintent_set_macro("spinterval_luaset_b_composite_str", b_comp)
     spintent_set_macro("spinterval_luaset_b_integer_str",   is_integer(b_value))
     spintent_set_macro("spinterval_luaset_b_short_str",     is_short(b_value))
     spintent_set_macro("spinterval_luaset_b_braced_str",    (s_gsub(b_value, ",", "{,}")))

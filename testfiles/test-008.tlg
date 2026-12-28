@@ -368,29 +368,33 @@ TEST 1: Show PDF Tags
         >
        <math xmlns="http://www.w3.org/1998/Math/MathML"
           id="ID.00068"
-          intent="_octavo"
          >
-        <mn xmlns="http://www.w3.org/1998/Math/MathML"
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
            id="ID.00069"
+           intent="_octavo"
           >
-         <?MarkedContent page="1" ?>8
-        </mn>
-        <msup xmlns="http://www.w3.org/1998/Math/MathML"
-           id="ID.00070"
-          >
-         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+         <mn xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.00070"
+           >
+          <?MarkedContent page="1" ?>8
+         </mn>
+         <msup xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.00071"
-            lspace="0"
-            rspace="0"
            >
-          <?MarkedContent page="1" ?>.
-         </mo>
-         <mtext xmlns="http://www.w3.org/1998/Math/MathML"
-            id="ID.00067"
-           >
-          <?MarkedContent page="1" ?>avo
-         </mtext>
-        </msup>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.00072"
+             lspace="0"
+             rspace="0"
+            >
+           <?MarkedContent page="1" ?>.
+          </mo>
+          <mtext xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.00067"
+            >
+           <?MarkedContent page="1" ?>avo
+          </mtext>
+         </msup>
+        </mrow>
        </math>
        <?MarkedContent page="1" ?>
       </Formula>
