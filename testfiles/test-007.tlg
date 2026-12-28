@@ -8733,16 +8733,15 @@ TEST 1: Show PDF Tags
             </mi>
             <mrow xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.01389"
+               intent=":silent"
               >
              <mi xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01390"
-                intent=":silent"
                >
               <?MarkedContent page="4" ?>𝑛
              </mi>
              <mo xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01391"
-                intent=":silent"
                 lspace="0"
                 rspace="0"
                >
@@ -8750,7 +8749,6 @@ TEST 1: Show PDF Tags
              </mo>
              <mn xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01392"
-                intent=":silent"
                >
               <?MarkedContent page="4" ?>1
              </mn>
@@ -8811,16 +8809,15 @@ TEST 1: Show PDF Tags
          </mi>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01401"
+            intent=":silent"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01402"
-             intent=":silent"
             >
            <?MarkedContent page="5" ?>𝑛
           </mi>
           <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01403"
-             intent=":silent"
              lspace="0"
              rspace="0"
             >
@@ -8828,7 +8825,6 @@ TEST 1: Show PDF Tags
           </mo>
           <mn xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01404"
-             intent=":silent"
             >
            <?MarkedContent page="5" ?>1
           </mn>
@@ -8907,16 +8903,15 @@ TEST 1: Show PDF Tags
             </mi>
             <mrow xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.01418"
+               intent=":silent"
               >
              <mi xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01419"
-                intent=":silent"
                >
               <?MarkedContent page="5" ?>𝑘
              </mi>
              <mo xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01420"
-                intent=":silent"
                 lspace="0"
                 rspace="0"
                >
@@ -8924,7 +8919,6 @@ TEST 1: Show PDF Tags
              </mo>
              <mn xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01421"
-                intent=":silent"
                >
               <?MarkedContent page="5" ?>1
              </mn>
@@ -8995,16 +8989,15 @@ TEST 1: Show PDF Tags
             </mi>
             <mrow xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.01433"
+               intent=":silent"
               >
              <mi xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01434"
-                intent=":silent"
                >
               <?MarkedContent page="5" ?>𝑛
              </mi>
              <mo xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01435"
-                intent=":silent"
                 lspace="0"
                 rspace="0"
                >
@@ -9012,7 +9005,6 @@ TEST 1: Show PDF Tags
              </mo>
              <mn xmlns="http://www.w3.org/1998/Math/MathML"
                 id="ID.01436"
-                intent=":silent"
                >
               <?MarkedContent page="5" ?>1
              </mn>
@@ -9083,16 +9075,15 @@ TEST 1: Show PDF Tags
           </mi>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01447"
+             intent=":silent"
             >
            <mi xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01448"
-              intent=":silent"
              >
             <?MarkedContent page="5" ?>𝑛
            </mi>
            <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01449"
-              intent=":silent"
               lspace="0"
               rspace="0"
              >
@@ -9100,7 +9091,6 @@ TEST 1: Show PDF Tags
            </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01450"
-              intent=":silent"
              >
             <?MarkedContent page="5" ?>1
            </mn>
@@ -9135,16 +9125,15 @@ TEST 1: Show PDF Tags
           </mi>
           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01456"
+             intent=":silent"
             >
            <mi xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01457"
-              intent=":silent"
              >
             <?MarkedContent page="5" ?>𝑛
            </mi>
            <mo xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01458"
-              intent=":silent"
               lspace="0"
               rspace="0"
              >
@@ -9152,7 +9141,6 @@ TEST 1: Show PDF Tags
            </mo>
            <mn xmlns="http://www.w3.org/1998/Math/MathML"
               id="ID.01459"
-              intent=":silent"
              >
             <?MarkedContent page="5" ?>1
            </mn>
@@ -9199,16 +9187,15 @@ TEST 1: Show PDF Tags
          </mi>
          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
             id="ID.01466"
+            intent=":silent"
            >
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01467"
-             intent=":silent"
             >
            <?MarkedContent page="5" ?>𝑖
           </mi>
           <mo xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01468"
-             intent=":silent"
              lspace="0"
              rspace="0"
             >
@@ -9216,7 +9203,6 @@ TEST 1: Show PDF Tags
           </mo>
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.01469"
-             intent=":silent"
             >
            <?MarkedContent page="5" ?>𝑗
           </mi>
@@ -9515,6 +9501,795 @@ TEST 1: Show PDF Tags
             intent="_a-"
            >
           <?MarkedContent page="5" ?>𝐴
+         </mi>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01517"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01518"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>133. Función con subíndice compuesto: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01519"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01520"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01521"
+           intent="$f($a1)"
+          >
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01522"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01523"
+             arg="f"
+             intent="_f-sub-n-más-1-fin-de-sub-"
+            >
+           <?MarkedContent page="5" ?>𝑓
+          </mi>
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01524"
+             intent=":silent"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01525"
+             >
+            <?MarkedContent page="5" ?>𝑛
+           </mi>
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01526"
+              lspace="0"
+              rspace="0"
+             >
+            <?MarkedContent page="5" ?>+
+           </mo>
+           <mn xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01527"
+             >
+            <?MarkedContent page="5" ?>1
+           </mn>
+          </mrow>
+         </msub>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01528"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>(
+         </mo>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01529"
+            arg="a1"
+           >
+          <?MarkedContent page="5" ?>𝑥
+         </mi>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01530"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>)
+         </mo>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01531"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01532"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>134. Inversa con subíndice compuesto: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01533"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01534"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01535"
+           intent="$f($a1)"
+          >
+         <msubsup xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01536"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01537"
+             arg="f"
+             intent="_f-sub-n-más-1-fin-de-sub-inversa-"
+            >
+           <?MarkedContent page="5" ?>𝑓
+          </mi>
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01538"
+             intent=":silent"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01539"
+             >
+            <?MarkedContent page="5" ?>𝑛
+           </mi>
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01540"
+              lspace="0"
+              rspace="0"
+             >
+            <?MarkedContent page="5" ?>+
+           </mo>
+           <mn xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01541"
+             >
+            <?MarkedContent page="5" ?>1
+           </mn>
+          </mrow>
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01542"
+             intent=":silent"
+            >
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01543"
+              lspace="0"
+              rspace="0"
+             >
+            <?MarkedContent page="5" ?>−
+           </mo>
+           <mn xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01544"
+             >
+            <?MarkedContent page="5" ?>1
+           </mn>
+          </mrow>
+         </msubsup>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01545"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>(
+         </mo>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01546"
+            arg="a1"
+           >
+          <?MarkedContent page="5" ?>𝑥
+         </mi>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01547"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>)
+         </mo>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01548"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01549"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>135. Llamada anidada con subíndices: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01550"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01551"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01552"
+           intent="$f($a1)"
+          >
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01553"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01554"
+             arg="f"
+             intent="_f-sub-12-"
+            >
+           <?MarkedContent page="5" ?>𝑓
+          </mi>
+          <mn xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01555"
+             intent=":silent"
+            >
+           <?MarkedContent page="5" ?>12
+          </mn>
+         </msub>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01556"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>(
+         </mo>
+         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01557"
+            arg="a1"
+            intent="$f2($a2x1)"
+           >
+          <msub xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01558"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01559"
+              arg="f2"
+              intent="_g-sub-n-menos-1-fin-de-sub-"
+             >
+            <?MarkedContent page="5" ?>𝑔
+           </mi>
+           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01560"
+              intent=":silent"
+             >
+            <mi xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01561"
+              >
+             <?MarkedContent page="5" ?>𝑛
+            </mi>
+            <mo xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01562"
+               lspace="0"
+               rspace="0"
+              >
+             <?MarkedContent page="5" ?>−
+            </mo>
+            <mn xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01563"
+              >
+             <?MarkedContent page="5" ?>1
+            </mn>
+           </mrow>
+          </msub>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01564"
+             intent=":silent"
+             lspace="0"
+             rspace="0"
+             stretchy="false"
+            >
+           <?MarkedContent page="5" ?>(
+          </mo>
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01565"
+             arg="a2x1"
+            >
+           <?MarkedContent page="5" ?>𝑥
+          </mi>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01566"
+             intent=":silent"
+             lspace="0"
+             rspace="0"
+             stretchy="false"
+            >
+           <?MarkedContent page="5" ?>)
+          </mo>
+         </mrow>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01567"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>)
+         </mo>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01568"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01569"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>136. Dominio con subíndice compuesto: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01570"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01571"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01572"
+           intent="_dominio-de:prefix($f)"
+          >
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01573"
+            intent=":silent"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="5" ?>Dom
+         </mi>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01574"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>(
+         </mo>
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01575"
+            arg="f"
+            intent="_f-sub-n-más-1-fin-de-sub-"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01576"
+            >
+           <?MarkedContent page="5" ?>𝑓
+          </mi>
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01577"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01578"
+             >
+            <?MarkedContent page="5" ?>𝑛
+           </mi>
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01579"
+              lspace="0"
+              rspace="0"
+             >
+            <?MarkedContent page="5" ?>+
+           </mo>
+           <mn xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01580"
+             >
+            <?MarkedContent page="5" ?>1
+           </mn>
+          </mrow>
+         </msub>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01581"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>)
+         </mo>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01582"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01583"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>137. Composición con subíndices: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01584"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01585"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01586"
+           intent="_compuesta-con:infix($k1,$k2)"
+          >
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01587"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01588"
+             arg="k1"
+             intent="_f-sub-12-"
+            >
+           <?MarkedContent page="5" ?>𝑓
+          </mi>
+          <mn xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01589"
+             intent=":silent"
+            >
+           <?MarkedContent page="5" ?>12
+          </mn>
+         </msub>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01590"
+            intent=":silent"
+            lspace="0.222em"
+            rspace="0.222em"
+           >
+          <?MarkedContent page="5" ?>∘
+         </mo>
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01591"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01592"
+             arg="k2"
+             intent="_g-sub-n-más-1-fin-de-sub-"
+            >
+           <?MarkedContent page="5" ?>𝑔
+          </mi>
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01593"
+             intent=":silent"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01594"
+             >
+            <?MarkedContent page="5" ?>𝑛
+           </mi>
+           <mo xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01595"
+              lspace="0"
+              rspace="0"
+             >
+            <?MarkedContent page="5" ?>+
+           </mo>
+           <mn xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01596"
+             >
+            <?MarkedContent page="5" ?>1
+           </mn>
+          </mrow>
+         </msub>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01597"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01598"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>138. Composición aplicada: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01599"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01600"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01601"
+           intent="$c($a1)"
+          >
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01602"
+            intent=":silent"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="5" ?>⁣
+         </mo>
+         <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01603"
+            arg="c"
+            intent="_compuesta-con:infix($k1,$k2)"
+           >
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01604"
+             intent=":silent"
+             lspace="0"
+             rspace="0"
+             stretchy="false"
+            >
+           <?MarkedContent page="5" ?>(
+          </mo>
+          <msub xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01605"
+            >
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01606"
+              arg="k1"
+              intent="_f-sub-2-n-"
+             >
+            <?MarkedContent page="5" ?>𝑓
+           </mi>
+           <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01607"
+              intent=":silent"
+             >
+            <mn xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01608"
+              >
+             <?MarkedContent page="5" ?>2
+            </mn>
+            <mi xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01609"
+              >
+             <?MarkedContent page="5" ?>𝑛
+            </mi>
+           </mrow>
+          </msub>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01610"
+             intent=":silent"
+             lspace="0.222em"
+             rspace="0.222em"
+            >
+           <?MarkedContent page="5" ?>∘
+          </mo>
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01611"
+             arg="k2"
+             intent="_g-"
+            >
+           <?MarkedContent page="5" ?>𝑔
+          </mi>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01612"
+             intent=":silent"
+             lspace="0"
+             rspace="0"
+             stretchy="false"
+            >
+           <?MarkedContent page="5" ?>)
+          </mo>
+         </mrow>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01613"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>(
+         </mo>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01614"
+            arg="a1"
+           >
+          <?MarkedContent page="5" ?>𝑥
+         </mi>
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01615"
+            intent=":silent"
+            lspace="0"
+            rspace="0"
+            stretchy="false"
+           >
+          <?MarkedContent page="5" ?>)
+         </mo>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01616"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01617"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>139. Lado con exponente en el subíndice: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01618"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01619"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01620"
+           intent="_lado:prefix($pts1,$pts2)"
+          >
+         <mo xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01621"
+            intent=":silent"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="5" ?>⁣
+         </mo>
+         <mover xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01622"
+           >
+          <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01623"
+            >
+           <msub xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01624"
+             >
+            <mi xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01625"
+               arg="pts1"
+               intent="_A-sub-n-al-cuadrado-"
+              >
+             <?MarkedContent page="5" ?>𝐴
+            </mi>
+            <msup xmlns="http://www.w3.org/1998/Math/MathML"
+               id="ID.01626"
+               intent=":silent"
+              >
+             <mi xmlns="http://www.w3.org/1998/Math/MathML"
+                id="ID.01627"
+               >
+              <?MarkedContent page="5" ?>𝑛
+             </mi>
+             <mn xmlns="http://www.w3.org/1998/Math/MathML"
+                id="ID.01628"
+               >
+              <?MarkedContent page="5" ?>2
+             </mn>
+            </msup>
+           </msub>
+           <mi xmlns="http://www.w3.org/1998/Math/MathML"
+              id="ID.01629"
+              arg="pts2"
+              intent="_b-"
+             >
+            <?MarkedContent page="5" ?>𝐵
+           </mi>
+          </mrow>
+          <mo xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01630"
+            >
+           <?MarkedContent page="5" ?>‾
+          </mo>
+         </mover>
+        </mrow>
+       </math>
+       <?MarkedContent page="5" ?>
+      </Formula>
+      <?MarkedContent page="5" ?>.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.01631"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.01632"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="5" ?>140. Ángulo con máximo en el subíndice: 
+      <Formula xmlns="http://iso.org/pdf2/ssn"
+         id="ID.01633"
+         title="math"
+         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+         Layout:Placement="Inline"
+        >
+       <?MarkedContent page="5" ?>
+       <math xmlns="http://www.w3.org/1998/Math/MathML"
+          id="ID.01634"
+         >
+        <mrow xmlns="http://www.w3.org/1998/Math/MathML"
+           id="ID.01635"
+           intent="_ángulo:prefix($pt1,$pt2,$pt3)"
+          >
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01636"
+            intent=":silent"
+            mathvariant="normal"
+           >
+          <?MarkedContent page="5" ?>∠
+         </mi>
+         <msub xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01637"
+           >
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01638"
+             arg="pt1"
+             intent="_A-sub-máximo-"
+            >
+           <?MarkedContent page="5" ?>𝐴
+          </mi>
+          <mi xmlns="http://www.w3.org/1998/Math/MathML"
+             id="ID.01639"
+             intent=":silent"
+             mathvariant="normal"
+            >
+           <?MarkedContent page="5" ?>máx
+          </mi>
+         </msub>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01640"
+            arg="pt2"
+            intent="_b-"
+           >
+          <?MarkedContent page="5" ?>𝐵
+         </mi>
+         <mi xmlns="http://www.w3.org/1998/Math/MathML"
+            id="ID.01641"
+            arg="pt3"
+            intent="_c-"
+           >
+          <?MarkedContent page="5" ?>𝐶
          </mi>
         </mrow>
        </math>

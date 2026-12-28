@@ -459,6 +459,30 @@
 % doc: «ángulo agudo en a» (MathCAT 0.7.9-rc.1, por escuchar)
 132. Ángulo con verbalización propia: $\spangle[read-arg={ángulo agudo}]{A}$.
 
+% doc: «f sub n más 1 fin de sub de x» (MathCAT 0.7.9-rc.1, por escuchar)
+133. Función con subíndice compuesto: $\spfun{f_{n+1}(x)}$.
+
+% doc: «f sub n más 1 fin de sub inversa de x» (MathCAT 0.7.9-rc.1, por escuchar)
+134. Inversa con subíndice compuesto: $\spfun{f_{n+1}^{-1}(x)}$.
+
+% doc: «f sub 12 de g sub n menos 1 fin de sub de x» (MathCAT 0.7.9-rc.1, por escuchar)
+135. Llamada anidada con subíndices: $\spfun{f_{12}(g_{n-1}(x))}$.
+
+% doc: «dominio de f sub n más 1 fin de sub» (MathCAT 0.7.9-rc.1, por escuchar)
+136. Dominio con subíndice compuesto: $\spdom{f_{n+1}}$.
+
+% doc: «f sub 12 compuesta con g sub n más 1 fin de sub» (MathCAT 0.7.9-rc.1, por escuchar)
+137. Composición con subíndices: $\spfuncomp{f_{12}\circ g_{n+1}}$.
+
+% doc: «f sub 2 n compuesta con g de x» (MathCAT 0.7.9-rc.1, por escuchar)
+138. Composición aplicada: $\spfuncomp{(f_{2n}\circ g)(x)}$.
+
+% doc: «lado A sub n al cuadrado b» (MathCAT 0.7.9-rc.1, por escuchar)
+139. Lado con exponente en el subíndice: $\spside{A_{n^2}B}$.
+
+% doc: «ángulo A sub máximo b c» (MathCAT 0.7.9-rc.1, por escuchar)
+140. Ángulo con máximo en el subíndice: $\spangle{A_{\max}BC}$.
+
 \START
 
 \SHOWPDFTAGS
