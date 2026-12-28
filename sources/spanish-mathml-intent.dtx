@@ -7486,8 +7486,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %      \item Requires \mypkg{luamml} 0.10.0. The invisible characters that the
 %        package added to every formula are now used in fewer places, and
 %        formulas no longer start with a pause.
-%      \item The bar of an argument such as |\overline{x}| is always read, also in
-%        |\spcoord|, |\spinterval|, |\sprazon| and |\spPval|.
+%      \item |\overline| and |\underline| are read with the bar, as in
+%        \emph{«x barra»}, also in \texttt{mathml-SE} and as an argument of any
+%        command.
 %      \item |\spread| keeps the space before a relation such as |\cong|.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
@@ -7937,10 +7938,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 % claims of a native |\MathMLarg| or |\MathMLintent|.
 %
 % A second callback, also installed before the one of \mypkg{luamml}, corrects
-% the place of the attribute when the content of a native |\MathMLarg| or
-% |\MathMLintent| is only an |\overline| or an |\underline|: \mypkg{luamml}
-% puts it on what is under the bar, so that the bar is not read. The bar is
-% wrapped in an |<mrow>| that holds the attribute, and nothing is done when the
+% two things of |\overline| and |\underline|, in the whole document. In
+% \texttt{mathml-SE} the |<mo>| of the bar is empty, because a rule has no glyph
+% to tag: the callback gives it an invisible |U+2063|, and \mypkg{luamml} writes
+% the bar as its |/ActualText|. And when the content of a native |\MathMLarg| or
+% |\MathMLintent| is only the bar, \mypkg{luamml} puts the attribute on what is
+% under it; the callback puts it on the whole. The latter is not done when the
 % bar has a subscript or an exponent.
 % \end{macro}
 %
@@ -7997,7 +8000,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   that atom alone in the formula. An exponent written after the command, as in
 %   |$\spvec{AB}^{2}$|, is then attached to the same atom, the intent covers it
 %   and it is not read. The ghost goes first in the commands where this can
-%   happen. It is also used in \ics*{spcirc}, so that \mynvmath{MathCAT} does
+%   happen, and in those whose content starts with an |\MathMLarg| of several atoms,
+%   since with an exponent after them \mypkg{luamml} stops the compilation. It is
+%   also used in \ics*{spcirc}, so that \mynvmath{MathCAT} does
 %   not read its symbol as the name of a function, and in the commands that
 %   print the symbol of a statistical measure, so that a fraction with them is
 %   read in its long form.
@@ -9240,6 +9245,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \MathMLintent { \l_@@_spunit_read_slash_str :infix($a,$b) }
       {
+        \@@_inner_sep:
         \MathMLarg { a }
           {
             \tl_if_empty:NF \l_@@_luaset_part_int_tl
@@ -9430,6 +9436,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
         \MathMLintent { \l_@@_spunit_sexa_name_str :postfix($n) }
           {
+            \@@_inner_sep:
             \MathMLarg { n } { \@@_spnum_mathml: }
             \mathord
               {
@@ -9968,6 +9975,7 @@ spmmli-tool -o -p build/ ejemplo.tex
     \@@_invisible_sep:
     \MathMLintent { _ \l_@@_spmoney_intent_money_str :postfix($n) }
       {
+        \@@_inner_sep:
         \@@_spmoney_render_layout:
       }
   }
@@ -13046,6 +13054,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _es-a:infix($num,$denom) }
               {
+                \@@_inner_sep:
                 \MathMLarg { num } {#1}
                 :
                 \MathMLarg { denom } {#2}
@@ -15722,6 +15731,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                 \tl_set:Ne \l_@@_spfun_call_tl { $c ( $l ) }
                 \MathMLintent { \l_@@_spfun_call_tl }
                   {
+                    \@@_inner_sep:
                     \MathMLarg { c }
                       { \@@_spfuncomp_group: }
                     \MathMLintent { :silent } { \lparen }
@@ -15739,6 +15749,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                   { $c ( \l_@@_spfun_refs_tl ) }
                 \MathMLintent { \l_@@_spfun_call_tl }
                   {
+                    \@@_inner_sep:
                     \MathMLarg { c }
                       { \@@_spfuncomp_group: }
                     \MathMLintent { :silent } { \lparen }
@@ -23621,6 +23632,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \MathMLintent { _en:infix($f,$p) }
       {
+        \@@_inner_sep:
         \MathMLarg { f }
           {
             \str_if_empty:NTF \l_@@_spdist_luaset_lhs_str
@@ -23679,6 +23691,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           }
         \MathMLintent { _ \l_@@_spdist_root_tl :infix($x,$d) }
           {
+            \@@_inner_sep:
             \MathMLarg { x } { \@@_spdist_value:n { lhs } }
             \mathrel { \MathMLintent { :silent } { \sim } }
             \MathMLarg { d } { \@@_spdist_distribution: }
@@ -25445,6 +25458,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent { _factorial-de:prefix($n) }
               {
+                \@@_inner_sep:
                 \MathMLarg { n } { #1 }
                 \mathexclam
               }
@@ -25787,15 +25801,16 @@ end, "spintent.wrap_mrow_intent")
 luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
     "spintent.wrap_mrow_intent", "before", "luamml.to_mathml")
 
--- Si el contenido de \MathMLintent o \MathMLarg es solo un \overline o un
--- \underline, luamml (hasta 0.10.0) guarda la anotacion en el nucleo del noad:
--- el atributo queda en lo que esta bajo la barra y no en el <mover>, y
--- \spProb{\overline{A}} se leeria "probabilidad de a". Aqui la anotacion pasa
--- del nucleo al noad, en un <mrow> propio, porque el <mo> de la barra sale
--- vacio en mathml-SE y MathCAT puede descartar el <mover> con su atributo. Con
--- subindice o exponente no se hace nada: la anotacion los taparia. Una anotacion
--- hecha dentro de la barra esta en la lista del nucleo, no en el nucleo mismo,
--- y no se toca.
+-- Dos arreglos para \overline y \underline, mientras no esten en luamml
+-- (0.10.0). El primero: la barra es una linea, sin glifo que etiquetar, y en
+-- mathml-SE su <mo> sale vacio; se lee "con vacio encima" o no se lee. Se
+-- agrega un U+2063 al principio de la lista del nucleo, sin MathML propio, y se
+-- enlaza con ese <mo>: luamml le pone entonces el caracter de la barra como
+-- ActualText. El segundo: si el contenido de \MathMLintent o \MathMLarg es solo
+-- la barra, luamml guarda la anotacion en el nucleo del noad y el atributo
+-- queda en lo que esta debajo; aqui pasa al noad. Con subindice o exponente no
+-- se pasa: la anotacion los taparia. Una anotacion hecha dentro de la barra esta
+-- en la lista del nucleo, no en el nucleo mismo, y no se toca.
 local spintent_bar_noads = {}
 for number, name in pairs(node.subtypes("noad")) do
     if name == "over" or name == "under" then
@@ -25803,57 +25818,81 @@ for number, name in pairs(node.subtypes("noad")) do
     end
 end
 
-local spintent_lift_list
+local function spintent_fix_bar(n, properties)
+    local kernel = node.new("math_char")
+    kernel.char  = 0x2063
+    kernel.fam   = 0
+    local noad   = node.new("noad")
+    noad.subtype = 6   -- noad_open: al principio no agrega espacio
+    noad.nucleus = kernel
+    properties[noad] = { mathml_table = { [0] = "mrow" } }   -- vacio: se omite
 
-local function spintent_lift_field(field, properties)
+    local head = n.nucleus.head
+    n.nucleus.head = head and node.insert_before(head, head, noad) or noad
+
+    local inner  = properties[n.nucleus]
+    local filter = not n.sub and not n.sup and inner and inner.mathml_filter
+    if filter then inner.mathml_filter = nil end
+
+    local own   = properties[n] or {}
+    local saved = own.mathml_filter
+    own.mathml_filter = function(mathml, core)
+        local bar = mathml
+        while bar and bar[0] ~= "mover" and bar[0] ~= "munder" do
+            bar = bar[1]
+        end
+        if bar and bar[2] then bar[2][":nodes"] = { kernel } end
+        if filter then mathml, core = filter(mathml, core) end
+        if saved then mathml, core = saved(mathml, core) end
+        return mathml, core
+    end
+    properties[n] = own
+end
+
+local spintent_bars_list
+
+local function spintent_bars_field(field, properties)
     if field and field.id == spintent_sub_mlist_t then
-        spintent_lift_list(field.head, properties)
+        spintent_bars_list(field.head, properties)
     end
 end
 
-function spintent_lift_list(head, properties)
+function spintent_bars_list(head, properties)
     for n in node.traverse(head) do
         local id = n.id
         if id == spintent_noad_t and spintent_bar_noads[n.subtype]
-            and not n.sub and not n.sup then
-            local p      = n.nucleus and properties[n.nucleus]
-            local filter = p and p.mathml_filter
-            if filter then
-                local own = properties[n] or {}
-                own.mathml_filter = function(mathml, core)
-                    return filter({ [0] = "mrow", mathml }, core)
-                end
-                p.mathml_filter = nil
-                properties[n]   = own
-            end
+            and n.nucleus and n.nucleus.id == spintent_sub_mlist_t then
+            spintent_fix_bar(n, properties)
         end
         if id == spintent_fraction_t then
-            spintent_lift_field(n.num, properties)
-            spintent_lift_field(n.denom, properties)
+            spintent_bars_field(n.num, properties)
+            spintent_bars_field(n.denom, properties)
         elseif id == spintent_choice_t then
-            spintent_lift_list(n.display, properties)
-            spintent_lift_list(n.text, properties)
-            spintent_lift_list(n.script, properties)
-            spintent_lift_list(n.scriptscript, properties)
+            spintent_bars_list(n.display, properties)
+            spintent_bars_list(n.text, properties)
+            spintent_bars_list(n.script, properties)
+            spintent_bars_list(n.scriptscript, properties)
         elseif id == spintent_noad_t or id == spintent_radical_t
             or id == spintent_accent_t then
-            spintent_lift_field(n.nucleus, properties)
-            spintent_lift_field(n.sub, properties)
-            spintent_lift_field(n.sup, properties)
+            spintent_bars_field(n.nucleus, properties)
+            spintent_bars_field(n.sub, properties)
+            spintent_bars_field(n.sup, properties)
             if id == spintent_radical_t then
-                spintent_lift_field(n.degree, properties)
+                spintent_bars_field(n.degree, properties)
             end
         end
     end
 end
 
 luatexbase.add_to_callback("pre_mlist_to_hlist_filter", function(mlist)
-    spintent_lift_list(mlist, node.get_properties_table())
+    spintent_bars_list(mlist, node.get_properties_table())
     return true
-end, "spintent.lift_bar_intent")
+end, "spintent.bars")
 
 luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
-    "spintent.lift_bar_intent", "before", "luamml.to_mathml")
+    "spintent.bars", "before", "luamml.to_mathml")
+luatexbase.declare_callback_rule("pre_mlist_to_hlist_filter",
+    "spintent.wrap_mrow_intent", "before", "spintent.bars")
 
 -- Recibe "true"/"false" desde expl3, una sola vez, justo despues de
 -- cargar el modulo -- activa/desactiva la marca sptmp="inner"/"outer"

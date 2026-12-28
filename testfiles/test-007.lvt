@@ -365,19 +365,19 @@
 
 \section*{J. Argumentos con barra y celdas de un solo comando}
 
-% doc: «x con vacío encima coma 2» (MathCAT 0.7.9-rc.1, por escuchar)
+% doc: «x barra coma 2» (MathCAT 0.7.9-rc.1, por escuchar)
 104. Coordenada con barra: $\spcoord{\overline{x}, 2}$.
 
-% doc: «intervalo cerrado de x con vacío encima a 4» (MathCAT 0.7.9-rc.1, por escuchar)
+% doc: «intervalo cerrado de x barra a 4» (MathCAT 0.7.9-rc.1, por escuchar)
 105. Intervalo con barra: $\spinterval{[\overline{x}, 4]}$.
 
-% doc: «x con vacío encima es a 2» (MathCAT 0.7.9-rc.1, por escuchar)
+% doc: «x barra es a 2» (MathCAT 0.7.9-rc.1, por escuchar)
 106. Razón con barra: $\sprazon[inline=true]{\overline{x}}{2}$.
 
-% doc: «probabilidad de a con vacío encima» (MathCAT 0.7.9-rc.1, por escuchar)
+% doc: «probabilidad de a barra» (MathCAT 0.7.9-rc.1, por escuchar)
 107. Probabilidad con barra: $\spProb{\overline{A}}$.
 
-% doc: «f de x con vacío encima» (MathCAT 0.7.9-rc.1, por escuchar)
+% doc: «f de x barra» (MathCAT 0.7.9-rc.1, por escuchar)
 108. Función con barra: $\spfun{f(\overline{x})}$.
 
 % doc: «2 líneas línea 1 punto a línea 2 punto b» (MathCAT 0.7.9-rc.1, por escuchar)
@@ -411,6 +411,18 @@
 
 % doc: «C tilde sub 1» (MathCAT 0.7.9-rc.1, por escuchar)
 117. Símbolo con acento y subíndice: $\spread[read-arg={C tilde}]{\widetilde{C}}_{1}$.
+
+% doc: «p de abrir paréntesis a barra cerrar paréntesis más modificado x más y con barra encima» (MathCAT 0.7.9-rc.1, por escuchar)
+118. Barra en una fórmula sin comandos: $P(\overline{A}) + \overline{x + y}$.
+
+% doc: «x con barra debajo» (MathCAT 0.7.9-rc.1, por escuchar)
+119. Barra debajo: $\underline{x}$.
+
+% doc: «f compuesta con g de x al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+120. Composición con exponente: $\spfuncomp{(f\circ g)(x)}^{2}$.
+
+% doc: «500 euros al cuadrado» (MathCAT 0.7.9-rc.1, por escuchar)
+121. Dinero con exponente: $\spmoney{500 euro}^{2}$.
 
 \START
 
