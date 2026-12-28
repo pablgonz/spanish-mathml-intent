@@ -4216,6 +4216,17 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \mynvmath{NVDA/MathCAT} solo verbalizará el \mymarg{argumento} acorde
 % al valor establecido por la llave \mykey{read-cmd}.
 %
+% \keyexampcmd{read-arg}{verbalización \textnormal{NVDA}}{no usado}[spangle]
+%
+% Sobrescribe el concepto \emph{«ángulo»}
+% que será verbalizado por \mynvmath{NVDA/MathCAT} al ejecutar el comando
+% sin modificar la impresión de este. El valor de esta llave \emph{siempre}
+% debe pasarse entre llaves `|{ }|'.
+%
+% Por ejemplo:~|$\spangle[read-arg={ángulo agudo}]{AOB}$|
+% imprimirá `$\spangle[read-arg={ángulo agudo}]{AOB}$' en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT}
+% verbalizará \emph{«ángulo agudo A O B»}.
+%
 % \keyexampcmd{silent}{true \textnormal{\textcolor{lightgray}{\textbar}}
 %   false}{false}[spangle]
 %
@@ -4310,6 +4321,19 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pablgonz/rnv-vera-pdf-
 % \mynvmath{NVDA/MathCAT} verbalizará \emph{«medida del ángulo»} y el \mymarg{argumento};
 % si se establece en |false|, \mynvmath{NVDA/MathCAT} solo verbalizará el
 % \mymarg{argumento} acorde al valor establecido por la llave \mykey{read-cmd}.
+%
+% \keyexampcmd{read-arg}{verbalización \textnormal{NVDA}}{no usado}[spmangle]
+%
+% Sobrescribe el concepto \emph{«ángulo»}
+% que será verbalizado por \mynvmath{NVDA/MathCAT} al ejecutar el comando
+% sin modificar la impresión de este. El valor de esta llave \emph{siempre}
+% debe pasarse entre llaves `|{ }|' y se debe usar en conjunto con la llave
+% \mykey{concept}: si se establece en |true|, \mynvmath{NVDA/MathCAT} verbalizará
+% antes el término \emph{«medida del»}; si se establece en |false|, no lo verbalizará.
+%
+% Por ejemplo:~|$\spmangle[concept=false,read-arg={ángulo}]{AOB}$|
+% imprimirá `$\spmangle[concept=false,read-arg={ángulo}]{AOB}$' en la salida \texttt{PDF} y \mynvmath{NVDA/MathCAT}
+% verbalizará \emph{«ángulo A O B»}.
 %
 % \keyexampcmd{silent}{true \textnormal{\textcolor{lightgray}{\textbar}}
 %   false}{false}[spmangle]
@@ -7490,6 +7514,12 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        \emph{«x barra»}, also in \texttt{mathml-SE} and as an argument of any
 %        command.
 %      \item |\spread| keeps the space before a relation such as |\cong|.
+%      \item New key \mykey[spangle,spmangle]{read-arg} for |\spangle| and
+%        |\spmangle|.
+%      \item Subscripts with several symbols are read in full, as in
+%        |\spside{A_{n+1}B}| or |\spPoint{A_{n-1}}|.
+%      \item With \mykey{read-cmd}|=school| a capital letter is not announced,
+%        whatever the settings of \mynvmath{MathCAT} 0.7.9 are.
 %      \item The closing of |\spabs| is a single node, since
 %        \mynvmath{MathCAT} 0.7.9-alpha.1 crashes on an |<mrow>| of two
 %        invisible characters.
@@ -16339,8 +16369,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   With \myhlc|\l_@@_geo_luaset_tipo_str| equal to |sub|, for
 %   \mykey{read-cmd}|=school| the letter is tagged with
 %   \myhlc|\@@_luafun_mrow_intent_arg:nn| and the subscript is appended
-%   separately, silenced. A subscript of more than one digit is typeset plain,
-%   with one extra silent claim per digit. For \mykey{read-cmd}|=mathcat|, the
+%   separately, silenced. A subscript of more than one token is typeset plain,
+%   with one extra silent claim per token. For \mykey{read-cmd}|=mathcat|, the
 %   letter and the subscript are typeset together and tagged as a whole with a
 %   native |\MathMLarg|.
 %    \begin{macrocode}
@@ -16365,11 +16395,11 @@ spmmli-tool -o -p build/ ejemplo.tex
                   }
                 \@@_luafun_mrow_intent_arg:nn
                   { } { \l_@@_mathmlarg_point_kv_tl }
-                \int_compare:nNnTF { \str_count:N \l_@@_geo_luaset_sub_str } >
+                \int_compare:nNnTF { \tl_count:N \l_@@_geo_luaset_sub_str } >
                   { 1 }
                   {
                     \int_step_inline:nnnn { 1 } { 1 }
-                      { \str_count:N \l_@@_geo_luaset_sub_str }
+                      { \tl_count:N \l_@@_geo_luaset_sub_str }
                       {
                         \@@_luafun_mrow_intent_arg:nn
                           { } { intent = ":silent" }
@@ -18103,13 +18133,17 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     \l_@@_spmangle_mode_str,
 %     \l_@@_spangle_prefix_tl,
 %     \l_@@_spmangle_prefix_tl,
+%     \l_@@_spangle_read_arg_tl,
+%     \l_@@_spmangle_read_arg_tl,
 %   }
 %   Each pair of variables is declared once for both |\spangle| and |\spmangle| via
 %   \myhlc|\clist_map_inline:nn|. The variables \myhlc|\l_@@_spangle_mode_str| and
 %   \myhlc|\l_@@_spmangle_mode_str| store the values set by the key
-%   \mykey[spangle,spmangle]{read-cmd}, and the variables \myhlc|\l_@@_spangle_prefix_tl| and
+%   \mykey[spangle,spmangle]{read-cmd}, the variables \myhlc|\l_@@_spangle_prefix_tl| and
 %   \myhlc|\l_@@_spmangle_prefix_tl| store the values set by the key
-%   \mykey[spangle,spmangle]{prefix}.
+%   \mykey[spangle,spmangle]{prefix}, and the variables \myhlc|\l_@@_spangle_read_arg_tl|
+%   and \myhlc|\l_@@_spmangle_read_arg_tl| store the values set by the key
+%   \mykey[spangle,spmangle]{read-arg}.
 %
 %   \begin{important}*
 %    The variables defined here are assigned using \myhlc|.choices:nn|
@@ -18120,6 +18154,7 @@ spmmli-tool -o -p build/ ejemplo.tex
   {
     \str_new:c { l_@@_sp #1 _mode_str  }
     \tl_new:c  { l_@@_sp #1 _prefix_tl }
+    \tl_new:c  { l_@@_sp #1 _read_arg_tl }
   }
 %    \end{macrocode}
 % \end{variable}
@@ -18204,12 +18239,13 @@ spmmli-tool -o -p build/ ejemplo.tex
 %     print-sym,
 %     silent,
 %     concept,
+%     read-arg,
 %     unknown,
 %   }
 %   We define the shared \mymeta{keys} \mykey[spangle,spmangle]{read-cmd},
 %   \mykey[spangle,spmangle]{prefix}, \mykey[spangle,spmangle]{recto},
-%   \mykey[spangle,spmangle]{print-sym}, \mykey[spangle,spmangle]{silent}
-%   and \mykey[spangle,spmangle]{concept},
+%   \mykey[spangle,spmangle]{print-sym}, \mykey[spangle,spmangle]{silent},
+%   \mykey[spangle,spmangle]{concept} and \mykey[spangle,spmangle]{read-arg}.
 %    \begin{macrocode}
 \clist_map_inline:nn { angle , mangle }
   {
@@ -18244,6 +18280,10 @@ spmmli-tool -o -p build/ ejemplo.tex
         concept   .bool_set:c = { l_@@_sp #1 _concept_bool },
         concept   .initial:n = true,
         concept   .value_required:n = true,
+        read-arg  .code:n =
+          { \@@_sanitize_affix:cn { l_@@_sp #1 _read_arg_tl } {##1} },
+        read-arg  .initial:n = ,
+        read-arg  .value_required:n = true,
         unknown   .code:n =
           {
             \str_set:Nn \l_@@_command_name_str { sp #1 }
@@ -18297,7 +18337,9 @@ spmmli-tool -o -p build/ ejemplo.tex
 %   letter, a number or a Greek letter; the length check excludes a Greek letter command such as
 %   |\alpha| from this comparison. Then it sets the variable \myhlc|\l_@@_spangle_intent_tl| to
 %   |ángulo|, or |medida-del-ángulo| for |\spmangle|, suffixed with |-recto| when \mykey{recto} is
-%   |true|, and calls \myhlc|\@@_spangle_mathml:n|.
+%   |true|. If \mykey{read-arg} is not empty its value takes the place of |ángulo| or
+%   |ángulo-recto| and is always read; for |\spmangle|, \mykey{concept}|=false| then removes only
+%   |medida-del-|. Finally it calls \myhlc|\@@_spangle_mathml:n|.
 %
 %   Before processing the \mymarg{argument}, it sets the optional \mymeta{keys} passed in `|#2|'.
 %    \begin{macrocode}
@@ -18325,17 +18367,25 @@ spmmli-tool -o -p build/ ejemplo.tex
               }
           }
       }
-    \str_if_eq:eeTF {#1} { mangle }
-      {
-        \tl_set:Nn \l_@@_spangle_intent_tl { medida-del-ángulo }
-      }
+    \tl_if_empty:cTF { l_@@_sp #1 _read_arg_tl }
       {
         \tl_set:Nn \l_@@_spangle_intent_tl { ángulo }
+        \bool_if:cT { l_@@_sp #1 _recto_bool }
+          { \tl_put_right:Nn \l_@@_spangle_intent_tl { -recto } }
       }
-    \bool_if:cT { l_@@_sp #1 _recto_bool }
       {
-        \tl_put_right:Nn \l_@@_spangle_intent_tl { -recto }
+        \tl_set_eq:Nc \l_@@_spangle_intent_tl { l_@@_sp #1 _read_arg_tl }
       }
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:ee {#1} { mangle } }
+      {
+        \bool_lazy_or_p:nn
+          { \tl_if_empty_p:c { l_@@_sp #1 _read_arg_tl } }
+          { \bool_if_p:c { l_@@_sp #1 _concept_bool } }
+      }
+      { \tl_put_left:Nn \l_@@_spangle_intent_tl { medida-del- } }
+    \tl_if_empty:cF { l_@@_sp #1 _read_arg_tl }
+      { \bool_set_true:c { l_@@_sp #1 _concept_bool } }
     \@@_spangle_mathml:n {#1}
   }
 %    \end{macrocode}
@@ -20163,7 +20213,7 @@ spmmli-tool -o -p build/ ejemplo.tex
                       { \str_use:c { l_@@_sp #1 _mode_str } } { school }
                       {
                         \@@_luafun_mrow_intent_arg:nn
-                          { } { intent = "_ \l_@@_sp_rad_diam_letra_tl -" }
+                          { } { intent = "_ \str_lowercase:f { \l_@@_sp_rad_diam_letra_tl } -" }
                         { \l_@@_sp_rad_diam_letra_tl }
                       }
                       { \l_@@_sp_rad_diam_letra_tl }
@@ -21576,7 +21626,7 @@ spmmli-tool -o -p build/ ejemplo.tex
 % \begin{macro}[int]{\@@_spVol_symbol_print:}
 %   With \mykey{concept}|=false|, the symbol itself is read, but only when
 %   \mykey{read-cmd} is |school|: with no \mykey{sub-index}, the queue
-%   tags the symbol with the intent \myhlc|_V-|; with one, the symbol and the
+%   tags the symbol with the intent \myhlc|_v-|; with one, the symbol and the
 %   subscript are wrapped together in one native |\MathMLintent|, with the
 %   subscript silenced. With \mykey{read-cmd}|=mathcat|, the intent is left
 %   empty and \mynvmath{MathCAT} applies its own rules to the symbol and its
@@ -21589,7 +21639,7 @@ spmmli-tool -o -p build/ ejemplo.tex
         \str_if_eq:VnTF \l_@@_spVol_mode_str { school }
           {
             \@@_luafun_mrow_intent_arg:nn
-              { } { intent = "_V-" }
+              { } { intent = "_v-" }
             { \mathcal{V} }
           }
           { \mathcal{V} }
@@ -21599,7 +21649,7 @@ spmmli-tool -o -p build/ ejemplo.tex
           {
             \MathMLintent
               {
-                _V-
+                _v-
                 \bool_if:NT \l_@@_spVol_read_sub_bool { sub- }
                 \l_@@_spVol_sub_index_str
               }
@@ -27750,7 +27800,7 @@ end
 
 -- Locales compartidos con la sección FUNCIONES; se asignan dentro del bloque de GEOMETRÍA PLANA
 local spintent_geo_primas, spintent_geo_normalize_primes, spintent_geo_build_body_nombre, spintent_geo_build_visual_nombre
-local spintent_fun_prima_ordinal
+local spintent_fun_prima_ordinal, spintent_geo_sub_texto
 
 -- GEOMETRÍA PLANA
 
@@ -27843,9 +27893,90 @@ function spintent_geo_normalize_primes(str)
     return str
 end
 
+-- Lectura de un subíndice dentro de un intent literal, con las palabras de
+-- MathCAT: "n+1" -> "n-más-1-fin-de-sub". Un signo suelto no sirve: con "+"
+-- el intent no es válido y MathCAT lo descarta entero, y "n-1" se leería
+-- "n 1". Con un operador entre dos términos se marca el final, para que
+-- A_{n+1} no suene como A_{n}+1. De un comando sin entrada en la tabla
+-- queda su nombre.
+local spintent_geo_sub_signos = {
+    ["+"] = "más",        ["-"] = "menos",     ["−"] = "menos",
+    ["="] = "es-igual-a", ["/"] = "dividido-por", ["*"] = "por",
+    ["·"] = "por",        ["×"] = "por",       [","] = "coma",
+    [";"] = "punto-y-coma", [":"] = "dos-puntos", ["."] = "punto",
+    ["<"] = "es-menor-que", [">"] = "es-mayor-que", ["!"] = "factorial",
+    ["("] = "abrir-paréntesis", [")"] = "cerrar-paréntesis",
+    ["["] = "abrir-corchete",   ["]"] = "cerrar-corchete",
+    ["|"] = "barra", ["'"] = "prima", ["∞"] = "infinito", ["±"] = "más-menos",
+    cdot = "por", times = "por", pm = "más-menos", ne = "no-es-igual-a",
+    neq = "no-es-igual-a", le = "es-menor-o-igual-que",
+    leq = "es-menor-o-igual-que", ge = "es-mayor-o-igual-que",
+    geq = "es-mayor-o-igual-que",
+}
+
+local spintent_geo_sub_palabras = {
+    alpha = "alfa", beta = "beta", gamma = "gamma", delta = "delta",
+    epsilon = "épsilon", varepsilon = "épsilon", zeta = "zeta", eta = "eta",
+    theta = "theta", vartheta = "theta", iota = "iota", kappa = "kappa",
+    lambda = "lambda", mu = "mu", nu = "nu", xi = "xi", omicron = "ómicron",
+    pi = "pi", rho = "rho", varrho = "rho", sigma = "sigma", tau = "tau",
+    upsilon = "ípsilon", phi = "phi", varphi = "phi", chi = "chi",
+    psi = "psi", omega = "omega", Gamma = "gamma", Delta = "delta",
+    Theta = "theta", Lambda = "lambda", Xi = "xi", Pi = "pi",
+    Sigma = "sigma", Upsilon = "ípsilon", Phi = "phi", Psi = "psi",
+    Omega = "omega", ell = "l", infty = "infinito", prime = "prima",
+    ldots = "puntos-suspensivos", dots = "puntos-suspensivos",
+    cdots = "puntos-suspensivos", max = "máximo", min = "mínimo",
+}
+
+function spintent_geo_sub_texto(sub)
+    if spintent_geo_num_a_texto[sub] then
+        return spintent_geo_num_a_texto[sub]
+    end
+    local partes, operador = {}, false
+    local i, n = 1, #sub
+    while i <= n do
+        local resto  = s_sub(sub, i)
+        local pieza  = s_match(resto, "^%d+") or s_match(resto, "^%a+")
+        local cmd    = s_match(resto, "^\\(%a+)")
+        local signo  = s_match(resto, "^[%z\1-\127\194-\244][\128-\191]*")
+        if cmd then
+            i = i + #cmd + 1
+            local op = spintent_geo_sub_signos[cmd]
+            operador = operador or (op ~= nil and #partes > 0)
+            partes[#partes + 1] = op or spintent_geo_sub_palabras[cmd] or cmd
+        elseif pieza then
+            i = i + #pieza
+            -- dos letras o mayúsculas seguidas son índices, no una palabra
+            if #pieza == 2 and s_match(pieza, "%a") or s_match(pieza, "^%u+$") then
+                pieza = s_gsub(pieza, "(%a)(%a)", "%1-%2")
+                pieza = s_gsub(pieza, "(%a)(%a)", "%1-%2")
+            end
+            partes[#partes + 1] = pieza
+        elseif s_match(resto, "^%s") or not signo then
+            i = i + 1
+        elseif signo == "^" or signo == "_" then
+            i = i + 1
+            local exp = s_match(resto, "^%^(%w)")
+            partes[#partes + 1] = signo == "_" and "sub"
+                or exp == "2" and "al-cuadrado" or exp == "3" and "al-cubo"
+                or "a-la"
+            if exp == "2" or exp == "3" then i = i + 1 end
+        else
+            i = i + #signo
+            local op = spintent_geo_sub_signos[signo]
+            operador = operador or (op ~= nil and #partes > 0 and i <= n)
+            partes[#partes + 1] = op or signo
+        end
+    end
+    if operador then partes[#partes + 1] = "fin-de-sub" end
+    return t_concat(partes, "-")
+end
+
 -- cmd == "" (silent en modo school) envuelve el resultado en
 -- guiones bajos ("_...-") para que MathCAT lo trate como literal por
--- default-text y no aplique sus reglas de mayúsculas a un <mi> suelto.
+-- default-text. Una letra sola va en minúscula: MathCAT (desde 0.7.9) aplica
+-- sus reglas de mayúsculas también a un intent literal de un solo carácter.
 local function spintent_geo_build_intent(cmd, puntos, primas)
     local partes = {}
     if cmd ~= "" then
@@ -27856,13 +27987,16 @@ local function spintent_geo_build_intent(cmd, puntos, primas)
         partes[#partes + 1] = letra
         if tipo == "sub" then
             partes[#partes + 1] = "sub"
-            partes[#partes + 1] = spintent_geo_num_a_texto[mod] or mod
+            partes[#partes + 1] = spintent_geo_sub_texto(mod)
         elseif tipo == "prima" then
             local n = #mod
             partes[#partes + 1] = (primas or spintent_geo_prima_prefijo)[n] or (n .. "-prima")
         end
     end
     local resultado = t_concat(partes, "-")
+    if #resultado == 1 then
+        resultado = s_lower(resultado)
+    end
     if cmd == "" then
         resultado = "_" .. resultado .. "-"
     end
@@ -28179,7 +28313,8 @@ local function spintent_geo_fig_parse_arg(csv)
         local info = spintent_geo_fig_letras[letra]
         if tipo == "sub" then
             local visual = letra .. "_{" .. sub .. "}"
-            local sub_spoken = spintent_geo_num_a_texto[sub] or sub
+            -- aquí no se dice "sub", así que tampoco su final
+            local sub_spoken = s_gsub(spintent_geo_sub_texto(sub), "%-fin%-de%-sub$", "")
             return true, visual, info.palabra, info.conector, sub_spoken
         else
             return true, letra, info.palabra, info.conector, ""
@@ -28188,7 +28323,7 @@ local function spintent_geo_fig_parse_arg(csv)
 
     local solo = spintent_geo_fig_sub_simple:match(csv)
     if solo then
-        local sub_spoken = spintent_geo_num_a_texto[solo] or solo
+        local sub_spoken = spintent_geo_sub_texto(solo)
         return true, solo, "", "", sub_spoken
     end
 
@@ -28541,12 +28676,6 @@ local spintent_dist_values = {
     t = { "t", "t" }, chi = { "chi", "\\chi^2" }, F = { "F", "F" },
 }
 
-local spintent_dist_digits = {
-    ["0"] = "cero", ["1"] = "uno", ["2"] = "dos", ["3"] = "tres",
-    ["4"] = "cuatro", ["5"] = "cinco", ["6"] = "seis", ["7"] = "siete",
-    ["8"] = "ocho", ["9"] = "nueve",
-}
-
 local spintent_dist_fields = {
     "kind", "family", "df", "name", "head", "mid", "sep", "std", "nparam",
     "plural", "lhs", "lhs_school", "first", "first_school", "second",
@@ -28561,7 +28690,7 @@ local function spintent_dist_error(code)
 end
 
 -- intent literal de una letra con "mayúscula" o con subíndice: devuelve
--- el cuerpo del intent, "X" o "X-sub-uno", o "" si no corresponde
+-- el cuerpo del intent, "x" o "X-sub-uno", o "" si no corresponde
 local function spintent_dist_school(piece, mode)
     if mode ~= "school" then
         return ""
@@ -28571,10 +28700,10 @@ local function spintent_dist_school(piece, mode)
         letter, sub = s_match(piece, "^(%a)_(%w)$")
     end
     if letter then
-        return letter .. "-sub-" .. (spintent_dist_digits[sub] or sub)
+        return letter .. "-sub-" .. spintent_geo_sub_texto(sub)
     end
     if s_match(piece, "^%u$") then
-        return piece
+        return s_lower(piece)
     end
     return ""
 end
