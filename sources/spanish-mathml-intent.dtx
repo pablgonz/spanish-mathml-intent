@@ -7528,6 +7528,8 @@ spmmli-tool -o -p build/ ejemplo.tex
 %        |\spside{A_{1}'B_{1}'}| or |\spfun{f_{1}'(x)}|.
 %      \item The letters of a subscript such as |P_{ijk}| are read one by one;
 %        those that form a word, such as |P_{max}|, are not.
+%      \item |\spsiglo| with \mykey[spsiglo]{print-era} in \emph{text mode} reads the
+%        space between the number and the era.
 %      \item With \mykey{read-cmd}|=school| a capital letter is not announced,
 %        whatever the settings of \mynvmath{MathCAT} 0.7.9 are.
 %      \item The closing of |\spabs| is a single node, since
@@ -10957,13 +10959,13 @@ spmmli-tool -o -p build/ ejemplo.tex
         { ac }
         {
           \@@_spsiglo_tag_span:en
-            { \l_@@_spsiglo_speech_str ~ antes ~ de ~ cristo }
+            { \l_@@_spsiglo_speech_str \c_space_tl antes ~ de ~ cristo }
             { \textsc { \l_@@_spsiglo_luaset_roman_min_str } ~ a.~C. }
         }
         { dc }
         {
           \@@_spsiglo_tag_span:en
-            { \l_@@_spsiglo_speech_str ~ después ~ de ~ cristo }
+            { \l_@@_spsiglo_speech_str \c_space_tl después ~ de ~ cristo }
             { \textsc { \l_@@_spsiglo_luaset_roman_min_str } ~ d.~C. }
         }
       }

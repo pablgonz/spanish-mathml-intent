@@ -111,7 +111,7 @@ TEST 1: Show PDF Tags
       <?MarkedContent page="1" ?>:
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00022"
-         alt="5antes de cristo"
+         alt="5 antes de cristo"
         >
        <?MarkedContent page="1" ?> v a. C.
       </Span>
@@ -137,7 +137,7 @@ TEST 1: Show PDF Tags
       <?MarkedContent page="1" ?>:
       <Span xmlns="http://iso.org/pdf2/ssn"
          id="ID.00026"
-         alt="21después de cristo"
+         alt="21 después de cristo"
         >
        <?MarkedContent page="1" ?> xxi d. C.
       </Span>
