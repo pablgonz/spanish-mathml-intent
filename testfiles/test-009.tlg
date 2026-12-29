@@ -2142,7 +2142,7 @@ TEST 1: Show PDF Tags
              >
             <mi xmlns="http://www.w3.org/1998/Math/MathML"
                id="ID.00333"
-               intent="_n-"
+               intent="_mayúscula-n-"
               >
              <?MarkedContent page="1" ?>𝑁
             </mi>
@@ -4809,7 +4809,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00748"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>
@@ -4960,7 +4960,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00770"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>
@@ -5041,7 +5041,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00782"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>
@@ -5122,7 +5122,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00794"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>
@@ -5203,7 +5203,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00806"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>
@@ -5284,7 +5284,7 @@ TEST 1: Show PDF Tags
           <mi xmlns="http://www.w3.org/1998/Math/MathML"
              id="ID.00818"
              arg="v"
-             intent="_x-"
+             intent="_mayúscula-x-"
             >
            <?MarkedContent page="2" ?>𝑋
           </mi>

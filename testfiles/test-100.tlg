@@ -1662,11 +1662,11 @@ For immediate help type H <return>.
 l. ......st[var=X,dist=Exp,read-sty=foo]{\lambda}$
 The key 'read-sty' only accepts one of: auto, std, variance, rate, mean, scale, discrete, density.
 [spdist-unknown-read-cmd]
-! Package spintent Error: Invalid value 'foo' for key 'read-cmd'; use one of: school, mathcat on line ....
+! Package spintent Error: Invalid value 'foo' for key 'read-cmd'; use one of: school, mathcat, capital on line ....
 For immediate help type H <return>.
  ...                                              
 l. ...$\spdist[var=X,dist=N,read-cmd=foo]{0,1}$
-The key 'read-cmd' only accepts one of: school, mathcat.
+The key 'read-cmd' only accepts one of: school, mathcat, capital.
 [stat-var-conflict-sigma]
 ! Package spintent Error: The key 'var' cannot be combined with 'sub-index' or 'sigma' in '\spvarz' on line ....
 For immediate help type H <return>.

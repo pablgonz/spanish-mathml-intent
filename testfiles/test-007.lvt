@@ -513,6 +513,47 @@
 % doc: «punto P sub max» (MathCAT 0.7.9-rc.1, por escuchar)
 150. Tres letras que forman palabra: $\spPoint{P_{max}}$.
 
+\section*{M. El valor \texttt{capital} de la llave \texttt{read-cmd}}
+
+% doc: «mayúscula f de x» (MathCAT 0.7.9-rc.1, por escuchar)
+151. Función con mayúscula anunciada: $\spfun[read-cmd=capital]{F(x)}$.
+
+% doc: «mayúscula f de mayúscula g de x» (MathCAT 0.7.9-rc.1, por escuchar)
+152. Llamada anidada con mayúsculas anunciadas: $\spfun[read-cmd=capital]{F(G(x))}$.
+
+% doc: «dominio de mayúscula f» (MathCAT 0.7.9-rc.1, por escuchar)
+153. Dominio con mayúscula anunciada: $\spdom[read-cmd=capital]{F}$.
+
+% doc: «codominio de f inversa» (MathCAT 0.7.9-rc.1, por escuchar)
+154. Codominio de la inversa con lectura \texttt{mathcat}: $\spcod[read-cmd=mathcat]{f^{-1}}$.
+
+% doc: «mayúscula f compuesta con g» (MathCAT 0.7.9-rc.1, por escuchar)
+155. Composición con mayúscula anunciada: $\spfuncomp[read-cmd=capital]{F\circ g}$.
+
+% doc: «f sub 1 compuesta con g inversa» (MathCAT 0.7.9-rc.1, por escuchar)
+156. Composición con lectura \texttt{mathcat}: $\spfuncomp[read-cmd=mathcat]{f_{1}\circ g^{-1}}$.
+
+% doc: «recta mayúscula l sub uno» (MathCAT 0.7.9-rc.1, por escuchar)
+157. Recta con mayúscula anunciada: $\sprecta[read-cmd=capital]{L_{1}}$.
+
+% doc: «triángulo mayúscula a mayúscula b mayúscula c» (MathCAT 0.7.9-rc.1, por escuchar)
+158. Triángulo con mayúsculas anunciadas: $\spPoly[read-cmd=capital]{ABC}$.
+
+% doc: «circunferencia de centro en mayúscula o y radio medida del lado mayúscula a mayúscula b» (MathCAT 0.7.9-rc.1, por escuchar)
+159. Circunferencia con mayúsculas anunciadas: $\spcirc[read-cmd=capital](O,AB)$.
+
+% doc: «mayúscula r» (MathCAT 0.7.9-rc.1, por escuchar)
+160. Radio con mayúscula anunciada: $\sprad[concept=false,upper-case=true,read-cmd=capital]$.
+
+% doc: «mayúscula v» (MathCAT 0.7.9-rc.1, por escuchar)
+161. Volumen con mayúscula anunciada: $\spVol[concept=false,read-cmd=capital]$.
+
+% doc: «x se distribuye hipergeométrica con parámetros mayúscula n n y p» (MathCAT 0.7.9-rc.1, por escuchar)
+162. Hipergeométrica con la misma letra en mayúscula y minúscula: $\spdist[var=X,dist=H]{N,n,p}$.
+
+% doc: «mayúscula x se distribuye normal con media mu y desviación estándar sigma» (MathCAT 0.7.9-rc.1, por escuchar)
+163. Normal con mayúscula anunciada: $\spdist[var=X,dist=N,read-cmd=capital]{\mu,\sigma}$.
+
 \START
 
 \SHOWPDFTAGS
